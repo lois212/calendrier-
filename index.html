@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>24 Jours pour Toi — Édition Noël & Nous</title>
+  <title>Notre Calendrier de l'Avent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-velvet: #1e0910;
-      --bg-deep: #13050a;
-      --card-red: #2e0f1a;
-      --card-pine: #132921;
-      --accent-pink: #ffe0e0;
-      --accent-rose: #ff9eb5;
-      --gold: #f3cf8a;
-      --gold-dim: rgba(243, 207, 138, 0.35);
-      --text-main: #fff6f7;
-      --text-muted: #d9bcc3;
+      --bg-warm: #241214;
+      --bg-warm-2: #180b0d;
+      --cream: #fbf2e6;
+      --cream-soft: #f3e3cf;
+      --ink: #2a1416;
+      --ink-muted: #6e4f52;
+      --berry: #8f2d3b;
+      --berry-dark: #5e1b24;
+      --pine: #284b3c;
+      --rose: #f2b8c2;
+      --gold: #d9a44b;
     }
 
     * {
@@ -29,15 +30,18 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #36101d 0%, var(--bg-velvet) 48%, var(--bg-deep) 100%);
-      color: var(--text-main);
+      background-color: var(--bg-warm);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(217, 164, 75, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(242, 184, 194, 0.12), transparent 40%),
+        linear-gradient(180deg, #2b1518 0%, var(--bg-warm-2) 100%);
+      color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
       padding-bottom: 4rem;
     }
 
-    /* Neige et poussière d'or */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -47,448 +51,473 @@
       z-index: 0;
     }
 
-    /* Guirlande lumineuse en haut */
-    .garland-wrap {
+    /* Guirlande simple et chaleureuse */
+    .garland-top {
       width: 100%;
       overflow: hidden;
       position: relative;
       z-index: 2;
-      margin-bottom: 0.5rem;
     }
 
-    .garland-svg {
+    .garland-top svg {
       width: 100%;
-      min-width: 720px;
-      height: 54px;
+      min-width: 680px;
+      height: 46px;
       display: block;
     }
 
-    .bulb-gold { animation: twinkle 2.2s infinite alternate; }
-    .bulb-pink { animation: twinkle 2.8s infinite alternate-reverse; }
-    .bulb-green { animation: twinkle 1.9s infinite alternate; }
+    .bulb {
+      animation: softGlow 2.6s infinite ease-in-out alternate;
+    }
+    .bulb:nth-child(even) {
+      animation-delay: 1.3s;
+    }
 
-    @keyframes twinkle {
-      0% { opacity: 0.45; filter: drop-shadow(0 0 2px currentColor); }
-      100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+    @keyframes softGlow {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0.75rem 1.25rem 0;
       position: relative;
       z-index: 1;
     }
 
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.3rem;
     }
 
-    .badge-test {
+    .test-pill {
       display: inline-block;
+      background: var(--cream);
+      color: var(--ink);
       font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--bg-deep);
-      background: linear-gradient(90deg, var(--gold), var(--accent-pink));
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 1rem;
-      box-shadow: 0 4px 15px rgba(243, 207, 138, 0.25);
-    }
-
-    .header-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      margin-bottom: 0.3rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
       font-weight: 700;
-      background: linear-gradient(180deg, #ffffff 0%, var(--accent-pink) 55%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
+      color: var(--cream);
+      line-height: 1.12;
+      margin-bottom: 0.55rem;
     }
 
     .subtitle {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      max-width: 540px;
-      margin: 0.6rem auto 1.8rem;
+      color: var(--cream-soft);
+      opacity: 0.88;
+      max-width: 520px;
+      margin: 0 auto 1.6rem;
+      font-size: 0.96rem;
       line-height: 1.55;
     }
 
-    /* Compte à rebours festif */
-    .countdown-box {
+    .countdown-card {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      background: linear-gradient(145deg, rgba(46, 15, 26, 0.92), rgba(19, 41, 33, 0.88));
-      border: 1.5px solid var(--gold-dim);
-      border-radius: 20px;
-      padding: 1.1rem 2rem;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(255, 224, 224, 0.06);
-      position: relative;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 0.95rem 1.8rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--gold);
     }
 
     .countdown-label {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 0.35rem;
     }
 
-    .countdown-timer {
+    .countdown-row {
       display: flex;
-      gap: 1rem;
+      align-items: center;
+      gap: 0.75rem;
       font-variant-numeric: tabular-nums;
     }
 
-    .time-unit {
+    .cd-box {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .time-val {
-      font-size: 1.65rem;
+    .cd-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: var(--accent-pink);
+      color: var(--ink);
+      line-height: 1;
     }
 
-    .time-txt {
-      font-size: 0.7rem;
-      color: var(--text-muted);
+    .cd-unit {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
     }
 
-    /* Grille des 24 cases */
+    /* Grille des 24 cases — sans spoil du type de contenu */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
-      gap: 1.05rem;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
     }
 
-    .day-card {
-      aspect-ratio: 1 / 1;
-      background: linear-gradient(155deg, var(--card-red) 0%, #220a13 100%);
-      border: 1px solid rgba(243, 207, 138, 0.25);
-      border-radius: 20px;
+    .door {
+      aspect-ratio: 1 / 1.05;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.1rem;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       position: relative;
+      border: 2px solid rgba(217, 164, 75, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
     }
 
-    /* Ruban décoratif subtil sur les cases */
-    .day-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 18px;
-      width: 6px;
-      height: 100%;
-      background: linear-gradient(180deg, rgba(243, 207, 138, 0.16), rgba(255, 158, 181, 0.08));
-      pointer-events: none;
+    .door:nth-child(even) {
+      background: #f6e7d4;
     }
 
-    /* Alternance vert sapin pour certaines cases */
-    .day-card:nth-child(3n) {
-      background: linear-gradient(155deg, var(--card-pine) 0%, #0d1d17 100%);
-      border-color: rgba(255, 224, 224, 0.25);
+    .door.door-24 {
+      background: linear-gradient(155deg, #fff6ea, #f7dfb9);
+      border: 2px solid var(--gold);
     }
 
-    /* Case 24 mise en valeur */
-    .day-card.special-24 {
-      background: linear-gradient(145deg, #4b1427 0%, #2a0c16 60%, #193329 100%);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 10px 28px rgba(243, 207, 138, 0.2);
+    .door:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.38);
     }
 
-    .day-card:hover {
-      transform: translateY(-5px) scale(1.02);
-      border-color: var(--gold);
-      box-shadow: 0 14px 30px rgba(255, 158, 181, 0.22);
-    }
-
-    .day-card.opened {
-      border-color: var(--accent-rose);
-    }
-
-    .day-top {
+    .door-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      position: relative;
-      z-index: 1;
+      align-items: center;
     }
 
-    .day-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
+    .door-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
       font-weight: 700;
-      color: var(--gold);
-      line-height: 0.95;
+      color: var(--berry);
+      line-height: 1;
     }
 
-    .day-icon {
-      width: 22px;
-      height: 22px;
-      color: var(--accent-pink);
-      opacity: 0.85;
+    .door:nth-child(3n) .door-num {
+      color: var(--pine);
     }
 
-    .day-bottom {
-      position: relative;
-      z-index: 1;
+    .door-opened-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--berry);
+      opacity: 0;
     }
 
-    .day-tag {
-      display: inline-block;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 0.18rem 0.48rem;
-      border-radius: 6px;
-      background: rgba(255, 224, 224, 0.14);
-      color: var(--accent-pink);
-      margin-bottom: 0.35rem;
+    .door.opened .door-opened-mark {
+      opacity: 0.75;
+    }
+
+    .door-caption {
+      font-size: 0.84rem;
       font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
     }
 
-    .day-title {
-      font-size: 0.82rem;
-      color: var(--text-main);
-      line-height: 1.25;
-      font-weight: 500;
-    }
-
-    /* Modale */
+    /* Modale standard */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 3, 7, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 6, 8, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.1rem;
+      padding: 1rem;
       z-index: 50;
     }
 
     .modal-backdrop.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal {
-      background: linear-gradient(165deg, #2b0e19 0%, #17070d 100%);
-      border: 1.5px solid var(--gold-dim);
-      border-radius: 24px;
-      max-width: 520px;
+    .modal-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      max-width: 530px;
       width: 100%;
-      padding: 2rem;
+      padding: 1.9rem;
       position: relative;
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
       max-height: 88vh;
       overflow-y: auto;
-    }
-
-    .modal::-webkit-scrollbar {
-      width: 6px;
-    }
-    .modal::-webkit-scrollbar-thumb {
-      background: var(--gold-dim);
-      border-radius: 99px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .close-btn {
       position: absolute;
-      top: 1.15rem;
-      right: 1.15rem;
-      background: rgba(255, 224, 224, 0.1);
-      border: 1px solid rgba(255, 224, 224, 0.2);
-      color: var(--accent-pink);
-      width: 36px;
-      height: 36px;
+      top: 1.05rem;
+      right: 1.05rem;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      cursor: pointer;
+      border: 1.5px solid var(--ink-muted);
+      background: transparent;
+      color: var(--ink);
       font-size: 1.2rem;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
     }
 
     .close-btn:hover {
-      background: var(--accent-pink);
-      color: var(--bg-deep);
+      background: var(--berry);
+      border-color: var(--berry);
+      color: #fff;
     }
 
-    .modal-day-label {
+    .modal-kicker {
       font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.1em;
+      color: var(--berry);
+      margin-bottom: 0.3rem;
     }
 
-    .modal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
-      color: var(--accent-pink);
-      margin-bottom: 1.1rem;
+    .modal-heading {
+      font-family: 'Fraunces', serif;
+      font-size: 1.95rem;
+      color: var(--ink);
       line-height: 1.15;
+      margin-bottom: 1rem;
     }
 
-    .modal-body {
+    .modal-content {
       font-size: 0.96rem;
-      line-height: 1.65;
-      color: #f6e7eb;
+      line-height: 1.62;
+      color: var(--ink);
     }
 
-    /* Illustration intégrée dans modale */
-    .modal-illustration {
+    /* Grande vue dédiée sur le même onglet (pour mini-jeux immersifs / parcours) */
+    .full-view-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #251114 0%, #16090b 100%);
+      color: var(--cream);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .full-view-overlay.active {
       display: flex;
-      justify-content: center;
-      margin: 0.8rem 0 1.1rem;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-pink), var(--gold));
-      color: var(--bg-deep);
+    .full-view-topbar {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(251, 242, 230, 0.18);
+    }
+
+    .full-view-container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      padding: 1.8rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Boutons & zones interactives */
+    .btn-berry {
+      background: var(--berry);
+      color: #fff;
       border: none;
-      padding: 0.75rem 1.35rem;
+      padding: 0.72rem 1.3rem;
       border-radius: 12px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      margin-top: 1rem;
-      transition: transform 0.15s, box-shadow 0.2s;
-      display: inline-block;
-      box-shadow: 0 6px 18px rgba(243, 207, 138, 0.25);
+      margin-top: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(243, 207, 138, 0.4);
+    .btn-berry:hover {
+      background: var(--berry-dark);
+      transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.85;
-      cursor: default;
-      transform: none;
-    }
-
-    .btn-outline {
-      background: rgba(255, 224, 224, 0.06);
-      color: var(--accent-pink);
-      border: 1px solid var(--gold-dim);
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
+    .btn-pine {
+      background: var(--pine);
+      color: #fff;
+      border: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
-      margin: 0.35rem;
-      transition: background 0.2s;
+      margin-top: 0.9rem;
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 224, 224, 0.18);
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid rgba(42, 20, 22, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
     }
 
-    .game-area {
-      background: rgba(14, 4, 8, 0.65);
-      border: 1px solid rgba(243, 207, 138, 0.22);
+    .option-btn:hover {
+      border-color: var(--berry);
+      background: #fff8f0;
+    }
+
+    .box-panel {
+      background: #fff8ef;
+      border: 1.5px dashed var(--berry);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .illustration-banner {
+      background: #fff8ef;
+      border: 1px solid rgba(217, 164, 75, 0.5);
+      border-radius: 14px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Parcours jusqu'à toi */
+    .track-wrap {
+      background: #f5e6d3;
+      border: 2px solid var(--pine);
       border-radius: 16px;
       padding: 1.2rem;
       margin-top: 1rem;
+    }
+
+    .track-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .step-node {
+      background: #fff;
+      border: 2px solid rgba(40, 75, 60, 0.3);
+      border-radius: 12px;
+      padding: 0.7rem 0.35rem;
       text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
-    .voucher-card {
-      border: 1.5px dashed var(--gold);
-      background: linear-gradient(145deg, rgba(19, 41, 33, 0.75), rgba(46, 15, 26, 0.75));
-      border-radius: 16px;
-      padding: 1.4rem;
-      text-align: center;
-      margin-top: 1rem;
+    .step-node.active-step {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
     }
 
-    .voucher-card h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--gold);
-      margin-bottom: 0.45rem;
+    .step-node.done-step {
+      background: #dcece4;
+      border-color: var(--pine);
+      color: var(--pine);
     }
 
-    /* Memory Grid */
-    .memory-grid {
+    /* Memory */
+    .mem-board {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.55rem;
       margin-top: 0.8rem;
     }
 
-    .mem-card {
+    .mem-tile {
       aspect-ratio: 1;
-      background: #33111d;
-      border: 1px solid var(--gold-dim);
       border-radius: 12px;
+      background: var(--berry);
+      color: var(--cream);
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
       cursor: pointer;
-      color: var(--gold);
       user-select: none;
-      font-weight: 700;
     }
 
-    .mem-card.flipped {
-      background: linear-gradient(135deg, var(--accent-pink), var(--gold));
-      color: var(--bg-deep);
+    .mem-tile.open {
+      background: var(--pine);
+      color: #fff;
     }
 
-    /* Zone grattage */
-    .scratch-box {
+    /* Grattage */
+    .scratch-wrap {
       position: relative;
-      width: 100%;
       height: 115px;
       border-radius: 14px;
       overflow: hidden;
-      margin-top: 1rem;
+      border: 2px solid var(--gold);
+      margin-top: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(19, 41, 33, 0.85);
-      border: 1px solid var(--gold-dim);
+      background: #fff8ef;
     }
 
-    .scratch-secret {
-      font-weight: 600;
-      color: var(--accent-pink);
-      padding: 0 1.1rem;
+    .scratch-under {
+      padding: 0 1rem;
       text-align: center;
+      font-weight: 600;
+      color: var(--berry-dark);
       font-size: 0.94rem;
     }
 
@@ -500,53 +529,31 @@
       cursor: crosshair;
     }
 
-    /* Cercle respiration */
-    .breath-circle {
-      width: 105px;
-      height: 105px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 224, 224, 0.25), rgba(243, 207, 138, 0.1));
-      border: 2px solid var(--gold);
-      margin: 1.5rem auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent-pink);
-      animation: breathe 8s infinite ease-in-out;
-    }
-
-    @keyframes breathe {
-      0%, 100% { transform: scale(0.85); }
-      50% { transform: scale(1.22); }
-    }
-
-    /* Pavé 100 raisons (Case 24) */
-    .reasons-scroll {
-      background: rgba(12, 3, 7, 0.6);
-      border: 1px solid var(--gold-dim);
-      border-radius: 16px;
-      padding: 1.2rem;
-      margin-top: 1rem;
+    /* 100 raisons */
+    .hundred-box {
       max-height: 360px;
       overflow-y: auto;
+      background: #fff8ef;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
-    .reason-item {
+    .hundred-row {
       font-size: 0.9rem;
-      line-height: 1.5;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(255, 224, 224, 0.08);
+      line-height: 1.48;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(42, 20, 22, 0.1);
     }
 
-    .reason-num {
-      color: var(--gold);
+    .hundred-idx {
       font-weight: 700;
-      margin-right: 0.4rem;
+      color: var(--berry);
+      margin-right: 0.35rem;
     }
 
     @media (max-width: 520px) {
@@ -554,14 +561,17 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 0.7rem;
       }
-      .day-card {
+      .door {
         padding: 0.8rem;
       }
-      .day-num {
-        font-size: 1.7rem;
+      .door-num {
+        font-size: 1.65rem;
       }
-      .day-title {
-        font-size: 0.74rem;
+      .door-caption {
+        font-size: 0.75rem;
+      }
+      .track-steps {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -571,866 +581,787 @@
   <canvas id="snow-canvas"></canvas>
 
   <!-- Guirlande lumineuse de Noël -->
-  <div class="garland-wrap">
-    <svg class="garland-svg" viewBox="0 0 1200 60" preserveAspectRatio="none">
-      <path d="M0,10 Q150,48 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(243,207,138,0.35)" stroke-width="2"/>
-      <circle cx="80" cy="24" r="5" fill="#f3cf8a" class="bulb-gold"/>
-      <circle cx="170" cy="31" r="5" fill="#ff9eb5" class="bulb-pink"/>
-      <circle cx="250" cy="21" r="5" fill="#4ade80" class="bulb-green"/>
-      <circle cx="360" cy="23" r="5" fill="#ffe0e0" class="bulb-pink"/>
-      <circle cx="450" cy="31" r="5" fill="#f3cf8a" class="bulb-gold"/>
-      <circle cx="540" cy="21" r="5" fill="#ff9eb5" class="bulb-pink"/>
-      <circle cx="660" cy="23" r="5" fill="#4ade80" class="bulb-green"/>
-      <circle cx="750" cy="31" r="5" fill="#f3cf8a" class="bulb-gold"/>
-      <circle cx="840" cy="21" r="5" fill="#ffe0e0" class="bulb-pink"/>
-      <circle cx="960" cy="24" r="5" fill="#ff9eb5" class="bulb-pink"/>
-      <circle cx="1050" cy="31" r="5" fill="#f3cf8a" class="bulb-gold"/>
-      <circle cx="1130" cy="21" r="5" fill="#4ade80" class="bulb-green"/>
+  <div class="garland-top">
+    <svg viewBox="0 0 1200 50" preserveAspectRatio="none">
+      <path d="M0,8 Q150,40 300,10 T600,12 T900,10 T1200,8" fill="none" stroke="rgba(251,242,230,0.45)" stroke-width="2"/>
+      <circle cx="85" cy="20" r="5" fill="#f5c96b" class="bulb"/>
+      <circle cx="175" cy="26" r="5" fill="#f2b8c2" class="bulb"/>
+      <circle cx="255" cy="17" r="5" fill="#78c29a" class="bulb"/>
+      <circle cx="370" cy="19" r="5" fill="#fff2d6" class="bulb"/>
+      <circle cx="455" cy="26" r="5" fill="#f5c96b" class="bulb"/>
+      <circle cx="545" cy="17" r="5" fill="#f2b8c2" class="bulb"/>
+      <circle cx="670" cy="19" r="5" fill="#78c29a" class="bulb"/>
+      <circle cx="760" cy="26" r="5" fill="#f5c96b" class="bulb"/>
+      <circle cx="845" cy="17" r="5" fill="#fff2d6" class="bulb"/>
+      <circle cx="965" cy="20" r="5" fill="#f2b8c2" class="bulb"/>
+      <circle cx="1055" cy="26" r="5" fill="#f5c96b" class="bulb"/>
+      <circle cx="1135" cy="17" r="5" fill="#78c29a" class="bulb"/>
     </svg>
   </div>
 
   <div class="container">
     <header>
-      <span class="badge-test">Mode Test — Toutes les cases sont ouvertes</span>
-      <div class="header-ornament">
-        <!-- Petit sapin doré SVG -->
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3cf8a" stroke-width="1.7">
-          <path d="M12 2L5 11h4l-3 7h12l-3-7h4L12 2z"/>
-          <path d="M12 18v4"/>
-        </svg>
-        <h1>24 Jours pour Toi</h1>
-        <!-- Petit cœur doré SVG -->
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#ff9eb5" stroke="#f3cf8a" stroke-width="1.5">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      </div>
-      <p class="subtitle">Même à distance, chaque journée de décembre a sa petite surprise pour te rappeler que je pense à toi.</p>
+      <span class="test-pill">Version Test — Toutes les cases ouvertes</span>
+      <h1>24 Jours Jusqu'à Toi</h1>
+      <p class="subtitle">Chaque case cache une surprise différente. Clique pour découvrir ce qui t'attend aujourd'hui.</p>
 
-      <div class="countdown-box">
+      <div class="countdown-card">
         <span class="countdown-label">Prochaine case dans</span>
-        <div class="countdown-timer">
-          <div class="time-unit"><span class="time-val" id="cd-hours">00</span><span class="time-txt">heures</span></div>
-          <div class="time-unit"><span class="time-val">:</span></div>
-          <div class="time-unit"><span class="time-val" id="cd-mins">00</span><span class="time-txt">minutes</span></div>
-          <div class="time-unit"><span class="time-val">:</span></div>
-          <div class="time-unit"><span class="time-val" id="cd-secs">00</span><span class="time-txt">secondes</span></div>
+        <div class="countdown-row">
+          <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-unit">heures</span></div>
+          <span class="cd-num">:</span>
+          <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-unit">minutes</span></div>
+          <span class="cd-num">:</span>
+          <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-unit">secondes</span></div>
         </div>
       </div>
     </header>
 
+    <!-- Aucune catégorie ou étiquette spoiler affichée sur les cases -->
     <main class="grid" id="calendar-grid"></main>
   </div>
 
+  <!-- Modale standard -->
   <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal">
+    <div class="modal-card">
       <button class="close-btn" id="close-modal" aria-label="Fermer">&times;</button>
-      <div class="modal-day-label" id="modal-day-label">Case 1</div>
-      <h2 class="modal-title" id="modal-title">Titre</h2>
-      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-kicker" id="modal-kicker">Case 1</div>
+      <h2 class="modal-heading" id="modal-heading">Titre</h2>
+      <div class="modal-content" id="modal-content"></div>
     </div>
+  </div>
+
+  <!-- Grande vue dédiée sur le même onglet (pour le parcours jusqu'à moi) -->
+  <div class="full-view-overlay" id="full-view">
+    <div class="full-view-topbar">
+      <span style="font-family:'Fraunces',serif; font-size:1.25rem; color:var(--cream);">Le Parcours Jusqu'à Moi</span>
+      <button class="btn-berry" style="margin-top:0;" id="close-full-view">Revenir au calendrier</button>
+    </div>
+    <div class="full-view-container" id="full-view-body"></div>
   </div>
 
   <script>
     const LOCK_BY_DATE = false;
 
-    // Icônes festives SVG pour les cases
-    const icons = {
-      heart: `<svg class="day-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
-      tree: `<svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L5 11h4l-3 7h12l-3-7h4L12 2z"/><path d="M12 18v4"/></svg>`,
-      gift: `<svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2.5 0-4.5-1.5-4.5-3.2C7.5 3.3 9 2 10.5 2c1.2 0 1.5 1.5 1.5 6zm0 0c2.5 0 4.5-1.5 4.5-3.2C16.5 3.3 15 2 13.5 2c-1.2 0-1.5 1.5-1.5 6z"/></svg>`,
-      star: `<svg class="day-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`
-    };
-
-    // Les 100 raisons de t'aimer pour la case 24
     const hundredReasons = [
-      "Pour ton sourire qui me fait fondre même à travers un écran.",
-      "Parce que nos appels du soir sont mon moment préféré de la journée.",
-      "Pour la douceur de ta voix quand tu es fatiguée le soir.",
-      "Parce que tu arrives à me faire rire même quand j'ai passé une journée compliquée.",
-      "Pour nos soirées films à distance où on commente tout.",
-      "Parce que la distance ne m'a jamais empêché de me sentir proche de toi.",
-      "Pour ta gentillesse naturelle envers les autres.",
-      "Parce que tu sais m'écouter sans jamais me juger.",
-      "Pour ta façon de t'enthousiasmer pour les petites choses.",
-      "Parce que tu es la première personne à qui j'ai envie de raconter ma journée.",
-      "Pour ton humour qui colle parfaitement au mien.",
-      "Parce que tu me donnes envie d'être une meilleure version de moi-même.",
-      "Pour tes petits messages surprises qui illuminent mes cours ou mes journées.",
-      "Parce que même quand tu manges du surimi, je te trouve adorable.",
-      "Pour ta patience et ta compréhension quand on ne peut pas se voir tout de suite.",
+      "Pour ton sourire qui illumine mes journées même à distance.",
+      "Parce que nos appels du soir sont mon rendez-vous préféré.",
+      "Pour la douceur de ta voix quand la journée touche à sa fin.",
+      "Parce que tu arrives à me faire rire même quand rien ne va.",
+      "Pour nos soirées films chacun de notre côté mais ensemble.",
+      "Parce que la distance ne m'a jamais fait douter de nous.",
+      "Pour ta gentillesse naturelle.",
+      "Parce que tu sais m'écouter sans me juger.",
+      "Pour ton enthousiasme pour les petites choses.",
+      "Parce que j'ai envie de te raconter ma journée en premier.",
+      "Pour ton humour.",
+      "Parce que tu me donnes envie d'être meilleur.",
+      "Pour tes messages surprises.",
+      "Parce que même avec ta passion pour le surimi, je t'adore.",
+      "Pour ta patience quand on est loin l'un de l'autre.",
       "Parce que tes yeux brillent quand tu parles de ce que tu aimes.",
-      "Pour la confiance qu'on a construite tous les deux.",
-      "Parce que chaque compte à rebours avant de te retrouver vaut largement l'attente.",
-      "Pour ta sensibilité et ton grand cœur.",
-      "Parce que je me sens complètement moi-même quand je suis avec toi.",
-      "Pour nos débats improbables, y compris sur la pizza à l'ananas.",
-      "Parce que tu rends les moments simples absolument inoubliables.",
-      "Pour ta façon de prendre soin des gens que tu aimes.",
-      "Parce que ton rire est littéralement contagieux.",
-      "Pour tous nos projets et tout ce qu'on a encore à vivre ensemble.",
-      "Parce que tu me rassures d'un seul mot.",
-      "Pour ta beauté, aussi bien extérieure qu'intérieure.",
-      "Parce que tu sais exactement comment me remonter le moral.",
-      "Pour nos discussions tard la nuit où on refait le monde.",
-      "Parce que même un silence au téléphone avec toi est apaisant.",
+      "Pour la confiance qu'on a.",
+      "Parce que chaque retrouvaille vaut l'attente.",
+      "Pour ton grand cœur.",
+      "Parce que je me sens bien avec toi.",
+      "Pour nos débats sur la pizza à l'ananas.",
+      "Parce que tu rends les moments simples précieux.",
+      "Pour ta façon de prendre soin des gens.",
+      "Parce que ton rire est communicatif.",
+      "Pour nos projets à venir.",
+      "Parce que tu sais me rassurer.",
+      "Pour ta beauté.",
+      "Parce que tu me remontes toujours le moral.",
+      "Pour nos longues discussions du soir.",
+      "Parce que même un silence avec toi est agréable.",
       "Pour ta spontanéité.",
-      "Parce que tu ne fais jamais semblant.",
-      "Pour la place immense que tu occupes dans mes pensées.",
+      "Parce que tu es entière.",
+      "Pour la place que tu prends dans ma tête.",
       "Parce que tu es ma personne préférée.",
-      "Pour ton courage face aux moments moins faciles.",
-      "Parce que j'adore apprendre à te connaître un peu plus chaque jour.",
+      "Pour ton courage.",
+      "Parce que j'aime te découvrir chaque jour.",
       "Pour ta bienveillance.",
-      "Parce que tu rends ce mois de décembre beaucoup plus chaleureux.",
-      "Pour la façon dont tu prononces certains mots.",
-      "Parce que je suis fier de toi et de tout ce que tu fais.",
-      "Pour nos petits rituels du soir.",
+      "Parce que tu rends décembre plus doux.",
+      "Pour certaines de tes expressions.",
+      "Parce que je suis fier de toi.",
+      "Pour nos petits rituels.",
       "Parce que tu me manques dès qu'on raccroche.",
-      "Pour ton regard plein de tendresse.",
-      "Parce que tu sais me calmer quand je stresse.",
-      "Pour ta créativité et tes idées.",
-      "Parce qu'avec toi, le temps passe toujours trop vite.",
+      "Pour ta tendresse.",
+      "Parce que tu sais m'apaiser.",
+      "Pour tes idées.",
+      "Parce qu'avec toi le temps file.",
       "Pour ta sincérité.",
-      "Parce que tu me comprends d'un simple regard.",
-      "Pour toutes les fois où tu m'as soutenu.",
+      "Parce que tu me comprends vite.",
+      "Pour ton soutien.",
       "Parce que tu es unique.",
-      "Pour ta façon de me taquiner.",
-      "Parce que tu acceptes mes défauts sans essayer de me changer.",
-      "Pour l'énergie positive que tu dégages.",
-      "Parce que penser à toi me donne instantanément le sourire.",
-      "Pour nos fous rires incontrôlables.",
-      "Parce que tu es mon refuge.",
+      "Pour tes taquineries.",
+      "Parce que tu m'acceptes tel que je suis.",
+      "Pour ta bonne énergie.",
+      "Parce que penser à toi me fait sourire.",
+      "Pour nos fous rires.",
+      "Parce que tu es mon repère.",
       "Pour ta générosité.",
-      "Parce que je sais que je peux toujours compter sur toi.",
+      "Parce que je peux compter sur toi.",
       "Pour ta curiosité.",
-      "Parce que tu embellis ma vie depuis que tu es entrée dedans.",
-      "Pour la douceur de tes attentions.",
-      "Parce que chaque film est meilleur quand on le regarde ensemble.",
-      "Pour ta force de caractère.",
-      "Parce que tu sais rendre chaque appel spécial.",
-      "Pour ton naturel désarmant.",
-      "Parce que je ne me lasse jamais de t'entendre parler.",
-      "Pour les souvenirs qu'on s'est déjà créés.",
+      "Parce que tu mets de la couleur dans mon quotidien.",
+      "Pour tes petites attentions.",
+      "Parce que chaque film est plus sympa avec toi.",
+      "Pour ta force.",
+      "Parce que tu rends chaque appel spécial.",
+      "Pour ton naturel.",
+      "Parce que je ne me lasse pas de t'entendre.",
+      "Pour nos souvenirs.",
       "Parce que tu es ma plus belle rencontre.",
       "Pour ta loyauté.",
       "Parce que tu crois en moi.",
-      "Pour la façon dont tu me fais sentir aimé.",
-      "Parce que même à des kilomètres, tu es ma maison.",
-      "Pour tes réactions adorables quand je te fais un compliment.",
-      "Parce que tu sais écouter avec le cœur.",
+      "Pour la façon dont tu m'aimes.",
+      "Parce que tu es importante pour moi.",
+      "Pour tes réactions quand je te complimente.",
+      "Parce que tu écoutes vraiment.",
       "Pour ta joie de vivre.",
-      "Parce que tu me fais voir la vie du bon côté.",
+      "Parce que tu vois le bon côté des choses.",
       "Pour nos promesses.",
-      "Parce que tu es incroyablement attentionnée.",
-      "Parce que je peux tout te dire sans filtre.",
-      "Pour ton charme naturel.",
-      "Parce que tu rends l'ordinaire extraordinaire.",
-      "Pour la complicité qu'on partage.",
+      "Parce que tu es attentionnée.",
+      "Parce que je peux parler librement avec toi.",
+      "Pour ton charme.",
+      "Parce que tu rends tout plus beau.",
+      "Pour notre complicité.",
       "Parce que je t'admire.",
-      "Pour tes messages du matin.",
-      "Parce que tu es forte même quand tu doutes de toi.",
-      "Pour la paix que je ressens quand je te parle.",
-      "Parce que j'aime la personne que je suis quand je suis avec toi.",
+      "Pour tes petits mots.",
+      "Parce que tu tiens bon même quand c'est dur.",
+      "Pour la paix que tu m'apportes.",
+      "Parce que j'aime qui je suis avec toi.",
       "Pour ton authenticité.",
-      "Parce que nos retrouvailles sont les meilleurs moments de ma vie.",
+      "Parce que nos moments ensemble sont inoubliables.",
       "Parce que tu es irremplaçable.",
-      "Pour ta tendresse.",
-      "Parce que tu me fais rire aux larmes.",
-      "Pour la magie que tu apportes dans mon quotidien.",
-      "Parce que tu es mon évidence.",
-      "Pour chaque seconde passée à tes côtés.",
-      "Parce que tu me donnes hâte d'être à demain.",
-      "Pour ton cœur en or.",
-      "Parce que malgré le surimi et l'ananas sur la pizza, je suis fou de toi.",
-      "Parce que t'aimer est la chose la plus naturelle au monde.",
-      "Tout simplement parce que c'est toi, et que je t'aime."
+      "Pour ta douceur.",
+      "Parce que tu me fais rire facilement.",
+      "Pour la magie que tu apportes.",
+      "Parce que tu es une évidence.",
+      "Pour chaque instant partagé.",
+      "Parce que j'ai hâte d'être à demain.",
+      "Pour ton cœur.",
+      "Parce que malgré l'ananas sur la pizza, je t'aime fort.",
+      "Parce que t'aimer est naturel.",
+      "Parce que c'est toi, tout simplement."
     ];
+
+    // Fonction pour ouvrir le grand parcours dédié sur le même onglet
+    function openJourneyFullView() {
+      const overlay = document.getElementById('full-view');
+      const body = document.getElementById('full-view-body');
+      let step = 0;
+
+      const steps = [
+        { name: "Départ", clue: "Tu pars de chez toi avec ton plaid pour rejoindre le chemin vers moi.", action: "Commencer le trajet" },
+        { name: "Étape 1 : Surimi", clue: "Mini-défi : quel est mon plat préféré à moi quand on se retrouve ? (Pas du surimi !)", choice: ["Les lasagnes", "Le surimi", "Des brocolis"], answer: 0 },
+        { name: "Étape 2 : Ciné", clue: "Tu passes devant l'écran de nos films du soir. On lance le film ensemble ?", action: "Lancer le film" },
+        { name: "Étape 3 : Appel", clue: "Le téléphone sonne : c'est notre appel du soir qui commence.", action: "Décrocher" },
+        { name: "Arrivée : Moi", clue: "Tu es arrivée jusqu'à moi. Même à distance, je suis là pour toi.", finished: true }
+      ];
+
+      function renderStep() {
+        const s = steps[step];
+        const nodesHtml = steps.map((st, idx) => {
+          let cls = 'step-node';
+          if (idx === step) cls += ' active-step';
+          else if (idx < step) cls += ' done-step';
+          return `<div class="${cls}">${st.name}</div>`;
+        }).join('');
+
+        let controlsHtml = '';
+        if (s.finished) {
+          controlsHtml = `
+            <div class="box-panel" style="text-align:center;">
+              <p style="font-weight:700; color:var(--berry); font-size:1.1rem;">Parcours terminé !</p>
+              <p style="margin-top:0.5rem;">Tu as traversé toutes les étapes jusqu'à moi. On se fait notre appel et notre film ce soir ?</p>
+              <button class="btn-pine" id="restart-journey">Refaire le parcours</button>
+            </div>
+          `;
+        } else if (s.choice) {
+          controlsHtml = `
+            <p style="margin-top:0.6rem; font-weight:600; color:var(--berry);">${s.clue}</p>
+            ${s.choice.map((c, i) => `<button class="option-btn" data-choice="${i}">${c}</button>`).join('')}
+            <p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:var(--berry-dark);"></p>
+          `;
+        } else {
+          controlsHtml = `
+            <p style="margin-top:0.6rem;">${s.clue}</p>
+            <button class="btn-berry" id="next-step-btn">${s.action}</button>
+          `;
+        }
+
+        body.innerHTML = `
+          <div class="illustration-banner">
+            <svg width="260" height="72" viewBox="0 0 260 72">
+              <line x1="25" y1="45" x2="235" y2="45" stroke="#284b3c" stroke-width="3" stroke-dasharray="6 4"/>
+              <!-- Petit bonhomme qui avance -->
+              <g transform="translate(${25 + step * 48}, 22)">
+                <circle cx="10" cy="6" r="6" fill="#8f2d3b"/>
+                <line x1="10" y1="12" x2="10" y2="24" stroke="#2a1416" stroke-width="2.5"/>
+                <line x1="10" y1="16" x2="4" y2="21" stroke="#2a1416" stroke-width="2"/>
+                <line x1="10" y1="16" x2="16" y2="21" stroke="#2a1416" stroke-width="2"/>
+                <line x1="10" y1="24" x2="5" y2="32" stroke="#2a1416" stroke-width="2"/>
+                <line x1="10" y1="24" x2="15" y2="32" stroke="#2a1416" stroke-width="2"/>
+              </g>
+              <!-- Cible finale -->
+              <circle cx="235" cy="40" r="10" fill="#f2b8c2" stroke="#8f2d3b" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <h2 style="font-family:'Fraunces',serif; font-size:1.7rem; margin-bottom:0.4rem;">${s.name}</h2>
+          <div class="track-steps">${nodesHtml}</div>
+          <div class="track-wrap">${controlsHtml}</div>
+        `;
+
+        if (body.querySelector('#next-step-btn')) {
+          body.querySelector('#next-step-btn').onclick = () => {
+            step++;
+            renderStep();
+          };
+        }
+        if (body.querySelector('#restart-journey')) {
+          body.querySelector('#restart-journey').onclick = () => {
+            step = 0;
+            renderStep();
+          };
+        }
+        body.querySelectorAll('[data-choice]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.choice, 10);
+            if (idx === s.answer) {
+              step++;
+              renderStep();
+            } else {
+              body.querySelector('#step-feedback').textContent = "Pas tout à fait, essaie encore !";
+            }
+          };
+        });
+      }
+
+      renderStep();
+      overlay.classList.add('active');
+    }
+
+    document.getElementById('close-full-view').onclick = () => {
+      document.getElementById('full-view').classList.remove('active');
+    };
 
     const daysData = [
       {
         day: 1,
-        icon: 'tree',
-        tag: "Ouverture",
-        title: "Notre Noël à distance",
+        caption: "Premier matin",
         render: () => `
-          <div class="modal-illustration">
-            <svg width="70" height="70" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="30" fill="rgba(255,224,224,0.1)" stroke="#f3cf8a" stroke-width="1.5"/>
-              <path d="M32 12L18 30h8l-6 14h24l-6-14h8L32 12z" fill="#1b4332" stroke="#f3cf8a" stroke-width="1.5"/>
-              <circle cx="32" cy="11" r="3" fill="#f3cf8a"/>
-              <circle cx="29" cy="25" r="2" fill="#ff9eb5"/>
-              <circle cx="35" cy="35" r="2" fill="#f3cf8a"/>
+          <div class="illustration-banner">
+            <svg width="90" height="64" viewBox="0 0 90 64">
+              <rect x="25" y="24" width="40" height="32" rx="5" fill="#8f2d3b"/>
+              <line x1="45" y1="24" x2="45" y2="56" stroke="#d9a44b" stroke-width="4"/>
+              <line x1="25" y1="40" x2="65" y2="40" stroke="#d9a44b" stroke-width="4"/>
+              <path d="M45 24 C36 14, 26 18, 34 24 C26 28, 36 30, 45 24 Z" fill="#f5c96b"/>
+              <path d="M45 24 C54 14, 64 18, 56 24 C64 28, 54 30, 45 24 Z" fill="#f5c96b"/>
             </svg>
           </div>
-          <p>Bienvenue dans ton calendrier de l'Avent fait sur mesure.</p>
-          <p style="margin-top:0.8rem;">On n'est peut-être pas dans la même pièce tous les jours, mais je voulais que tu aies une petite preuve d'amour chaque matin jusqu'au 24. Passe une très belle journée mon cœur.</p>
+          <p>Premier jour du calendrier. Même quand on n'est pas côte à côte, j'avais envie de te préparer un petit rituel pour décembre.</p>
+          <p style="margin-top:0.75rem;">Chaque jour, une nouvelle case s'ouvrira. Passe une super journée.</p>
         `
       },
       {
         day: 2,
-        icon: 'heart',
-        tag: "Mini-jeu",
-        title: "Attrape les cœurs",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Attrape 8 cœurs pour débloquer ton petit mot du jour :</p>
-            <div class="game-area" id="catch-area" style="height:185px; position:relative; overflow:hidden;">
-              <button class="btn-primary" id="start-catch">Lancer le jeu</button>
-            </div>
-            <p id="catch-score" style="margin-top:0.6rem; font-size:0.85rem; color:var(--gold); font-weight:600;"></p>
+        caption: "Question sur moi",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Petite question simple pour voir si tu suis :</p>
+            <p style="margin-top:0.7rem; font-weight:700; color:var(--berry);">Quel est mon rappeur préféré ?</p>
+            <button class="option-btn" data-ans="false">Jul</button>
+            <button class="option-btn" data-ans="true">Central Cee</button>
+            <button class="option-btn" data-ans="false">Booba</button>
+            <p id="q-res-2" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
-          const area = container.querySelector('#catch-area');
-          const scoreTxt = container.querySelector('#catch-score');
-          container.querySelector('#start-catch').onclick = () => {
-            let score = 0;
-            area.innerHTML = '';
-            scoreTxt.textContent = 'Cœurs attrapés : 0 / 8';
-            const spawn = () => {
-              if (score >= 8) {
-                area.innerHTML = '<p style="padding-top:55px; color:var(--accent-pink); font-weight:600;">Gagné ! Même à distance, tu as attrapé le mien depuis longtemps.</p>';
-                return;
-              }
-              const target = document.createElement('button');
-              target.textContent = '♥';
-              target.style.cssText = `
-                position:absolute;
-                left:${Math.random() * 78 + 6}%;
-                top:${Math.random() * 68 + 10}%;
-                background:linear-gradient(135deg, #ff9eb5, #f3cf8a);
-                color:#13050a;
-                border:none;
-                border-radius:50%;
-                width:36px;
-                height:36px;
-                font-size:1.15rem;
-                font-weight:bold;
-                cursor:pointer;
-                box-shadow:0 4px 12px rgba(0,0,0,0.4);
-              `;
-              target.onclick = () => {
-                score++;
-                scoreTxt.textContent = `Cœurs attrapés : ${score} / 8`;
-                target.remove();
-                spawn();
-              };
-              area.appendChild(target);
+          el.querySelectorAll('.option-btn').forEach(b => {
+            b.onclick = () => {
+              el.querySelector('#q-res-2').textContent = b.dataset.ans === 'true'
+                ? "Bien vu ! Central Cee direct."
+                : "Raté, cherche encore !";
             };
-            spawn();
-          };
+          });
         }
       },
       {
         day: 3,
-        icon: 'gift',
-        tag: "Bon à distance",
-        title: "Contrôle total du film",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Pour notre rendez-vous film de ce soir (ou le soir de ton choix), voici ton privilège officiel :</p>
-            <div class="voucher-card">
-              <h4>Pass Télécommande Absolue</h4>
-              <p style="font-size:0.88rem; color:var(--text-main);">Tu choisis le film ou la série ce soir, zéro négociation possible, même si c'est un film de Noël cliché.</p>
+        caption: "Le chemin vers moi",
+        render: (el) => {
+          el.innerHTML = `
+            <div class="illustration-banner">
+              <svg width="110" height="54" viewBox="0 0 110 54">
+                <circle cx="24" cy="27" r="10" fill="#8f2d3b"/>
+                <path d="M38 27 L72 27" stroke="#284b3c" stroke-width="3" stroke-dasharray="4 4"/>
+                <circle cx="86" cy="27" r="10" fill="#d9a44b"/>
+              </svg>
             </div>
-            <button class="btn-primary" id="claim-v1">Activer pour ce soir</button>
+            <p>Un petit parcours où tu avances étape par étape jusqu'à moi, ouvert en grand sur cet onglet.</p>
+            <button class="btn-berry" id="open-journey-btn">Ouvrir le parcours</button>
           `;
-          container.querySelector('#claim-v1').onclick = function() {
-            this.textContent = 'Pass activé — Envoie-moi le titre du film !';
-            this.disabled = true;
+          el.querySelector('#open-journey-btn').onclick = () => {
+            document.getElementById('modal-backdrop').classList.remove('active');
+            openJourneyFullView();
           };
         }
       },
       {
         day: 4,
-        icon: 'star',
-        tag: "Private Joke",
-        title: "Le test ultime",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Question très sérieuse pour vérifier si je te connais bien :</p>
-            <div class="game-area">
-              <p style="margin-bottom:0.8rem; font-weight:600; color:var(--gold);">Quel est le combo gastronomique de tes rêves ?</p>
-              <button class="btn-outline" id="btn-food-ok">Du surimi + une pizza à l'ananas</button>
-              <button class="btn-outline" id="btn-food-no">Une salade verte sans sauce</button>
-              <p id="food-res" style="margin-top:0.9rem; color:var(--accent-pink); font-size:0.9rem;"></p>
-            </div>
+        caption: "À table",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Encore une petite question tranquille sur moi :</p>
+            <p style="margin-top:0.7rem; font-weight:700; color:var(--berry);">Quel est mon plat préféré ?</p>
+            <button class="option-btn" data-ok="false">Pizza à l'ananas</button>
+            <button class="option-btn" data-ok="true">Les lasagnes</button>
+            <button class="option-btn" data-ok="false">Du surimi nature</button>
+            <p id="q-res-4" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
-          container.querySelector('#btn-food-ok').onclick = () => {
-            container.querySelector('#food-res').textContent = "Je le savais... L'ananas sur la pizza reste un crime culinaire à mes yeux, mais comme c'est toi, je te pardonne tout.";
-          };
-          container.querySelector('#btn-food-no').onclick = () => {
-            container.querySelector('#food-res').textContent = "Menteuse ! On sait tous les deux que tu préfères le surimi et l'ananas sur la pizza.";
-          };
-        }
-      },
-      {
-        day: 5,
-        icon: 'tree',
-        tag: "Mini-jeu",
-        title: "Memory de Noël",
-        render: (container) => {
-          const symbols = ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D'].sort(() => Math.random() - 0.5);
-          const labels = { A: '♥', B: '★', C: '❄', D: '✦' };
-          let flipped = [];
-          let matched = 0;
-
-          container.innerHTML = `
-            <p>Retrouve les 4 paires cachées sous les cartes :</p>
-            <div class="memory-grid" id="mem-grid"></div>
-            <p id="mem-msg" style="margin-top:0.8rem; color:var(--gold); font-size:0.9rem; font-weight:600;"></p>
-          `;
-          const grid = container.querySelector('#mem-grid');
-          const msg = container.querySelector('#mem-msg');
-
-          symbols.forEach((sym) => {
-            const card = document.createElement('div');
-            card.className = 'mem-card';
-            card.textContent = '?';
-            card.onclick = () => {
-              if (flipped.length === 2 || card.classList.contains('flipped')) return;
-              card.classList.add('flipped');
-              card.textContent = labels[sym];
-              flipped.push({ card, sym });
-
-              if (flipped.length === 2) {
-                if (flipped[0].sym === flipped[1].sym) {
-                  matched++;
-                  flipped = [];
-                  if (matched === 4) {
-                    msg.textContent = 'Bravo ! Aussi rapide que brillante.';
-                  }
-                } else {
-                  setTimeout(() => {
-                    flipped.forEach(item => {
-                      item.card.classList.remove('flipped');
-                      item.card.textContent = '?';
-                    });
-                    flipped = [];
-                  }, 650);
-                }
-              }
+          el.querySelectorAll('.option-btn').forEach(b => {
+            b.onclick = () => {
+              el.querySelector('#q-res-4').textContent = b.dataset.ok === 'true'
+                ? "Exact, rien de mieux que des bonnes lasagnes."
+                : "Non ça c'est plutôt ton délire à toi !";
             };
-            grid.appendChild(card);
           });
         }
       },
       {
+        day: 5,
+        caption: "Ce soir on regarde quoi ?",
+        render: (el) => {
+          const movies = [
+            "Un film de Noël bien réconfortant",
+            "Une comédie pour rigoler ensemble",
+            "Un thriller pour rester à fond pendant tout le film",
+            "Un classique que l'un des deux n'a jamais vu"
+          ];
+          el.innerHTML = `
+            <p>Pour notre soirée film à distance, tire une piste au hasard :</p>
+            <div class="box-panel" style="text-align:center;">
+              <p id="mv-pick" style="font-weight:700; color:var(--berry); min-height:40px; display:flex; align-items:center; justify-content:center;">Clique pour choisir</p>
+              <button class="btn-berry" id="mv-btn">Tirer une idée</button>
+            </div>
+          `;
+          el.querySelector('#mv-btn').onclick = () => {
+            el.querySelector('#mv-pick').textContent = movies[Math.floor(Math.random() * movies.length)];
+          };
+        }
+      },
+      {
         day: 6,
-        icon: 'gift',
-        tag: "Ticket à gratter",
-        title: "Surprise cachée",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Gratte la carte dorée avec ton doigt ou ta souris :</p>
-            <div class="scratch-box">
-              <div class="scratch-secret">Bon officiel pour un stock illimité de surimi (et une pizza à l'ananas que je te regarderai manger de loin).</div>
+        caption: "À gratter",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Gratte la zone dorée pour voir ce qui se cache dessous :</p>
+            <div class="scratch-wrap">
+              <div class="scratch-under">Tu as droit à un appel spécial ce soir où je t'écoute parler de tout ce que tu veux.</div>
               <canvas id="scratch-canvas"></canvas>
             </div>
           `;
           setTimeout(() => {
-            const canvas = container.querySelector('#scratch-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, '#c89d54');
-            grad.addColorStop(1, '#f3cf8a');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#13050a';
+            const c = el.querySelector('#scratch-canvas');
+            const ctx = c.getContext('2d');
+            c.width = c.offsetWidth;
+            c.height = c.offsetHeight;
+            ctx.fillStyle = '#d9a44b';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#2a1416';
             ctx.font = 'bold 14px Plus Jakarta Sans';
             ctx.textAlign = 'center';
-            ctx.fillText('Gratte ici pour découvrir', canvas.width / 2, canvas.height / 2 + 5);
-
-            let isDrawing = false;
-            const scratch = (x, y) => {
+            ctx.fillText('Gratte ici', c.width / 2, c.height / 2 + 5);
+            let down = false;
+            const wipe = (x, y) => {
               ctx.globalCompositeOperation = 'destination-out';
               ctx.beginPath();
               ctx.arc(x, y, 22, 0, Math.PI * 2);
               ctx.fill();
             };
-
-            canvas.addEventListener('mousedown', () => isDrawing = true);
-            canvas.addEventListener('mouseup', () => isDrawing = false);
-            canvas.addEventListener('mousemove', (e) => {
-              if (!isDrawing) return;
-              const rect = canvas.getBoundingClientRect();
-              scratch(e.clientX - rect.left, e.clientY - rect.top);
-            });
-            canvas.addEventListener('touchmove', (e) => {
+            c.onmousedown = () => down = true;
+            window.onmouseup = () => down = false;
+            c.onmousemove = (e) => {
+              if (!down) return;
+              const r = c.getBoundingClientRect();
+              wipe(e.clientX - r.left, e.clientY - r.top);
+            };
+            c.ontouchmove = (e) => {
               e.preventDefault();
-              const rect = canvas.getBoundingClientRect();
-              const touch = e.touches[0];
-              scratch(touch.clientX - rect.left, touch.clientY - rect.top);
-            }, { passive: false });
-          }, 50);
+              const r = c.getBoundingClientRect();
+              const t = e.touches[0];
+              wipe(t.clientX - r.left, t.clientY - r.top);
+            };
+          }, 40);
         }
       },
       {
         day: 7,
-        icon: 'heart',
-        tag: "Encouragement",
-        title: "Quand la distance pèse",
+        caption: "Un petit mot",
         render: () => `
-          <p>Petit rappel au cas où tu aurais un coup de mou aujourd'hui :</p>
-          <p style="margin-top:0.8rem; color:var(--accent-pink); font-weight:500;">Les kilomètres ne changent absolument rien à ce que je ressens pour toi. Chaque jour qui passe nous rapproche un peu plus du moment où je pourrai enfin te serrer dans mes bras.</p>
-          <p style="margin-top:0.8rem;">Courage pour ta journée, j'ai hâte qu'on s'appelle ce soir.</p>
+          <p>Je voulais juste te dire que même quand on est loin l'un de l'autre, tu comptes énormément pour moi.</p>
+          <p style="margin-top:0.75rem;">J'aime nos moments simples, nos appels et la façon dont tu es.</p>
         `
       },
       {
         day: 8,
-        icon: 'star',
-        tag: "Mini-jeu",
-        title: "Pierre, Feuille, Ciseaux",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Si tu me bats, tu gagnes un gage que je dois réaliser ce soir en appel :</p>
-            <div class="game-area">
-              <button class="btn-outline" data-move="Pierre">Pierre</button>
-              <button class="btn-outline" data-move="Feuille">Feuille</button>
-              <button class="btn-outline" data-move="Ciseaux">Ciseaux</button>
-              <p id="rps-res" style="margin-top:1rem; color:var(--gold); font-size:0.92rem;"></p>
-            </div>
+        caption: "Les paires",
+        render: (el) => {
+          const pairs = ['1', '2', '3', '4', '1', '2', '3', '4'].sort(() => Math.random() - 0.5);
+          const sym = { '1': '♥', '2': '★', '3': '❄', '4': '♪' };
+          let open = [];
+          let found = 0;
+          el.innerHTML = `
+            <p>Trouve les 4 paires :</p>
+            <div class="mem-board" id="mem-b"></div>
+            <p id="mem-done" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>
           `;
-          const moves = ['Pierre', 'Feuille', 'Ciseaux'];
-          container.querySelectorAll('[data-move]').forEach(btn => {
-            btn.onclick = () => {
-              const user = btn.dataset.move;
-              const bot = moves[Math.floor(Math.random() * 3)];
-              let outcome = '';
-              if (user === bot) outcome = `Égalité (${bot}) — rejoue !`;
-              else if (
-                (user === 'Pierre' && bot === 'Ciseaux') ||
-                (user === 'Feuille' && bot === 'Pierre') ||
-                (user === 'Ciseaux' && bot === 'Feuille')
-              ) {
-                outcome = `Tu as gagné (${user} bat ${bot}) ! Fais un screen et donne-moi mon gage pour l'appel de ce soir.`;
-              } else {
-                outcome = `J'ai gagné (${bot} bat ${user}), mais je t'autorise à rejouer jusqu'à ce que tu gagnes.`;
+          const board = el.querySelector('#mem-b');
+          pairs.forEach(code => {
+            const tile = document.createElement('div');
+            tile.className = 'mem-tile';
+            tile.textContent = '?';
+            tile.onclick = () => {
+              if (open.length === 2 || tile.classList.contains('open')) return;
+              tile.classList.add('open');
+              tile.textContent = sym[code];
+              open.push({ tile, code });
+              if (open.length === 2) {
+                if (open[0].code === open[1].code) {
+                  found++;
+                  open = [];
+                  if (found === 4) el.querySelector('#mem-done').textContent = "Bien joué !";
+                } else {
+                  setTimeout(() => {
+                    open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; });
+                    open = [];
+                  }, 600);
+                }
               }
-              container.querySelector('#rps-res').textContent = outcome;
             };
+            board.appendChild(tile);
           });
         }
       },
       {
         day: 9,
-        icon: 'tree',
-        tag: "Date à distance",
-        title: "Idée de soirée à deux",
-        render: (container) => {
-          const ideas = [
-            "Regarder un film de Noël en synchro avec chocolat chaud chacun de son côté",
-            "Faire un quiz ou un jeu en ligne en partage d'écran pendant l'appel",
-            "Commander ou préparer le même repas et dîner ensemble en visio",
-            "Se faire écouter chacun une playlist de 5 musiques en expliquant pourquoi",
-            "S'endormir en appel après avoir refait le monde pendant des heures"
-          ];
-          container.innerHTML = `
-            <p>Tire au sort le programme de notre prochaine soirée en appel :</p>
-            <div class="game-area">
-              <p id="date-idea" style="font-weight:600; color:var(--accent-pink); min-height:52px; display:flex; align-items:center; justify-content:center;">Clique pour tirer une idée</p>
-              <button class="btn-primary" id="spin-date">Tirer notre date</button>
-            </div>
+        caption: "Question légère",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Encore une petite question sur moi :</p>
+            <p style="margin-top:0.7rem; font-weight:700; color:var(--berry);">Qu'est-ce que je préfère faire le soir après notre film ?</p>
+            <button class="option-btn" data-ok="true">Rester en appel avec toi</button>
+            <button class="option-btn" data-ok="false">Faire du repassage</button>
+            <button class="option-btn" data-ok="false">Compter les cailloux</button>
+            <p id="q-res-9" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
-          container.querySelector('#spin-date').onclick = () => {
-            const pick = ideas[Math.floor(Math.random() * ideas.length)];
-            container.querySelector('#date-idea').textContent = pick;
-          };
+          el.querySelectorAll('.option-btn').forEach(b => {
+            b.onclick = () => {
+              el.querySelector('#q-res-9').textContent = b.dataset.ok === 'true'
+                ? "Évidemment, rester en appel avec toi."
+                : "Sérieusement ? Tu me connais mieux que ça.";
+            };
+          });
         }
       },
       {
         day: 10,
-        icon: 'heart',
-        tag: "Bien-être",
-        title: "Respire deux minutes",
+        caption: "Courage",
         render: () => `
-          <p>Si tu as eu une journée chargée, pose ton téléphone 20 secondes et suis le rythme du cercle :</p>
-          <div class="breath-circle">Respire</div>
-          <p style="text-align:center; font-size:0.86rem; color:var(--text-muted);">Je suis fier de tout ce que tu gères. Ce soir, on se pose tranquillement ensemble.</p>
+          <div class="illustration-banner">
+            <svg width="80" height="56" viewBox="0 0 80 56">
+              <path d="M40 46 C22 34, 14 22, 24 14 C31 9, 37 14, 40 20 C43 14, 49 9, 56 14 C66 22, 58 34, 40 46 Z" fill="#8f2d3b"/>
+            </svg>
+          </div>
+          <p>Si aujourd'hui tu as besoin d'un coup de boost : tu fais de ton mieux et c'est déjà beaucoup. Je suis fier de toi.</p>
         `
       },
       {
         day: 11,
-        icon: 'star',
-        tag: "Mini-jeu",
-        title: "Le chiffre secret",
-        render: (container) => {
-          const secret = Math.floor(Math.random() * 20) + 1;
-          let tries = 0;
-          container.innerHTML = `
-            <p>Je pense à un nombre entre 1 et 20. Devine lequel en un minimum d'essais :</p>
-            <div class="game-area">
-              <input type="number" id="guess-input" min="1" max="20" placeholder="1 - 20" style="padding:0.65rem; border-radius:10px; border:1px solid var(--gold-dim); background:#220a13; color:#fff; width:95px; text-align:center;" />
-              <button class="btn-primary" id="guess-btn" style="margin-top:0; margin-left:0.5rem;">Tester</button>
-              <p id="guess-hint" style="margin-top:0.8rem; color:var(--gold); font-size:0.9rem;"></p>
+        caption: "À distance",
+        render: (el) => {
+          el.innerHTML = `
+            <div class="box-panel" style="text-align:center;">
+              <p style="font-family:'Fraunces',serif; font-size:1.35rem; color:var(--berry);">Bon Soirée Calme</p>
+              <p style="margin-top:0.45rem; font-size:0.9rem;">Ce soir, on met le film que tu veux et on reste en appel tranquille.</p>
+              <button class="btn-pine" id="claim-11">Mettre de côté</button>
             </div>
           `;
-          container.querySelector('#guess-btn').onclick = () => {
-            const val = parseInt(container.querySelector('#guess-input').value, 10);
-            const hint = container.querySelector('#guess-hint');
-            if (!val) return;
-            tries++;
-            if (val === secret) {
-              hint.textContent = `Trouvé en ${tries} essai(s) ! C'était bien ${secret}.`;
-            } else if (val < secret) {
-              hint.textContent = "C'est plus grand.";
-            } else {
-              hint.textContent = "C'est plus petit.";
-            }
-          };
-        }
-      },
-      {
-        day: 12,
-        icon: 'gift',
-        tag: "Moitié du chemin",
-        title: "Déjà 12 jours",
-        render: () => `
-          <p>On est déjà à la moitié du calendrier. Merci pour tous nos appels du soir et tous nos films partagés.</p>
-          <p style="margin-top:0.8rem; color:var(--accent-pink);">Même à travers un écran, tu arrives à rendre mes journées mille fois plus belles.</p>
-        `
-      },
-      {
-        day: 13,
-        icon: 'heart',
-        tag: "Dose d'amour",
-        title: "Boîte à vérités",
-        render: (container) => {
-          const notes = [
-            "Tu es la plus belle chose qui me soit arrivée.",
-            "J'attends notre appel du soir avec impatience toute la journée.",
-            "Tu es magnifique, même en pyjama devant un film.",
-            "J'adore ton rire plus que tout.",
-            "Même ton amour pour la pizza à l'ananas ne m'empêchera pas de t'aimer."
-          ];
-          let idx = 0;
-          container.innerHTML = `
-            <p>Clique autant de fois que tu veux dès que tu as besoin d'un rappel :</p>
-            <div class="game-area">
-              <p id="comp-text" style="font-size:1.02rem; color:var(--accent-pink); font-weight:600;">${notes[0]}</p>
-              <button class="btn-primary" id="next-comp">Encore un</button>
-            </div>
-          `;
-          container.querySelector('#next-comp').onclick = () => {
-            idx = (idx + 1) % notes.length;
-            container.querySelector('#comp-text').textContent = notes[idx];
-          };
-        }
-      },
-      {
-        day: 14,
-        icon: 'tree',
-        tag: "Bon à distance",
-        title: "Appel nocturne illimité",
-        render: (container) => {
-          container.innerHTML = `
-            <div class="voucher-card">
-              <h4>Pass Appel Sans Fin</h4>
-              <p style="font-size:0.88rem; color:var(--text-main);">Valable ce soir : interdiction de raccrocher tant que tu n'as pas envie de dormir.</p>
-            </div>
-            <button class="btn-primary" id="claim-v2">Valider ce pass</button>
-          `;
-          container.querySelector('#claim-v2').onclick = function() {
-            this.textContent = 'Pass validé — Prépare ton oreiller';
+          el.querySelector('#claim-11').onclick = function() {
+            this.textContent = "C'est noté pour ce soir";
             this.disabled = true;
           };
         }
       },
       {
-        day: 15,
-        icon: 'star',
-        tag: "Mini-jeu",
-        title: "Test de réflexes",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Attends que le cadre devienne doré, puis clique le plus vite possible :</p>
-            <div class="game-area" id="reflex-box" style="cursor:pointer; user-select:none; padding:2rem;">
-              <span id="reflex-text">Clique ici pour commencer</span>
-            </div>
+        day: 12,
+        caption: "Déjà 12",
+        render: () => `
+          <p>On arrive à la moitié du calendrier. Merci pour tous nos moments partagés, même à travers un écran.</p>
+        `
+      },
+      {
+        day: 13,
+        caption: "Question sur moi",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Petite question sur moi :</p>
+            <p style="margin-top:0.7rem; font-weight:700; color:var(--berry);">Qu'est-ce que je pense de la pizza à l'ananas ?</p>
+            <button class="option-btn" data-ok="true">Que je n'aime pas du tout ça</button>
+            <button class="option-btn" data-ok="false">Que c'est mon plat sacré</button>
+            <p id="q-res-13" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
-          const box = container.querySelector('#reflex-box');
-          const txt = container.querySelector('#reflex-text');
-          let state = 'idle';
-          let startTime = 0;
-          let timer = null;
-
-          box.onclick = () => {
-            if (state === 'idle') {
-              state = 'waiting';
-              box.style.background = '#3a1220';
-              txt.textContent = 'Attends le signal...';
-              timer = setTimeout(() => {
-                state = 'ready';
-                box.style.background = '#f3cf8a';
-                box.style.color = '#13050a';
-                txt.textContent = 'CLIQUE MAINTENANT !';
-                startTime = Date.now();
-              }, Math.random() * 2500 + 1200);
-            } else if (state === 'waiting') {
-              clearTimeout(timer);
-              state = 'idle';
-              box.style.background = 'rgba(14, 4, 8, 0.65)';
-              txt.textContent = 'Trop tôt ! Clique pour réessayer.';
-            } else if (state === 'ready') {
-              const diff = Date.now() - startTime;
-              state = 'idle';
-              box.style.background = 'rgba(14, 4, 8, 0.65)';
-              box.style.color = '#fff6f7';
-              txt.textContent = `${diff} ms ! Réflexes au top. Clique pour rejouer.`;
-            }
+          el.querySelectorAll('.option-btn').forEach(b => {
+            b.onclick = () => {
+              el.querySelector('#q-res-13').textContent = b.dataset.ok === 'true'
+                ? "Tu le sais très bien, je n'aime pas ça du tout !"
+                : "Jamais de la vie.";
+            };
+          });
+        }
+      },
+      {
+        day: 14,
+        caption: "Attrape-les",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Clique sur 6 étoiles :</p>
+            <div class="box-panel" id="star-zone" style="height:165px; position:relative; overflow:hidden; text-align:center;">
+              <button class="btn-berry" id="start-stars">Commencer</button>
+            </div>
+            <p id="star-count" style="margin-top:0.6rem; font-weight:600; color:var(--berry);"></p>
+          `;
+          const zone = el.querySelector('#star-zone');
+          const cnt = el.querySelector('#star-count');
+          el.querySelector('#start-stars').onclick = () => {
+            let n = 0;
+            zone.innerHTML = '';
+            cnt.textContent = '0 / 6';
+            const pop = () => {
+              if (n >= 6) {
+                zone.innerHTML = '<p style="padding-top:52px; font-weight:700; color:var(--pine);">Fini !</p>';
+                return;
+              }
+              const btn = document.createElement('button');
+              btn.textContent = '★';
+              btn.style.cssText = `position:absolute; left:${Math.random()*75+8}%; top:${Math.random()*65+10}%; width:34px; height:34px; border-radius:50%; border:none; background:#d9a44b; color:#2a1416; font-weight:bold; cursor:pointer;`;
+              btn.onclick = () => {
+                n++;
+                cnt.textContent = `${n} / 6`;
+                btn.remove();
+                pop();
+              };
+              zone.appendChild(btn);
+            };
+            pop();
           };
         }
       },
       {
-        day: 16,
-        icon: 'heart',
-        tag: "Encouragement",
-        title: "Je suis fier de toi",
+        day: 15,
+        caption: "Petit rappel",
         render: () => `
-          <p>Je voulais juste te dire à quel point je suis fier de toi. Même quand tu as l'impression de courir partout ou de douter, tu assures.</p>
-          <p style="margin-top:0.8rem; color:var(--gold);">N'oublie jamais que je suis ton premier supporter.</p>
+          <p>Tu n'as pas besoin d'être parfaite tous les jours. Je t'apprécie exactement comme tu es.</p>
+        `
+      },
+      {
+        day: 16,
+        caption: "Le surimi",
+        render: () => `
+          <p>On ne comptera plus le nombre de fois où tu manges du surimi... mais sache que même là-dessus, ça fait partie de nos petits délires.</p>
         `
       },
       {
         day: 17,
-        icon: 'gift',
-        tag: "Mini-jeu",
-        title: "Le dilemme du soir",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Qu'est-ce qui te ferait le plus plaisir ce soir ?</p>
-            <div class="game-area">
-              <button class="btn-outline" id="opt-a">Un marathon de films ensemble</button>
-              <button class="btn-outline" id="opt-b">Un appel de 3 heures à rigoler</button>
-              <p id="choice-res" style="margin-top:0.9rem; color:var(--accent-pink); font-size:0.9rem;"></p>
-            </div>
+        caption: "Question du jour",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Encore une petite question tranquille sur moi :</p>
+            <p style="margin-top:0.7rem; font-weight:700; color:var(--berry);">Quel est le meilleur programme pour un soir d'hiver ensemble ?</p>
+            <button class="option-btn" data-ok="true">Un film puis un appel</button>
+            <button class="option-btn" data-ok="false">Dormir à 17h sans parler</button>
+            <p id="q-res-17" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
-          const show = () => {
-            container.querySelector('#choice-res').textContent = 'On fait les deux ce soir, comme ça pas besoin de choisir.';
-          };
-          container.querySelector('#opt-a').onclick = show;
-          container.querySelector('#opt-b').onclick = show;
+          el.querySelectorAll('.option-btn').forEach(b => {
+            b.onclick = () => {
+              el.querySelector('#q-res-17').textContent = b.dataset.ok === 'true'
+                ? "Toujours un film et notre appel derrière."
+                : "Sûrement pas !";
+            };
+          });
         }
       },
       {
         day: 18,
-        icon: 'star',
-        tag: "Souvenir",
-        title: "Nos soirées ciné",
-        render: () => `
-          <p>C'est fou comme regarder un film chacun derrière notre écran est devenu l'un de mes rituels préférés.</p>
-          <div class="game-area" style="text-align:left;">
-            <p style="color:var(--gold); font-weight:600;">3, 2, 1... Play !</p>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.4rem;">Peu importe le film qu'on regarde, tant que j'entends tes réactions en direct.</p>
-          </div>
-        `
-      },
-      {
-        day: 19,
-        icon: 'tree',
-        tag: "Mot doux",
-        title: "Ce qui nous rend forts",
-        render: () => `
-          <p>Beaucoup de gens ont peur de la distance, mais avec toi c'est une évidence. On transforme chaque kilomètre en impatience de se retrouver.</p>
-          <p style="margin-top:0.8rem; color:var(--accent-pink);">Merci d'être aussi présente dans ma vie.</p>
-        `
-      },
-      {
-        day: 20,
-        icon: 'heart',
-        tag: "Mini-jeu",
-        title: "Mot codé",
-        render: (container) => {
-          container.innerHTML = `
-            <p>Remets ces lettres dans l'ordre pour trouver un truc que tu adores (et qui me fait peur) : <strong>I - R - U - S - M - I</strong></p>
-            <div class="game-area">
-              <input type="text" id="word-in" placeholder="Ta réponse..." style="padding:0.6rem; border-radius:10px; border:1px solid var(--gold-dim); background:#220a13; color:#fff; text-align:center;" />
-              <button class="btn-primary" id="word-btn" style="margin-top:0; margin-left:0.4rem;">Valider</button>
-              <p id="word-res" style="margin-top:0.8rem; color:var(--gold);"></p>
-            </div>
+        caption: "Vers moi",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Tu veux refaire le petit parcours jusqu'à moi en grand sur cet onglet ?</p>
+            <button class="btn-pine" id="reopen-j">Lancer le parcours</button>
           `;
-          container.querySelector('#word-btn').onclick = () => {
-            const val = container.querySelector('#word-in').value.trim().toUpperCase();
-            const res = container.querySelector('#word-res');
-            if (val === 'SURIMI') {
-              res.textContent = 'Exact ! Ton péché mignon officiel.';
-            } else {
-              res.textContent = 'Indice : petits bâtonnets blancs et orange dans le frigo...';
-            }
+          el.querySelector('#reopen-j').onclick = () => {
+            document.getElementById('modal-backdrop').classList.remove('active');
+            openJourneyFullView();
           };
         }
       },
       {
-        day: 21,
-        icon: 'tree',
-        tag: "Hiver",
-        title: "Premier jour d'hiver",
+        day: 19,
+        caption: "Douceur",
         render: () => `
-          <p>Aujourd'hui c'est officiellement l'hiver. Il fait froid dehors, alors couvre-toi bien et mets ton plaid le plus doux pour notre film de ce soir.</p>
+          <p>J'adore nos appels où on parle de tout et de rien, et ceux où on se laisse juste porter par le moment.</p>
+        `
+      },
+      {
+        day: 20,
+        caption: "À deux",
+        render: () => `
+          <p>La distance est parfois pénible, mais elle nous rend aussi plus attentifs l'un à l'autre. Et ce n'est que temporaire.</p>
+        `
+      },
+      {
+        day: 21,
+        caption: "Hiver",
+        render: () => `
+          <p>L'hiver est bien installé. Couvre-toi bien, fais-toi un truc chaud et garde ta bonne humeur.</p>
         `
       },
       {
         day: 22,
-        icon: 'gift',
-        tag: "Bon à distance",
-        title: "Joker Véto Absolu",
-        render: (container) => {
-          container.innerHTML = `
-            <div class="voucher-card">
-              <h4>Carte Joker</h4>
-              <p style="font-size:0.88rem; color:var(--text-main);">Te donne le droit d'imposer ton choix sur n'importe quel sujet pendant notre appel, sans que je puisse râler.</p>
+        caption: "Privilège",
+        render: (el) => {
+          el.innerHTML = `
+            <div class="box-panel" style="text-align:center;">
+              <p style="font-family:'Fraunces',serif; font-size:1.35rem; color:var(--berry);">Joker Appel Long</p>
+              <p style="margin-top:0.45rem; font-size:0.9rem;">Tu as le droit de garder l'appel ouvert aussi longtemps que tu veux ce soir.</p>
+              <button class="btn-berry" id="claim-22">Garder ce joker</button>
             </div>
-            <button class="btn-primary" id="claim-v3">Garder ce joker</button>
           `;
-          container.querySelector('#claim-v3').onclick = function() {
-            this.textContent = 'Joker enregistré dans ton inventaire';
+          el.querySelector('#claim-22').onclick = function() {
+            this.textContent = "Joker activé";
             this.disabled = true;
           };
         }
       },
       {
         day: 23,
-        icon: 'star',
-        tag: "Demain le 24",
-        title: "Plus qu'un dodo",
+        caption: "Presque la fin",
         render: () => `
-          <p>Demain, c'est la dernière case du calendrier. J'espère que ces 23 premiers jours t'ont donné le sourire.</p>
-          <p style="margin-top:0.8rem; color:var(--gold);">Rendez-vous demain pour la grande finale.</p>
+          <p>Plus qu'un jour avant le 24. J'espère que ce calendrier t'a fait plaisir jusqu'ici.</p>
         `
       },
       {
         day: 24,
-        icon: 'heart',
-        tag: "24 Décembre",
-        title: "100 raisons de t'aimer",
+        caption: "100 raisons de t'aimer",
         render: () => {
-          const listHtml = hundredReasons.map((r, i) => `
-            <div class="reason-item"><span class="reason-num">#${i + 1}</span> ${r}</div>
-          `).join('');
+          const rows = hundredReasons.map((txt, idx) =>
+            `<div class="hundred-row"><span class="hundred-idx">${idx + 1}.</span>${txt}</div>`
+          ).join('');
           return `
-            <p>Pour cette dernière case du 24 décembre, je voulais t'écrire tout ce qui fait que je t'aime autant, jour après jour :</p>
-            <div class="reasons-scroll">${listHtml}</div>
-            <p style="margin-top:1rem; color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-style:italic; text-align:center;">Joyeux Noël mon amour, je t'aime fort.</p>
+            <p>Pour le 24, voici 100 raisons de t'aimer :</p>
+            <div class="hundred-box">${rows}</div>
+            <p style="margin-top:0.9rem; font-family:'Fraunces',serif; font-size:1.25rem; color:var(--berry); text-align:center;">Joyeux Noël, je t'aime.</p>
           `;
         }
       }
     ];
 
-    // ==========================================
-    // GÉNÉRATION DE LA GRILLE & MODALE
-    // ==========================================
     const grid = document.getElementById('calendar-grid');
     const modalBackdrop = document.getElementById('modal-backdrop');
-    const modalDayLabel = document.getElementById('modal-day-label');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBody = document.getElementById('modal-body');
-    const closeModalBtn = document.getElementById('close-modal');
+    const modalKicker = document.getElementById('modal-kicker');
+    const modalHeading = document.getElementById('modal-heading');
+    const modalContent = document.getElementById('modal-content');
+    const closeModal = document.getElementById('close-modal');
 
-    const openedDays = JSON.parse(localStorage.getItem('openedAdventDaysV2') || '[]');
+    const opened = JSON.parse(localStorage.getItem('adventOpenedV3') || '[]');
 
     daysData.forEach(item => {
       const card = document.createElement('div');
-      card.className = 'day-card'
-        + (openedDays.includes(item.day) ? ' opened' : '')
-        + (item.day === 24 ? ' special-24' : '');
+      card.className = 'door'
+        + (opened.includes(item.day) ? ' opened' : '')
+        + (item.day === 24 ? ' door-24' : '');
 
       card.innerHTML = `
-        <div class="day-top">
-          <span class="day-num">${item.day}</span>
-          ${icons[item.icon] || icons.heart}
+        <div class="door-top">
+          <span class="door-num">${item.day}</span>
+          <span class="door-opened-mark"></span>
         </div>
-        <div class="day-bottom">
-          <span class="day-tag">${item.tag}</span>
-          <div class="day-title">${item.title}</div>
-        </div>
+        <div class="door-caption">${item.caption}</div>
       `;
 
       card.onclick = () => {
-        if (!openedDays.includes(item.day)) {
-          openedDays.push(item.day);
-          localStorage.setItem('openedAdventDaysV2', JSON.stringify(openedDays));
+        if (!opened.includes(item.day)) {
+          opened.push(item.day);
+          localStorage.setItem('adventOpenedV3', JSON.stringify(opened));
           card.classList.add('opened');
         }
-        modalDayLabel.textContent = `Case ${item.day} — ${item.tag}`;
-        modalTitle.textContent = item.title;
-        modalBody.innerHTML = '';
-
-        const result = item.render(modalBody);
-        if (typeof result === 'string') {
-          modalBody.innerHTML = result;
-        }
+        modalKicker.textContent = `Case ${item.day}`;
+        modalHeading.textContent = item.caption;
+        modalContent.innerHTML = '';
+        const res = item.render(modalContent);
+        if (typeof res === 'string') modalContent.innerHTML = res;
         modalBackdrop.classList.add('active');
       };
 
       grid.appendChild(card);
     });
 
-    closeModalBtn.onclick = () => modalBackdrop.classList.remove('active');
+    closeModal.onclick = () => modalBackdrop.classList.remove('active');
     modalBackdrop.onclick = (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('active');
     };
 
-    // ==========================================
-    // COMPTE À REBOURS JUSQU'À MINUIT
-    // ==========================================
-    function updateCountdown() {
+    function tickCountdown() {
       const now = new Date();
-      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-      const diff = tomorrow - now;
-
-      const h = Math.floor(diff / (1000 * 60 * 60));
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diff = Math.max(0, next - now);
+      document.getElementById('cd-h').textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
 
-    // ==========================================
-    // NEIGE & PAILLETTES DORÉES EN ARRIÈRE-PLAN
-    // ==========================================
-    const snowCanvas = document.getElementById('snow-canvas');
-    const sCtx = snowCanvas.getContext('2d');
-    let flakes = [];
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snow = [];
 
-    function resizeSnow() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
+    function sizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeSnow);
-    resizeSnow();
+    window.addEventListener('resize', sizeCanvas);
+    sizeCanvas();
 
-    for (let i = 0; i < 65; i++) {
-      flakes.push({
-        x: Math.random() * snowCanvas.width,
-        y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.4 + 0.8,
-        d: Math.random() * 0.7 + 0.25,
-        gold: Math.random() > 0.65
+    for (let i = 0; i < 50; i++) {
+      snow.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        v: Math.random() * 0.65 + 0.25
       });
     }
 
-    function drawSnow() {
-      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-
-      flakes.forEach(f => {
-        sCtx.beginPath();
-        sCtx.fillStyle = f.gold ? 'rgba(243, 207, 138, 0.45)' : 'rgba(255, 235, 240, 0.35)';
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        sCtx.fill();
-
-        f.y += f.d;
-        f.x += Math.sin(f.y * 0.012) * 0.35;
-        if (f.y > snowCanvas.height) {
-          f.y = -5;
-          f.x = Math.random() * snowCanvas.width;
+    function loopSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(251, 242, 230, 0.35)';
+      ctx.beginPath();
+      snow.forEach(p => {
+        ctx.moveTo(p.x, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      });
+      ctx.fill();
+      snow.forEach(p => {
+        p.y += p.v;
+        p.x += Math.sin(p.y * 0.01) * 0.3;
+        if (p.y > canvas.height) {
+          p.y = -4;
+          p.x = Math.random() * canvas.width;
         }
       });
-      requestAnimationFrame(drawSnow);
+      requestAnimationFrame(loopSnow);
     }
-    drawSnow();
+    loopSnow();
   </script>
 </body>
 </html>
