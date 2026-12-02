@@ -515,7 +515,7 @@
 
     .ask-question {
       font-family: 'Fraunces', serif;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
@@ -558,7 +558,6 @@
       color: var(--berry-dark);
     }
 
-    /* Déchirer le ruban cadeau au glissé */
     .ribbon-track {
       position: relative;
       height: 58px;
@@ -601,7 +600,6 @@
       white-space: nowrap;
     }
 
-    /* Vitre embuée à désembuer + grattage */
     .scratch-wrap {
       position: relative;
       height: 140px;
@@ -631,7 +629,6 @@
       height: 100%;
     }
 
-    /* Languette surprise à tirer */
     .pull-stage {
       margin-top: 0.8rem;
       background: #fff;
@@ -660,42 +657,20 @@
       display: none;
     }
 
-    .ice-block {
-      height: 150px;
-      background: linear-gradient(135deg, #ffe0e0, #f9c5d1);
-      border: 2px solid var(--berry);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-      margin-top: 0.7rem;
-      transition: transform 0.08s;
-    }
-
-    .ice-block:active {
-      transform: scale(0.95);
-    }
-
-    .mem-board {
+    .mem-board-6 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
       margin-top: 0.8rem;
     }
 
     .mem-tile {
-      aspect-ratio: 1;
-      border-radius: 12px;
+      aspect-ratio: 1.15;
+      border-radius: 14px;
       background: var(--berry);
       color: #fff;
       font-family: 'Fraunces', serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -887,7 +862,7 @@
 
   <div class="container">
     <header>
-      <div><span class="test-chip">Version Test — Toutes les cases ouvertes</span></div>
+      <div><span class="test-chip">Version Test — 24 cases uniques</span></div>
 
       <div class="music-pill">
         <span>Musique (dès 0:53)</span>
@@ -895,7 +870,7 @@
       </div>
 
       <h1>24 Cadeaux d'Hiver</h1>
-      <p class="subtitle">Des petits paquets à ouvrir jour après jour, entre magie de Noël, jeux tactiles et tendresse.</p>
+      <p class="subtitle">Chaque paquet a son propre petit geste intuitif sur téléphone, des questions sur moi et trois histoires.</p>
 
       <div class="calendar-widgets">
         <div class="widget-box">
@@ -976,7 +951,7 @@
       if (!musicPlaying) startMusic();
     }, { once: true });
 
-    // Helper 3 histoires
+    // Helper 3 histoires (Cases 1, 12, 23)
     function mountStory(el, chapters, finalReward) {
       let idx = 0;
       let bonusNote = "";
@@ -1142,7 +1117,7 @@
       "Tout simplement parce que c'est toi, et que je t'aime à la folie."
     ];
 
-    // Parcours sur le même onglet
+    // Parcours sur le même onglet (Case 4)
     function openJourneyFullView() {
       const overlay = document.getElementById('full-view');
       const body = document.getElementById('full-view-body');
@@ -1170,7 +1145,7 @@
           controlsHtml = `
             <div class="story-ending" style="text-align:center;">
               <p style="font-size:1.05rem;">Tu es arrivée jusqu'à moi !</p>
-              <p style="margin-top:0.45rem; font-weight:500;">Cadeau débloqué : on joue à un jeu de plateau et je n'ai pas le droit de m'énerver.</p>
+              <p style="margin-top:0.45rem; font-weight:500;">Cadeau : on joue à un jeu de plateau et je n'ai pas le droit de m'énerver.</p>
               <button class="btn-primary" id="restart-journey">Refaire le trajet</button>
             </div>
           `;
@@ -1216,106 +1191,11 @@
       document.getElementById('full-view').classList.remove('active');
     };
 
-    // Helper : Déchirer le ruban cadeau au glissé
-    function mountRibbonTear(el, rewardText) {
-      el.innerHTML = `
-        <p>Fais glisser le ruban de gauche à droite pour déchirer le paquet :</p>
-        <div class="ribbon-track" id="rib-track">
-          <div class="ribbon-fill" id="rib-fill"></div>
-          <div class="ribbon-thumb" id="rib-thumb">Glisse le ruban →</div>
-        </div>
-        <div class="story-ending" id="rib-prize" style="display:none;">${rewardText}</div>
-      `;
-      const track = el.querySelector('#rib-track');
-      const fill = el.querySelector('#rib-fill');
-      const thumb = el.querySelector('#rib-thumb');
-      const prize = el.querySelector('#rib-prize');
-      let dragging = false, done = false;
-
-      function updatePos(clientX) {
-        if (done) return;
-        const rect = track.getBoundingClientRect();
-        const maxX = Math.max(10, rect.width - thumb.offsetWidth - 8);
-        let dx = Math.max(0, Math.min(maxX, clientX - rect.left - 4));
-        thumb.style.transform = `translateX(${dx}px)`;
-        const pct = Math.min(100, Math.round((dx / maxX) * 100));
-        fill.style.width = pct + '%';
-        if (pct >= 88) {
-          done = true;
-          thumb.textContent = "Ruban déchiré !";
-          fill.style.width = "100%";
-          prize.style.display = "block";
-        }
-      }
-
-      thumb.addEventListener('mousedown', () => { dragging = true; });
-      window.addEventListener('mouseup', () => { dragging = false; });
-      window.addEventListener('mousemove', (e) => { if (dragging) updatePos(e.clientX); });
-      thumb.addEventListener('touchstart', (e) => { dragging = true; updatePos(e.touches[0].clientX); }, { passive: true });
-      window.addEventListener('touchmove', (e) => { if (dragging) updatePos(e.touches[0].clientX); }, { passive: true });
-      window.addEventListener('touchend', () => { dragging = false; });
-    }
-
-    // Helper : Désembuer la vitre au doigt
-    function mountDefogGlass(el, hiddenText) {
-      el.innerHTML = `
-        <p>Passe ton doigt sur la vitre embuée pour effacer la buée et lire le message :</p>
-        <div class="scratch-wrap">
-          <div class="scratch-under">${hiddenText}</div>
-          <canvas id="scratch-canvas"></canvas>
-        </div>
-      `;
-      setTimeout(() => {
-        const c = el.querySelector('#scratch-canvas');
-        if (!c) return;
-        const ctx = c.getContext('2d');
-        c.width = c.offsetWidth; c.height = c.offsetHeight;
-        ctx.fillStyle = 'rgba(235, 244, 250, 0.96)';
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = '#475569';
-        ctx.font = 'bold 14px Plus Jakarta Sans';
-        ctx.textAlign = 'center';
-        ctx.fillText('Vitre embuée — frotte avec ton doigt', c.width / 2, c.height / 2 + 5);
-        let down = false;
-        const wipe = (x, y) => {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.beginPath();
-          ctx.arc(x, y, 25, 0, Math.PI * 2);
-          ctx.fill();
-        };
-        c.onmousedown = () => down = true;
-        window.onmouseup = () => down = false;
-        c.onmousemove = (e) => { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } };
-        c.ontouchstart = (e) => { const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
-        c.ontouchmove = (e) => { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
-      }, 40);
-    }
-
-    // Helper : Tirer la languette surprise
-    function mountPullTab(el, prizeText) {
-      el.innerHTML = `
-        <p>Tire la languette jusqu'au bout pour faire sortir la surprise :</p>
-        <div class="pull-stage">
-          <div style="font-weight:700; color:var(--berry); margin-bottom:0.4rem;" id="pull-pct">0 %</div>
-          <input type="range" min="0" max="100" value="0" class="pull-range" id="pull-slider" />
-          <div class="pull-reveal" id="pull-box">${prizeText}</div>
-        </div>
-      `;
-      const slider = el.querySelector('#pull-slider');
-      const pctEl = el.querySelector('#pull-pct');
-      const box = el.querySelector('#pull-box');
-      slider.oninput = () => {
-        const v = parseInt(slider.value, 10);
-        pctEl.textContent = v + ' %';
-        if (v >= 95) {
-          box.style.display = 'block';
-          pctEl.textContent = 'Sortie !';
-        }
-      };
-    }
-
-    // 24 cases : 3 histoires + jeux tactiles variés + questions sur moi
+    // ==========================================
+    // 24 CASES : CHAQUE CASE EST DIFFÉRENTE
+    // ==========================================
     const daysData = [
+      // CASE 1 : HISTOIRE 1/3
       {
         day: 1,
         caption: "Le début de décembre",
@@ -1323,28 +1203,54 @@
           {
             paragraphs: [
               "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
-              "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour : des petits gestes tactiles sur ton téléphone, des questions sur moi et trois petites histoires."
+              "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour : des gestes simples sur ton téléphone, des questions sur moi et trois petites histoires."
             ],
             choices: [
-              { label: "Prête à ouvrir la suite jour après jour", reply: "Parfait, installe-toi bien." },
-              { label: "J'ai déjà envie de voir ce que tu as caché", reply: "Patience, un cadeau par jour." }
+              { label: "Prête à ouvrir la suite", reply: "Parfait, installe-toi bien." },
+              { label: "J'ai hâte de voir ce que tu as mis", reply: "Chaque case a son petit truc." }
             ]
           },
           {
-            paragraphs: [
-              "Même à distance, chaque petit moment partagé compte. Bonne ouverture du calendrier."
-            ]
+            paragraphs: ["Même à distance, chaque petit moment partagé compte."]
           }
-        ], "Cadeau du jour : on se fait un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.")
+        ], "Cadeau : on joue à un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.")
       },
+
+      // CASE 2 : DÉCHIRER LE RUBAN EN GLISSANT
       {
         day: 2,
         caption: "Déchire le ruban",
-        render: (el) => mountRibbonTear(
-          el,
-          "Cadeau gagné : bon pour un appel ce soir même si je suis crevé après mes cours."
-        )
+        render: (el) => {
+          el.innerHTML = `
+            <p>Fais glisser le ruban jusqu'au bout pour ouvrir le paquet :</p>
+            <div class="ribbon-track" id="rib-track">
+              <div class="ribbon-fill" id="rib-fill"></div>
+              <div class="ribbon-thumb" id="rib-thumb">Glisse →</div>
+            </div>
+            <div class="story-ending" id="rib-prize" style="display:none;">Cadeau : bon pour un appel ce soir même si je suis crevé après mes cours.</div>
+          `;
+          const track = el.querySelector('#rib-track'), fill = el.querySelector('#rib-fill'), thumb = el.querySelector('#rib-thumb'), prize = el.querySelector('#rib-prize');
+          let dragging = false, done = false;
+          const move = (cx) => {
+            if (done) return;
+            const r = track.getBoundingClientRect();
+            const maxX = Math.max(10, r.width - thumb.offsetWidth - 8);
+            const dx = Math.max(0, Math.min(maxX, cx - r.left - 4));
+            thumb.style.transform = `translateX(${dx}px)`;
+            const pct = Math.round((dx / maxX) * 100);
+            fill.style.width = pct + '%';
+            if (pct >= 88) { done = true; thumb.textContent = "Ouvert !"; fill.style.width = "100%"; prize.style.display = "block"; }
+          };
+          thumb.onmousedown = () => dragging = true;
+          window.addEventListener('mouseup', () => dragging = false);
+          window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
+          thumb.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); }, { passive: true });
+          window.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+          window.addEventListener('touchend', () => dragging = false);
+        }
       },
+
+      // CASE 3 : QUESTION SUR MOI #1
       {
         day: 3,
         caption: "À me demander #1",
@@ -1354,77 +1260,88 @@
           "Envoie-moi cette question ce soir, je te raconte exactement ce que je me suis dit."
         )
       },
+
+      // CASE 4 : PARCOURS PLEIN ÉCRAN MÊME ONGLET
       {
         day: 4,
         caption: "Le parcours",
         render: (el) => {
-          el.innerHTML = `
-            <p>Avance étape par étape sur ton écran jusqu'à l'arrivée :</p>
-            <button class="btn-primary" id="open-j4" style="width:100%;">Lancer le parcours</button>
-          `;
+          el.innerHTML = `<p>Avance étape par étape sur ton écran :</p><button class="btn-primary" id="open-j4" style="width:100%;">Lancer le parcours</button>`;
           el.querySelector('#open-j4').onclick = () => {
             document.getElementById('modal-backdrop').classList.remove('active');
             openJourneyFullView();
           };
         }
       },
+
+      // CASE 5 : DÉSEMBUER LA VITRE AU DOIGT
       {
         day: 5,
         caption: "Vitre embuée",
-        render: (el) => mountDefogGlass(
-          el,
-          "Cadeau caché : ce soir tu peux me poser 3 questions et je te réponds sans esquiver."
-        )
+        render: (el) => {
+          el.innerHTML = `
+            <p>Frotte avec ton doigt pour effacer la buée et lire le cadeau :</p>
+            <div class="scratch-wrap">
+              <div class="scratch-under">Cadeau : ce soir tu peux me poser 3 questions et je te réponds sans esquiver.</div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+          `;
+          setTimeout(() => {
+            const c = el.querySelector('#scratch-canvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            c.width = c.offsetWidth; c.height = c.offsetHeight;
+            ctx.fillStyle = 'rgba(235, 244, 250, 0.96)'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#475569'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
+            ctx.fillText('Passe ton doigt sur la vitre', c.width / 2, c.height / 2 + 5);
+            let down = false;
+            const wipe = (x, y) => { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x, y, 25, 0, Math.PI * 2); ctx.fill(); };
+            c.onmousedown = () => down = true; window.addEventListener('mouseup', () => down = false);
+            c.onmousemove = (e) => { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } };
+            c.ontouchstart = (e) => { const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+            c.ontouchmove = (e) => { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+          }, 40);
+        }
       },
+
+      // CASE 6 : RELIER LES ÉTOILES (1 -> 5)
       {
         day: 6,
         caption: "Relie les étoiles",
         render: (el) => {
-          let nextStar = 1;
+          let nextStar = 1, prev = null;
           el.innerHTML = `
             <p>Touche les étoiles dans l'ordre de <strong>1 à 5</strong> :</p>
-            <div class="panel-soft" style="position:relative; height:190px; overflow:hidden;" id="star-sky">
+            <div class="panel-soft" style="position:relative; height:185px; overflow:hidden;" id="star-sky">
               <svg id="star-lines" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></svg>
             </div>
             <p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>
           `;
-          const sky = el.querySelector('#star-sky');
-          const svg = el.querySelector('#star-lines');
-          const pts = [
-            { n: 1, x: 18, y: 65 },
-            { n: 2, x: 38, y: 24 },
-            { n: 3, x: 52, y: 74 },
-            { n: 4, x: 74, y: 28 },
-            { n: 5, x: 85, y: 68 }
-          ];
-          let prev = null;
+          const sky = el.querySelector('#star-sky'), svg = el.querySelector('#star-lines');
+          const pts = [{ n: 1, x: 18, y: 65 }, { n: 2, x: 38, y: 24 }, { n: 3, x: 52, y: 74 }, { n: 4, x: 74, y: 28 }, { n: 5, x: 85, y: 68 }];
           pts.forEach(p => {
             const btn = document.createElement('button');
             btn.textContent = p.n;
             btn.style.cssText = `position:absolute; left:calc(${p.x}% - 20px); top:calc(${p.y}% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #b8294c; background:#fff; color:#2d1019; font-weight:700; cursor:pointer; touch-action:manipulation;`;
             btn.onclick = () => {
-              if (p.n !== nextStar) {
-                el.querySelector('#star-msg').textContent = `Touche d'abord le numéro ${nextStar} !`;
-                return;
-              }
+              if (p.n !== nextStar) { el.querySelector('#star-msg').textContent = `Touche le ${nextStar} d'abord.`; return; }
               btn.style.background = '#ffe0e0';
               if (prev) {
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', prev.x + '%');
-                line.setAttribute('y1', prev.y + '%');
-                line.setAttribute('x2', p.x + '%');
-                line.setAttribute('y2', p.y + '%');
-                line.setAttribute('stroke', '#b8294c');
-                line.setAttribute('stroke-width', '2.5');
+                line.setAttribute('x1', prev.x + '%'); line.setAttribute('y1', prev.y + '%');
+                line.setAttribute('x2', p.x + '%'); line.setAttribute('y2', p.y + '%');
+                line.setAttribute('stroke', '#b8294c'); line.setAttribute('stroke-width', '2.5');
                 svg.appendChild(line);
               }
               prev = p; nextStar++;
-              el.querySelector('#star-msg').textContent = nextStar > 5 ? "Cadeau : on fait une partie de jeu de plateau et je n'ai pas le droit de m'énerver !" : `Bien ! Touche le ${nextStar}.`;
+              el.querySelector('#star-msg').textContent = nextStar > 5 ? "Cadeau : un bon dîner lasagnes dès qu'on se retrouve." : `Bien ! Touche le ${nextStar}.`;
             };
             sky.appendChild(btn);
           });
         }
       },
+
+      // CASE 7 : QUESTION SUR MOI #2
       {
         day: 7,
         caption: "À me demander #2",
@@ -1434,47 +1351,65 @@
           "Pose-moi cette question quand on s'appelle ce soir, tu risques d'être surprise."
         )
       },
+
+      // CASE 8 : TIRER LA LANGUETTE SURPRISE
       {
         day: 8,
         caption: "Languette surprise",
-        render: (el) => mountPullTab(
-          el,
-          "Cadeau : un gros câlin / un moment rien qu'à nous dès qu'on est côte à côte."
-        )
-      },
-      {
-        day: 9,
-        caption: "Mot mystère",
         render: (el) => {
           el.innerHTML = `
-            <p>Touche les lettres dans le bon ordre pour former le mot caché :</p>
-            <div class="panel-soft" style="text-align:center;">
-              <div id="word-slots" style="font-size:1.4rem; font-weight:700; letter-spacing:0.25em; color:var(--berry); min-height:36px;">_ _ _ _ _</div>
-              <div id="letter-btns" style="display:flex; justify-content:center; gap:0.45rem; margin-top:0.8rem; flex-wrap:wrap;"></div>
-              <button class="btn-primary" id="reset-w" style="margin-top:0.7rem; padding:0.45rem 0.9rem; min-height:36px; font-size:0.8rem;">Effacer</button>
-              <p id="res-9" style="margin-top:0.7rem; font-weight:600; color:var(--pine);"></p>
+            <p>Tire la languette jusqu'au bout pour faire sortir la surprise :</p>
+            <div class="pull-stage">
+              <div style="font-weight:700; color:var(--berry); margin-bottom:0.4rem;" id="pull-pct">0 %</div>
+              <input type="range" min="0" max="100" value="0" class="pull-range" id="pull-slider" />
+              <div class="pull-reveal" id="pull-box">Cadeau : on joue à un jeu de plateau et je n'ai pas le droit de m'énerver.</div>
             </div>
           `;
-          const letters = ['V', 'H', 'R', 'I', 'E'];
-          let built = "";
-          const slots = el.querySelector('#word-slots');
-          const box = el.querySelector('#letter-btns');
-          letters.forEach((l) => {
-            const b = document.createElement('button');
-            b.textContent = l;
-            b.style.cssText = "width:46px; height:46px; border-radius:12px; border:1.5px solid #b8294c; background:#fff; font-weight:700; font-size:1.1rem; cursor:pointer; touch-action:manipulation;";
-            b.onclick = () => {
-              if (built.length >= 5) return;
-              built += l;
-              slots.textContent = built.padEnd(5, '_').split('').join(' ');
-              if (built === 'HIVER') el.querySelector('#res-9').textContent = "Trouvé : HIVER !";
-              else if (built.length === 5) el.querySelector('#res-9').textContent = "Pas ça, appuie sur Effacer.";
-            };
-            box.appendChild(b);
-          });
-          el.querySelector('#reset-w').onclick = () => { built = ""; slots.textContent = "_ _ _ _ _"; el.querySelector('#res-9').textContent = ""; };
+          const slider = el.querySelector('#pull-slider'), pctEl = el.querySelector('#pull-pct'), box = el.querySelector('#pull-box');
+          slider.oninput = () => {
+            const v = parseInt(slider.value, 10);
+            pctEl.textContent = v + ' %';
+            if (v >= 95) { box.style.display = 'block'; pctEl.textContent = 'Sortie !'; }
+          };
         }
       },
+
+      // CASE 9 : SUITE LUMINEUSE EXPRESS (3 TOUCHES)
+      {
+        day: 9,
+        caption: "Suite de Noël",
+        render: (el) => {
+          const seq = ['Cœur', 'Étoile', 'Flocon'];
+          let step = 0;
+          el.innerHTML = `
+            <p>Appuie sur les 3 symboles dans cet ordre précis : <strong>Cœur → Étoile → Flocon</strong>.</p>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">
+              <button class="btn-primary" data-s="Cœur" style="width:100%;">♥ Cœur</button>
+              <button class="btn-primary" data-s="Étoile" style="width:100%;">★ Étoile</button>
+              <button class="btn-primary" data-s="Flocon" style="width:100%;">❄ Flocon</button>
+            </div>
+            <p id="seq-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>
+          `;
+          el.querySelectorAll('[data-s]').forEach(b => {
+            b.onclick = () => {
+              if (b.dataset.s === seq[step]) {
+                step++;
+                if (step === seq.length) {
+                  el.querySelector('#seq-res').textContent = "Réussi ! Cadeau : on écoute du Central Cee en appel ce soir.";
+                  step = 0;
+                } else {
+                  el.querySelector('#seq-res').textContent = `Bien (${step}/3)...`;
+                }
+              } else {
+                step = 0;
+                el.querySelector('#seq-res').textContent = "Raté, recommence : Cœur → Étoile → Flocon.";
+              }
+            };
+          });
+        }
+      },
+
+      // CASE 10 : QUESTION SUR MOI #3
       {
         day: 10,
         caption: "À me demander #3",
@@ -1484,21 +1419,35 @@
           "Demande-moi ça ce soir, surtout après une grosse journée de cours."
         )
       },
+
+      // CASE 11 : DEUX BOÎTES, UN SEUL CHOIX
       {
         day: 11,
-        caption: "Déchire le ruban #2",
-        render: (el) => mountRibbonTear(
-          el,
-          "Cadeau : même avec de la pizza à l'ananas dans les parages, je te laisse gagner un point."
-        )
+        caption: "Deux boîtes",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Choisis une seule des deux boîtes :</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; margin-top:0.75rem;">
+              <button class="btn-primary" id="box-a" style="width:100%;">Boîte Douceur</button>
+              <button class="btn-rose" id="box-b" style="width:100%;">Boîte Plateau</button>
+            </div>
+            <div class="story-ending" id="box-out" style="display:none;"></div>
+          `;
+          const out = el.querySelector('#box-out');
+          const lock = () => { el.querySelector('#box-a').disabled = true; el.querySelector('#box-b').disabled = true; out.style.display = 'block'; };
+          el.querySelector('#box-a').onclick = () => { lock(); out.textContent = "Tu as ouvert la Boîte Douceur : appel du soir garanti même si j'ai les yeux qui piquent."; };
+          el.querySelector('#box-b').onclick = () => { lock(); out.textContent = "Tu as ouvert la Boîte Plateau : on joue ensemble et je n'ai pas le droit de m'énerver."; };
+        }
       },
+
+      // CASE 12 : HISTOIRE 2/3
       {
         day: 12,
         caption: "La moitié du chemin",
         render: (el) => mountStory(el, [
           {
             paragraphs: [
-              "Nous voilà déjà au douzième jour. La moitié des cadeaux est passée, et on garde notre rythme : chacun sa journée, puis nos appels et nos moments ensemble.",
+              "Déjà le douzième jour. La moitié des cadeaux est passée, et on garde notre rythme : chacun sa journée, puis nos appels et nos moments ensemble.",
               "J'aime bien quand tu me donnes des surnoms comme « mon loulou » ou « mon chat » — même si je fais semblant de rien, ça me fait toujours sourire."
             ],
             choices: [
@@ -1506,13 +1455,11 @@
               { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
             ]
           },
-          {
-            paragraphs: [
-              "Encore douze cases avant le 24. Merci d'être là chaque soir."
-            ]
-          }
-        ], "Cadeau : on joue à un jeu de plateau — et je n'ai absolument pas le droit de m'énerver.")
+          { paragraphs: ["Encore douze paquets avant le 24."] }
+        ], "Cadeau : même avec de la pizza à l'ananas dans les parages, je te laisse gagner ce point.")
       },
+
+      // CASE 13 : QUESTION SUR MOI #4
       {
         day: 13,
         caption: "À me demander #4",
@@ -1522,21 +1469,43 @@
           "Copie la question et envoie-la-moi pour voir si on a la même destination en tête."
         )
       },
+
+      // CASE 14 : CIBLE À TOUCHER 3 FOIS
       {
         day: 14,
-        caption: "Vitre givrée",
-        render: (el) => mountDefogGlass(
-          el,
-          "Cadeau : un dîner lasagnes quand on se retrouve."
-        )
+        caption: "Attrape le cœur",
+        render: (el) => {
+          let hits = 0;
+          el.innerHTML = `
+            <p>Touche le cœur <strong>3 fois</strong> quand il bouge :</p>
+            <div class="panel-soft" style="position:relative; height:165px; overflow:hidden;" id="target-arena">
+              <button id="target-heart" style="position:absolute; left:38%; top:35%; width:54px; height:54px; border-radius:50%; border:2px solid #b8294c; background:#ffe0e0; color:#b8294c; font-size:1.4rem; font-weight:700; cursor:pointer; touch-action:manipulation; transition:left 0.25s, top 0.25s;">♥</button>
+            </div>
+            <p id="target-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>
+          `;
+          const btn = el.querySelector('#target-heart');
+          btn.onclick = () => {
+            hits++;
+            if (hits < 3) {
+              btn.style.left = Math.floor(Math.random() * 68 + 6) + '%';
+              btn.style.top = Math.floor(Math.random() * 58 + 8) + '%';
+              el.querySelector('#target-msg').textContent = `Touché ${hits} / 3 !`;
+            } else {
+              btn.disabled = true;
+              el.querySelector('#target-msg').textContent = "3 / 3 ! Cadeau : dès qu'on se voit, on mange ce que tu veux (même du surimi).";
+            }
+          };
+        }
       },
+
+      // CASE 15 : REMPLIR LA JAUGE
       {
         day: 15,
         caption: "Jauge d'énergie",
         render: (el) => {
           let pct = 0;
           el.innerHTML = `
-            <p>Tapote vite sur le bouton pour remplir la jauge à 100 % :</p>
+            <p>Tapote vite pour remplir la jauge à 100 % :</p>
             <div class="panel-soft" style="text-align:center;">
               <div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>
               <button class="btn-primary" id="b-15" style="width:100%;">Tapoter !</button>
@@ -1546,10 +1515,12 @@
           el.querySelector('#b-15').onclick = () => {
             pct = Math.min(100, pct + 14);
             el.querySelector('#g-15').style.width = pct + '%';
-            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % atteint ! Énergie prête pour ce soir.";
+            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % ! Cadeau : je reste en appel avec toi aussi tard que tu veux ce soir.";
           };
         }
       },
+
+      // CASE 16 : QUESTION SUR MOI #5
       {
         day: 16,
         caption: "À me demander #5",
@@ -1559,38 +1530,71 @@
           "Pose-moi la question ce soir, je te répondrai sans filtre."
         )
       },
+
+      // CASE 17 : STOPPER LE CURSEUR AU BON MOMENT
       {
         day: 17,
-        caption: "Languette du soir",
-        render: (el) => mountPullTab(
-          el,
-          "Cadeau : on met du Central Cee en fond et on discute tranquille ce soir."
-        )
+        caption: "Stop au centre",
+        render: (el) => {
+          let pos = 0, dir = 1, stopped = false;
+          el.innerHTML = `
+            <p>Appuie sur <strong>Stop</strong> quand le curseur est proche du milieu (40–60 %) :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <div style="position:relative; height:24px; background:#fff; border:1.5px solid var(--berry); border-radius:999px; overflow:hidden;">
+                <div style="position:absolute; left:40%; width:20%; top:0; bottom:0; background:rgba(255,224,224,0.9);"></div>
+                <div id="cur-17" style="position:absolute; left:0; top:2px; bottom:2px; width:14px; border-radius:999px; background:var(--berry);"></div>
+              </div>
+              <button class="btn-primary" id="stop-17" style="width:100%;">Stop</button>
+              <p id="res-17" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>
+            </div>
+          `;
+          const cur = el.querySelector('#cur-17');
+          const iv = setInterval(() => {
+            if (stopped) return;
+            pos += dir * 3;
+            if (pos >= 94) { pos = 94; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            cur.style.left = pos + '%';
+          }, 22);
+          el.querySelector('#stop-17').onclick = () => {
+            if (stopped) return;
+            stopped = true; clearInterval(iv);
+            el.querySelector('#res-17').textContent = (pos >= 36 && pos <= 62)
+              ? `Bien visé (${pos} %) ! Cadeau : revanche au jeu de plateau sans que je m'énerve.`
+              : `Arrêté à ${pos} %. Pas grave, tu as quand même le droit à un câlin dès qu'on se voit.`;
+          };
+        }
       },
+
+      // CASE 18 : MEMORY EXPRESS (6 CARTES / 3 PAIRES)
       {
         day: 18,
-        caption: "Les paires de Noël",
+        caption: "3 paires express",
         render: (el) => {
-          const pairs = ['1', '2', '3', '4', '1', '2', '3', '4'].sort(() => Math.random() - 0.5);
-          const sym = { '1': '♥', '2': '★', '3': '❄', '4': '✦' };
+          const cards = ['1', '2', '3', '1', '2', '3'].sort(() => Math.random() - 0.5);
+          const sym = { '1': '♥', '2': '★', '3': '❄' };
           let open = [], found = 0;
-          el.innerHTML = `<p>Retourne les cartes deux par deux :</p><div class="mem-board" id="mem-8"></div><p id="m-8" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>`;
-          const board = el.querySelector('#mem-8');
-          pairs.forEach(code => {
+          el.innerHTML = `<p>Trouve les 3 paires :</p><div class="mem-board-6" id="mem-18"></div><p id="m-18" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>`;
+          const board = el.querySelector('#mem-18');
+          cards.forEach(code => {
             const tile = document.createElement('div');
             tile.className = 'mem-tile'; tile.textContent = '?';
             tile.onclick = () => {
               if (open.length === 2 || tile.classList.contains('open')) return;
               tile.classList.add('open'); tile.textContent = sym[code]; open.push({ tile, code });
               if (open.length === 2) {
-                if (open[0].code === open[1].code) { found++; open = []; if (found === 4) el.querySelector('#m-8').textContent = "Bravo !"; }
-                else setTimeout(() => { open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; }); open = []; }, 550);
+                if (open[0].code === open[1].code) {
+                  found++; open = [];
+                  if (found === 3) el.querySelector('#m-18').textContent = "Bravo ! Cadeau : un petit mot rien que pour toi ce soir.";
+                } else setTimeout(() => { open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; }); open = []; }, 500);
               }
             };
             board.appendChild(tile);
           });
         }
       },
+
+      // CASE 19 : CADENAS À CODE (2412)
       {
         day: 19,
         caption: "Coffre secret",
@@ -1600,12 +1604,11 @@
             <p>Entre le code à 4 chiffres (Indice : <strong>2412</strong>) :</p>
             <div class="panel-soft" style="text-align:center;">
               <div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--berry); min-height:36px;">- - - -</div>
-              <div class="pad-grid" id="pad-14"></div>
+              <div class="pad-grid" id="pad-19"></div>
               <p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>
             </div>
           `;
-          const pad = el.querySelector('#pad-14');
-          const disp = el.querySelector('#code-disp');
+          const pad = el.querySelector('#pad-19'), disp = el.querySelector('#code-disp');
           ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(k => {
             const btn = document.createElement('button');
             btn.className = 'pad-key'; btn.textContent = k;
@@ -1613,7 +1616,7 @@
               if (k === 'C') { code = ""; disp.textContent = "- - - -"; el.querySelector('#pad-res').textContent = ""; return; }
               if (k === 'OK') {
                 el.querySelector('#pad-res').textContent = code === '2412'
-                  ? "Coffre ouvert ! Bon pour une revanche au jeu de plateau sans râler."
+                  ? "Coffre ouvert ! Cadeau : on fait une partie de jeu de plateau et je n'ai pas le droit de m'énerver."
                   : "Mauvais code, essaie 2412 !";
                 return;
               }
@@ -1623,6 +1626,8 @@
           });
         }
       },
+
+      // CASE 20 : QUESTION SUR MOI #6
       {
         day: 20,
         caption: "À me demander #6",
@@ -1632,29 +1637,34 @@
           "Dernière question à me poser ce soir en appel."
         )
       },
+
+      // CASE 21 : ATTRAPER 5 CŒURS EN TAPOTANT
       {
         day: 21,
-        caption: "3 cartes surprises",
+        caption: "5 cœurs à toucher",
         render: (el) => {
-          const prizes = [
-            "On joue à un jeu de plateau et je n'ai pas le droit de m'énerver.",
-            "Je reste en appel avec toi aussi tard que tu veux ce soir.",
-            "Dès qu'on se voit, je te prépare ou je t'invite à manger ce que tu veux (même du surimi)."
-          ];
+          let count = 0;
           el.innerHTML = `
-            <p>Touche l'une des trois cartes :</p>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">
-              <button class="btn-primary" data-o="0" style="width:100%;">Carte 1</button>
-              <button class="btn-primary" data-o="1" style="width:100%;">Carte 2</button>
-              <button class="btn-primary" data-o="2" style="width:100%;">Carte 3</button>
-            </div>
-            <p id="r-21" style="margin-top:0.85rem; font-weight:600; color:var(--berry); text-align:center;"></p>
+            <p>Touche les 5 boutons cœur pour ouvrir le paquet :</p>
+            <div class="panel-soft" id="h-row" style="display:flex; justify-content:space-between; gap:0.35rem;"></div>
+            <p id="h-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>
           `;
-          el.querySelectorAll('[data-o]').forEach(b => {
-            b.onclick = () => { el.querySelector('#r-21').textContent = prizes[b.dataset.o]; };
-          });
+          const row = el.querySelector('#h-row');
+          for (let i = 0; i < 5; i++) {
+            const b = document.createElement('button');
+            b.textContent = '♡';
+            b.style.cssText = "flex:1; height:48px; border-radius:12px; border:1.5px solid #b8294c; background:#fff; color:#b8294c; font-size:1.25rem; font-weight:700; cursor:pointer; touch-action:manipulation;";
+            b.onclick = () => {
+              if (b.disabled) return;
+              b.disabled = true; b.style.background = '#ffe0e0'; b.textContent = '♥'; count++;
+              if (count === 5) el.querySelector('#h-res').textContent = "5 / 5 ! Cadeau : tu as un passe-droit sur une question difficile ce soir.";
+            };
+            row.appendChild(b);
+          }
         }
       },
+
+      // CASE 22 : PIERRE FEUILLE CISEAUX
       {
         day: 22,
         caption: "Duel rapide",
@@ -1684,6 +1694,8 @@
           });
         }
       },
+
+      // CASE 23 : HISTOIRE 3/3
       {
         day: 23,
         caption: "La veille du 24",
@@ -1698,13 +1710,11 @@
               { label: "Merci pour tout ce mois", reply: "C'est moi qui te remercie d'être toi." }
             ]
           },
-          {
-            paragraphs: [
-              "Rendez-vous demain pour ouvrir le 24."
-            ]
-          }
+          { paragraphs: ["Rendez-vous demain pour ouvrir le 24."] }
         ], "Fin de la case 23 : dors bien ce soir, demain c'est le grand final.")
       },
+
+      // CASE 24 : LES 100 RAISONS DE T'AIMER
       {
         day: 24,
         caption: "100 raisons de t'aimer",
@@ -1728,7 +1738,7 @@
     const modalBody = document.getElementById('modal-body');
     const closeModal = document.getElementById('close-modal');
 
-    const opened = JSON.parse(localStorage.getItem('adventOpenedV11') || '[]');
+    const opened = JSON.parse(localStorage.getItem('adventOpenedV12') || '[]');
 
     function updateCalendarStats() {
       document.getElementById('opened-count').textContent = `${opened.length} / 24`;
@@ -1758,7 +1768,7 @@
       card.onclick = () => {
         if (!opened.includes(item.day)) {
           opened.push(item.day);
-          localStorage.setItem('adventOpenedV11', JSON.stringify(opened));
+          localStorage.setItem('adventOpenedV12', JSON.stringify(opened));
           card.classList.add('opened');
           updateCalendarStats();
         }
