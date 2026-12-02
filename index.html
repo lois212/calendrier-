@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>24 Nuits d'Hiver</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -59,7 +60,7 @@
     .star-wire svg {
       width: 100%;
       min-width: 720px;
-      height: 52px;
+      height: 48px;
       display: block;
     }
 
@@ -71,46 +72,46 @@
     }
 
     @keyframes starPulse {
-      from { opacity: 0.45; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1.08); }
+      from { opacity: 0.45; }
+      to { opacity: 1; }
     }
 
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 0.5rem 1.25rem 0;
+      padding: 0.4rem 1rem 0;
       position: relative;
       z-index: 1;
     }
 
     header {
       text-align: center;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1.8rem;
     }
 
     .test-chip {
       display: inline-block;
       background: var(--rose-accent);
       color: var(--ink);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 0.28rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.6rem;
     }
 
     .music-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       background: rgba(244, 247, 255, 0.1);
       border: 1px solid rgba(125, 211, 252, 0.35);
       border-radius: 999px;
-      padding: 0.38rem 0.95rem;
-      margin-bottom: 1rem;
-      font-size: 0.82rem;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
       color: var(--frost-soft);
     }
 
@@ -119,7 +120,7 @@
       color: var(--ink);
       border: none;
       border-radius: 999px;
-      padding: 0.3rem 0.8rem;
+      padding: 0.32rem 0.85rem;
       font-weight: 700;
       font-size: 0.76rem;
       cursor: pointer;
@@ -127,19 +128,19 @@
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5.2vw, 3.7rem);
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
       font-weight: 700;
       color: var(--frost);
       line-height: 1.1;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .subtitle {
       color: var(--frost-soft);
-      max-width: 540px;
-      margin: 0 auto 1.5rem;
-      font-size: 0.95rem;
-      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto 1.3rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
     }
 
     .countdown-panel {
@@ -148,25 +149,25 @@
       align-items: center;
       background: rgba(244, 247, 255, 0.96);
       color: var(--ink);
-      border-radius: 20px;
-      padding: 0.9rem 1.85rem;
+      border-radius: 18px;
+      padding: 0.8rem 1.6rem;
       border: 2px solid var(--ice-blue);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     }
 
     .countdown-title {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       font-weight: 700;
       color: #0369a1;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .countdown-digits {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -178,55 +179,61 @@
 
     .digit-val {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1;
     }
 
     .digit-lbl {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--ink-muted);
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
     }
 
+    /* Grille mobile-friendly : 3 colonnes sur téléphone, plus large sur écran */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.72rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
     }
 
     .window-tile {
       aspect-ratio: 1 / 1.05;
-      background: linear-gradient(155deg, rgba(244, 247, 255, 0.95), rgba(220, 229, 250, 0.9));
+      background: linear-gradient(155deg, rgba(244, 247, 255, 0.96), rgba(220, 229, 250, 0.92));
       color: var(--ink);
-      border-radius: 18px;
-      padding: 1rem;
+      border-radius: 16px;
+      padding: 0.8rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
-      border: 1.5px solid rgba(125, 211, 252, 0.75);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      overflow: hidden;
+      border: 1.5px solid rgba(125, 211, 252, 0.8);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .window-tile:active {
+      transform: scale(0.96);
     }
 
     .window-tile:nth-child(even) {
       background: linear-gradient(155deg, #fff5f6, #ffe0e0);
-      border-color: rgba(255, 224, 224, 0.9);
+      border-color: rgba(255, 224, 224, 0.95);
     }
 
     .window-tile.tile-24 {
       background: linear-gradient(155deg, #fffdf5, #fef08a);
       border: 2px solid var(--star-gold);
-    }
-
-    .window-tile:hover {
-      transform: translateY(-4px);
-      border-color: var(--star-gold);
-      box-shadow: 0 14px 28px rgba(125, 211, 252, 0.25);
     }
 
     .tile-top {
@@ -237,40 +244,47 @@
 
     .tile-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.05rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--night-mid);
       line-height: 1;
     }
 
     .tile-seen {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #0284c7;
       opacity: 0;
     }
 
     .window-tile.opened .tile-seen {
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .tile-label {
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
+    /* Modale mobile-first */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.82);
+      background: rgba(5, 8, 18, 0.84);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 1rem;
       z-index: 50;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
     }
 
     .modal-backdrop.active {
@@ -280,38 +294,41 @@
     .modal-box {
       background: var(--frost);
       color: var(--ink);
-      border-radius: 22px;
-      border: 2px solid var(--ice-blue);
-      max-width: 560px;
+      border-radius: 24px 24px 0 0;
+      border-top: 2.5px solid var(--ice-blue);
+      max-width: 540px;
       width: 100%;
-      padding: 1.9rem;
+      padding: 1.6rem 1.35rem 2.1rem;
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 600px) {
+      .modal-box {
+        border-radius: 22px;
+        border: 2px solid var(--ice-blue);
+        padding: 1.85rem;
+      }
     }
 
     .close-btn {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 34px;
-      height: 34px;
+      top: 0.95rem;
+      right: 0.95rem;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1.5px solid var(--ink-muted);
-      background: transparent;
+      background: #fff;
       color: var(--ink);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .close-btn:hover {
-      background: var(--night-mid);
-      border-color: var(--night-mid);
-      color: #fff;
+      touch-action: manipulation;
     }
 
     .modal-day {
@@ -320,34 +337,139 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: #0369a1;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .modal-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.95rem;
+      font-size: 1.85rem;
       color: var(--ink);
       line-height: 1.15;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
+      padding-right: 2.2rem;
     }
 
     .modal-body {
-      font-size: 0.96rem;
-      line-height: 1.66;
+      font-size: 0.95rem;
+      line-height: 1.6;
       color: var(--ink);
     }
 
-    /* Styles d'aventure interactive dans les cases */
+    /* Boutons tactiles confortables */
+    .btn-primary, .btn-rose, .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.7rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      margin-top: 0.75rem;
+      touch-action: manipulation;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active, .btn-rose:active, .btn-copy:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--night-mid);
+      color: #fff;
+    }
+
+    .btn-rose {
+      background: #be185d;
+      color: #fff;
+    }
+
+    .btn-copy {
+      background: #0284c7;
+      color: #fff;
+      width: 100%;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .choice-btn:active {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    .panel-soft {
+      background: #eef4ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-top: 0.7rem;
+    }
+
+    /* Carte Question "Apprendre à me connaître" */
+    .ask-card {
+      background: linear-gradient(155deg, #fff5f7, #ffe0e0);
+      border: 2px solid #f472b6;
+      border-radius: 18px;
+      padding: 1.25rem;
+      margin-top: 0.6rem;
+      text-align: center;
+    }
+
+    .ask-tag {
+      display: inline-block;
+      background: #be185d;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .ask-question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+
+    .ask-hint {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Histoires (3 cases uniquement) */
     .story-stage {
       background: #eef4ff;
       border: 1.5px solid #bae6fd;
       border-radius: 16px;
-      padding: 1.25rem;
-      margin-top: 0.6rem;
+      padding: 1.2rem;
+      margin-top: 0.5rem;
     }
 
     .story-progress {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -363,61 +485,134 @@
       background: #fff4f6;
       border: 1.5px solid #be185d;
       border-radius: 14px;
-      padding: 1rem;
+      padding: 0.95rem;
       margin-top: 0.8rem;
       font-weight: 600;
       color: #9d174d;
     }
 
-    .btn-primary {
+    /* Bloc de glace à casser au doigt */
+    .ice-block {
+      height: 150px;
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      border: 2px solid #0284c7;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #0c4a6e;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      margin-top: 0.7rem;
+      transition: transform 0.08s;
+    }
+
+    .ice-block:active {
+      transform: scale(0.95);
+    }
+
+    /* Grattage tactile */
+    .scratch-wrap {
+      position: relative;
+      height: 125px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #0284c7;
+      margin-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef4ff;
+      touch-action: none;
+    }
+
+    .scratch-under {
+      padding: 0 1rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--night-mid);
+      font-size: 0.94rem;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Memory */
+    .mem-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .mem-tile {
+      aspect-ratio: 1;
+      border-radius: 12px;
       background: var(--night-mid);
       color: #fff;
-      border: none;
-      padding: 0.72rem 1.3rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      margin-top: 0.6rem;
-      transition: background 0.2s, transform 0.15s;
+      user-select: none;
+      touch-action: manipulation;
     }
 
-    .btn-primary:hover {
-      background: #1e3a8a;
-      transform: translateY(-1px);
+    .mem-tile.open {
+      background: #0284c7;
     }
 
-    .btn-rose {
-      background: #be185d;
-      color: #fff;
-      border: none;
-      padding: 0.72rem 1.3rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-top: 0.6rem;
-    }
-
-    .choice-btn {
-      display: block;
+    /* Jauge */
+    .gauge-outer {
       width: 100%;
-      text-align: left;
+      height: 24px;
       background: #fff;
-      color: var(--ink);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 0.72rem 1rem;
-      margin-top: 0.5rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s;
+      border: 1.5px solid #0284c7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.85rem 0;
     }
 
-    .choice-btn:hover {
-      border-color: #0284c7;
-      background: #f0f9ff;
+    .gauge-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7dd3fc, #be185d);
+      transition: width 0.12s;
+    }
+
+    /* Cadenas à code tactile */
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      max-width: 240px;
+      margin: 0.8rem auto 0;
+    }
+
+    .pad-key {
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid #93c5fd;
+      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pad-key:active {
+      background: #bae6fd;
     }
 
     /* Vue pleine page même onglet */
@@ -429,7 +624,7 @@
       z-index: 80;
       display: none;
       flex-direction: column;
-      padding: 1.25rem;
+      padding: 1rem;
       overflow-y: auto;
     }
 
@@ -440,12 +635,12 @@
     .full-view-topbar {
       max-width: 820px;
       width: 100%;
-      margin: 0 auto 1.2rem;
+      margin: 0 auto 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      padding-bottom: 0.8rem;
+      gap: 0.8rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid rgba(244, 247, 255, 0.2);
     }
 
@@ -457,43 +652,30 @@
       color: var(--ink);
       border-radius: 22px;
       border: 2px solid var(--ice-blue);
-      padding: 1.8rem;
+      padding: 1.4rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .scene-box {
-      background: #eef4ff;
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .track-wrap {
-      background: #e0f2fe;
-      border: 2px solid #0284c7;
-      border-radius: 16px;
-      padding: 1.2rem;
-      margin-top: 1rem;
     }
 
     .track-steps {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.5rem;
-      margin: 1rem 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin: 0.9rem 0;
+    }
+
+    @media (min-width: 600px) {
+      .track-steps {
+        grid-template-columns: repeat(5, 1fr);
+      }
     }
 
     .step-pill {
       background: #fff;
       border: 2px solid #93c5fd;
       border-radius: 12px;
-      padding: 0.7rem 0.35rem;
+      padding: 0.65rem 0.35rem;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
     }
 
@@ -510,22 +692,22 @@
     }
 
     .hundred-box {
-      max-height: 360px;
+      max-height: 340px;
       overflow-y: auto;
       background: #fff8f8;
       border: 1.5px solid #be185d;
       border-radius: 14px;
-      padding: 1rem;
-      margin-top: 0.9rem;
+      padding: 0.95rem;
+      margin-top: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .hundred-row {
-      font-size: 0.9rem;
-      line-height: 1.48;
-      padding-bottom: 0.45rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding-bottom: 0.4rem;
       border-bottom: 1px solid rgba(15, 23, 42, 0.1);
     }
 
@@ -544,25 +726,6 @@
       bottom: 0;
       left: 0;
     }
-
-    @media (max-width: 520px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.7rem;
-      }
-      .window-tile {
-        padding: 0.8rem;
-      }
-      .tile-num {
-        font-size: 1.65rem;
-      }
-      .tile-label {
-        font-size: 0.75rem;
-      }
-      .track-steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
   </style>
 </head>
 <body>
@@ -571,19 +734,19 @@
   <div id="yt-music-holder"></div>
 
   <div class="star-wire">
-    <svg viewBox="0 0 1200 56" preserveAspectRatio="none">
-      <path d="M0,10 Q150,42 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(125,211,252,0.45)" stroke-width="2"/>
-      <circle cx="85" cy="22" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="175,18 178,25 185,25 179,29 181,36 175,32 169,36 171,29 165,25 172,25" fill="#7dd3fc" class="star-twinkle"/>
+    <svg viewBox="0 0 1200 52" preserveAspectRatio="none">
+      <path d="M0,10 Q150,40 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(125,211,252,0.45)" stroke-width="2"/>
+      <circle cx="85" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
+      <polygon points="175,16 178,23 185,23 179,27 181,34 175,30 169,34 171,27 165,23 172,23" fill="#7dd3fc" class="star-twinkle"/>
       <circle cx="260" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="370" cy="22" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="455,18 458,25 465,25 459,29 461,36 455,32 449,36 451,29 445,25 452,25" fill="#7dd3fc" class="star-twinkle"/>
+      <circle cx="370" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
+      <polygon points="455,16 458,23 465,23 459,27 461,34 455,30 449,34 451,27 445,23 452,23" fill="#7dd3fc" class="star-twinkle"/>
       <circle cx="545" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="670" cy="22" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="760,18 763,25 770,25 764,29 766,36 760,32 754,36 756,29 750,25 757,25" fill="#7dd3fc" class="star-twinkle"/>
+      <circle cx="670" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
+      <polygon points="760,16 763,23 770,23 764,27 766,34 760,30 754,34 756,27 750,23 757,23" fill="#7dd3fc" class="star-twinkle"/>
       <circle cx="845" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="965" cy="22" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="1055,18 1058,25 1065,25 1059,29 1061,36 1055,32 1049,36 1051,29 1045,25 1052,25" fill="#7dd3fc" class="star-twinkle"/>
+      <circle cx="965" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
+      <polygon points="1055,16 1058,23 1065,23 1059,27 1061,34 1055,30 1049,34 1051,27 1045,23 1052,23" fill="#7dd3fc" class="star-twinkle"/>
       <circle cx="1135" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
     </svg>
   </div>
@@ -598,7 +761,7 @@
       </div>
 
       <h1>24 Nuits d'Hiver</h1>
-      <p class="subtitle">Chaque case est une petite histoire ou une aventure à vivre jusqu'au bout, suivie d'un petit clin d'œil à la fin.</p>
+      <p class="subtitle">Des mini-jeux tactiles, des questions pour apprendre à me connaître et trois petites histoires jusqu'au 24 décembre.</p>
 
       <div class="countdown-panel">
         <span class="countdown-title">Prochaine case dans</span>
@@ -635,7 +798,7 @@
   <script>
     const LOCK_BY_DATE = false;
 
-    // Musique YouTube (démarrage à 53 secondes)
+    // Musique YouTube démarrant à 0:53
     let musicPlaying = false;
     const musicHolder = document.getElementById('yt-music-holder');
     const toggleMusicBtn = document.getElementById('toggle-music');
@@ -663,7 +826,7 @@
       if (!musicPlaying) startMusic();
     }, { once: true });
 
-    // Helper pour créer une petite aventure narrative en plusieurs étapes avec fin surprise
+    // Helper pour les 3 seules cases histoires
     function mountStory(el, chapters, finalReward) {
       let idx = 0;
       let bonusNote = "";
@@ -671,7 +834,6 @@
       function draw() {
         const ch = chapters[idx];
         const isLast = idx === chapters.length - 1;
-
         let choicesHtml = "";
         if (!isLast && ch.choices && ch.choices.length) {
           choicesHtml = ch.choices.map(c =>
@@ -681,16 +843,14 @@
 
         el.innerHTML = `
           <div class="story-stage">
-            <div class="story-progress">Chapitre ${idx + 1} / ${chapters.length}</div>
-            <div class="story-text">
-              ${ch.paragraphs.map(p => `<p>${p}</p>`).join("")}
-            </div>
-            <div id="ch-reply" style="margin-top:0.5rem; font-style:italic; color:#0369a1; font-weight:600;">${bonusNote}</div>
+            <div class="story-progress">Étape ${idx + 1} / ${chapters.length}</div>
+            <div class="story-text">${ch.paragraphs.map(p => `<p>${p}</p>`).join("")}</div>
+            <div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:#0369a1; font-weight:600;">${bonusNote}</div>
             ${choicesHtml}
             <div style="margin-top:0.8rem;">
               ${!isLast
-                ? `<button class="btn-primary" id="ch-next">Continuer l'histoire</button>`
-                : `<div class="story-ending">${finalReward}</div><button class="btn-rose" id="ch-replay">Relire depuis le début</button>`
+                ? `<button class="btn-primary" id="ch-next">Continuer</button>`
+                : `<div class="story-ending">${finalReward}</div>`
               }
             </div>
           </div>
@@ -704,36 +864,43 @@
         });
 
         if (el.querySelector('#ch-next')) {
-          el.querySelector('#ch-next').onclick = () => {
-            idx++;
-            bonusNote = "";
-            draw();
-          };
-        }
-
-        if (el.querySelector('#ch-replay')) {
-          el.querySelector('#ch-replay').onclick = () => {
-            idx = 0;
-            bonusNote = "";
-            draw();
-          };
+          el.querySelector('#ch-next').onclick = () => { idx++; bonusNote = ""; draw(); };
         }
       }
-
       draw();
     }
 
-    // Les 100 raisons de t'aimer pour la case 24
+    // Helper pour les cases "Apprendre à me connaître" (questions uniquement sur lui à lui poser)
+    function mountAskMeCard(el, questionText, contextHint) {
+      el.innerHTML = `
+        <p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi que tu ne connais peut-être pas encore. Pose-la-moi ce soir par message ou en appel :</p>
+        <div class="ask-card">
+          <span class="ask-tag">À me demander</span>
+          <div class="ask-question">« ${questionText} »</div>
+          <p class="ask-hint">${contextHint}</p>
+          <button class="btn-copy" id="copy-q-btn">Copier la question pour me l'envoyer</button>
+          <p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:#0f766e;"></p>
+        </div>
+      `;
+      el.querySelector('#copy-q-btn').onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(questionText);
+        }
+        el.querySelector('#copy-confirm').textContent = "Copié ! Colle-la dans notre discussion pour que je te réponde.";
+      };
+    }
+
+    // 100 raisons de t'aimer (Case 24)
     const hundredReasons = [
       "Pour ton sourire qui me fait craquer même à distance.",
-      "Parce que nos appels du soir sont le meilleur moment de ma journée.",
+      "Parce que nos appels du soir sont le meilleur moment de ma journée, même quand je suis fatigué après les cours.",
       "Pour la douceur de ta voix quand tu me parles tard le soir.",
-      "Parce que tu arrives à me faire rire même quand j'ai eu une grosse journée.",
+      "Parce que tu arrives à me faire rire même quand j'étais contrarié ou crevé.",
       "Pour nos soirées films chacun de notre côté mais collés par la pensée.",
       "Parce que la distance ne m'a jamais empêché de me sentir proche de toi.",
       "Pour ta gentillesse et ta tendresse.",
       "Parce que tu sais m'écouter avec le cœur.",
-      "Pour ta façon de t'émerveiller pour les petites choses.",
+      "Pour tous les petits surnoms mignons que tu me donnes.",
       "Parce que c'est toujours à toi que j'ai envie de parler en premier.",
       "Pour ton humour qui me fait fondre.",
       "Parce que tu me donnes envie d'être le meilleur pour toi.",
@@ -797,7 +964,7 @@
       "Parce que tu crois en nous.",
       "Pour la façon dont tu me fais me sentir aimé.",
       "Parce que même à des kilomètres, tu es ma maison.",
-      "Pour tes réactions adorables quand je te drague.",
+      "Pour tes réactions adorables quand je te taquine.",
       "Parce que tu écoutes avec attention.",
       "Pour ta joie de vivre.",
       "Parce que tu me fais voir le bon côté de chaque journée.",
@@ -834,11 +1001,11 @@
       let step = 0;
 
       const steps = [
-        { name: "Départ", clue: "Tu pars avec ton plaid pour traverser la distance jusqu'à moi.", action: "Commencer le trajet" },
+        { name: "Départ", clue: "Tu pars avec ton plaid pour traverser la distance jusqu'à moi.", action: "Avancer" },
         { name: "Étape 1 : À table", clue: "Quel est mon plat préféré à moi ? (Pas du surimi !)", choice: ["Les lasagnes", "Le surimi", "Des brocolis"], answer: 0 },
         { name: "Étape 2 : Ciné", clue: "On passe par notre soirée film du soir chacun de notre côté. On lance ?", action: "Lancer le film" },
-        { name: "Étape 3 : Appel", clue: "C'est l'heure de notre appel du soir. Tu décroches ?", action: "Décrocher" },
-        { name: "Arrivée : Moi", clue: "Tu es arrivée jusqu'à moi. Bienvenue.", finished: true }
+        { name: "Étape 3 : Appel", clue: "Même fatigué après les cours, je décroche toujours pour toi.", action: "Répondre à l'appel" },
+        { name: "Arrivée : Moi", clue: "Tu es arrivée jusqu'à moi.", finished: true }
       ];
 
       function renderStep() {
@@ -873,23 +1040,9 @@
         }
 
         body.innerHTML = `
-          <div class="scene-box">
-            <svg width="260" height="70" viewBox="0 0 260 70">
-              <line x1="25" y1="44" x2="235" y2="44" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 4"/>
-              <g transform="translate(${25 + step * 48}, 21)">
-                <circle cx="10" cy="6" r="6" fill="#be185d"/>
-                <line x1="10" y1="12" x2="10" y2="24" stroke="#0f172a" stroke-width="2.5"/>
-                <line x1="10" y1="16" x2="4" y2="21" stroke="#0f172a" stroke-width="2"/>
-                <line x1="10" y1="16" x2="16" y2="21" stroke="#0f172a" stroke-width="2"/>
-                <line x1="10" y1="24" x2="5" y2="32" stroke="#0f172a" stroke-width="2"/>
-                <line x1="10" y1="24" x2="15" y2="32" stroke="#0f172a" stroke-width="2"/>
-              </g>
-              <circle cx="235" cy="40" r="10" fill="#fde68a" stroke="#0284c7" stroke-width="2"/>
-            </svg>
-          </div>
           <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; margin-bottom:0.4rem;">${s.name}</h2>
           <div class="track-steps">${nodesHtml}</div>
-          <div class="track-wrap">${controlsHtml}</div>
+          <div class="panel-soft">${controlsHtml}</div>
         `;
 
         if (body.querySelector('#next-step-btn')) {
@@ -916,326 +1069,480 @@
     };
 
     // ==========================================
-    // 24 CASES — AVENTURES & HISTOIRES À LIRE
+    // 24 CASES : 3 HISTOIRES + JEUX TACTILES + QUESTIONS SUR MOI
     // ==========================================
     const daysData = [
+      // CASE 1 : HISTOIRE 1/3
       {
         day: 1,
-        caption: "La lettre d'hiver",
+        caption: "Le début de décembre",
         render: (el) => mountStory(el, [
           {
             paragraphs: [
-              "Il fait froid dehors, les lumières de décembre commencent à s'allumer et, de mon côté, je m'installe tranquillement avec une musique en fond.",
-              "Je me dis que même si plusieurs kilomètres nous séparent aujourd'hui, il suffit d'un message ou d'un appel pour que tout paraisse plus léger."
+              "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
+              "J'ai préparé ces 24 cases pour qu'on ait un petit rituel à nous chaque jour : des mini-jeux sur ton téléphone, quelques questions sur moi que tu ne connais pas encore, et deux ou trois histoires."
             ],
             choices: [
-              { label: "Tu es déjà sous ton plaid ?", reply: "Parfait, garde-le bien chaud pour ce soir." },
-              { label: "Tu penses à moi aujourd'hui ?", reply: "Plus souvent que tu ne l'imagines." }
+              { label: "Prête à ouvrir la suite jour après jour", reply: "Parfait, installe-toi bien." },
+              { label: "J'ai déjà envie de voir ce que tu as caché", reply: "Patience, une surprise par jour." }
             ]
           },
           {
             paragraphs: [
-              "J'ai préparé ce calendrier pour qu'à chaque jour, tu aies une petite histoire, une surprise ou une réflexion à lire tranquillement.",
-              "Pas de précipitation : prends ton temps, lis jusqu'au bout et vois ce qui t'attend à la fin."
-            ]
-          },
-          {
-            paragraphs: [
-              "La nuit tombe doucement, l'heure de notre rendez-vous du soir approche peu à peu..."
+              "Même à distance, chaque petit moment partagé compte. Bonne ouverture du calendrier."
             ]
           }
-        ], "Fin de l'histoire du jour : ce soir, on se pose ensemble devant un film avant notre appel.")
+        ], "Récompense du jour : tu choisis le film de ce soir avant notre appel.")
       },
+
+      // CASE 2 : JEU TACTILE — BLOC DE GLACE À CASSER EN TAPOTANT
       {
         day: 2,
-        caption: "Écouteurs & minuit",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Imagine une soirée calme : casque sur les oreilles, rythme posé, Central Cee qui tourne en fond pendant que je repense à notre journée.",
-              "Quand j'entends un bon son, mon premier réflexe c'est toujours de me demander si tu aimerais l'ambiance."
-            ],
-            choices: [
-              { label: "Tu me ferais écouter quel son ?", reply: "Celui qui me fait penser à nos discussions du soir." },
-              { label: "Et après la musique ?", reply: "On passe direct à notre soirée film et appel." }
-            ]
-          },
-          {
-            paragraphs: [
-              "Le plus drôle avec la distance, c'est que chacun vit sa journée de son côté, mais qu'on se retrouve toujours au même point le soir."
-            ]
-          }
-        ], "Récompense de fin de case : tu as le droit de lancer ta musique préférée en premier ce soir.")
-      },
-      {
-        day: 3,
-        caption: "Le chemin jusqu'à moi",
+        caption: "Brise la glace",
         render: (el) => {
+          let taps = 0;
           el.innerHTML = `
-            <p>Cette case t'ouvre le parcours complet sur le même onglet pour avancer étape par étape jusqu'à moi :</p>
-            <button class="btn-primary" id="open-j3">Démarrer le parcours</button>
-          `;
-          el.querySelector('#open-j3').onclick = () => {
-            document.getElementById('modal-backdrop').classList.remove('active');
-            openJourneyFullView();
-          };
-        }
-      },
-      {
-        day: 4,
-        caption: "Le dîner impossible",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Si on pouvait se téléporter à la même table ce soir, le menu serait déjà un sujet de débat à lui tout seul.",
-              "De mon côté, je vote sans hésiter pour de bonnes lasagnes bien chaudes. De ton côté, je sais très bien que tu rêves de surimi et d'une pizza à l'ananas."
-            ],
-            choices: [
-              { label: "Je défends la pizza à l'ananas", reply: "Tu as le droit de défendre ton camp, même si je n'en mangerai pas une part." },
-              { label: "Je te laisse tes lasagnes", reply: "C'est gentil, mais je te laisserai quand même ton surimi tranquille." }
-            ]
-          },
-          {
-            paragraphs: [
-              "Au fond, peu importe ce qu'il y a dans l'assiette : le meilleur moment reste de pouvoir parler ensemble tranquillement."
-            ]
-          }
-        ], "Fin de la case : je te promets de ne jamais te faire la morale sur ton surimi.")
-      },
-      {
-        day: 5,
-        caption: "La séance du soir",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "C'est l'heure classique : on cherche un film pendant dix minutes, on hésite entre trois titres, et on finit par se mettre d'accord.",
-              "Chacun appuie sur play de son côté, avec le téléphone ou l'appel prêt pour commenter les scènes."
-            ],
-            choices: [
-              { label: "Plutôt film de Noël ou comédie ?", reply: "Les deux marchent très bien tant qu'on est ensemble." }
-            ]
-          },
-          {
-            paragraphs: [
-              "Même séparés par l'écran, regarder le même film crée toujours notre petite bulle rien qu'à nous."
-            ]
-          }
-        ], "Fin de la case : ce soir, c'est toi qui as le dernier mot sur le film.")
-      },
-      {
-        day: 6,
-        caption: "L'appel d'après-film",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Le générique du film défile. Personne ne raccroche vraiment tout de suite, parce que c'est souvent là que les vraies discussions commencent.",
-              "On passe du film à tout ce qu'on a dans la tête, parfois en rigolant, parfois juste en parlant calmement."
-            ],
-            choices: [
-              { label: "On parle de quoi ce soir ?", reply: "De ta journée, de nos projets ou de n'importe quoi qui te passe par la tête." }
-            ]
-          }
-        ], "Fin de la case : pass appel long débloqué pour ce soir.")
-      },
-      {
-        day: 7,
-        caption: "Entre deux kilomètres",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Les relations à distance ont un truc particulier : on apprend à apprécier chaque parole, chaque message et chaque moment partagé.",
-              "Quand on n'a pas la possibilité de se voir tous les jours, chaque appel prend une autre valeur."
-            ],
-            choices: [
-              { label: "Tu trouves ça dur parfois ?", reply: "Oui parfois, mais ça me montre aussi à quel point tu comptes." }
-            ]
-          }
-        ], "Fin de la case : chaque jour qui passe nous rapproche un peu plus de nos prochaines retrouvailles.")
-      },
-      {
-        day: 8,
-        caption: "La boîte à idées",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Quand on ne peut pas sortir ensemble dans la vraie vie, il faut inventer nos propres rendez-vous à distance.",
-              "Un film en synchro, un appel tard le soir, ou se raconter nos journées autour d'un truc chaud : tout ça compte."
-            ],
-            choices: [
-              { label: "Tu as une autre idée de date à distance ?", reply: "On en invente une nouvelle ensemble dès ce soir." }
-            ]
-          }
-        ], "Fin de la case : tu peux proposer n'importe quelle idée de soirée à distance ce soir.")
-      },
-      {
-        day: 9,
-        caption: "L'énigme de l'anagramme",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Petite pause énigme : remets ces lettres dans l'ordre pour trouver la saison de ce calendrier : <strong>V - I - H - E - R</strong></p>
-            <div class="story-stage" style="text-align:center;">
-              <input type="text" id="an-9" placeholder="Ton mot..." style="padding:0.65rem; border-radius:10px; border:1.5px solid #0284c7; text-align:center;" />
-              <button class="btn-primary" id="btn-9" style="margin-top:0; margin-left:0.4rem;">Valider</button>
-              <p id="res-9" style="margin-top:0.8rem; font-weight:600; color:#0369a1;"></p>
+            <p>Tapote 8 fois sur le bloc de glace avec ton doigt pour libérer le message caché dedans :</p>
+            <div class="ice-block" id="ice-box">
+              <span id="ice-txt" style="font-size:1.1rem;">Tapote ici (0 / 8)</span>
+              <span id="ice-sub" style="font-size:0.8rem; margin-top:0.3rem; font-weight:500;">La glace est encore solide</span>
             </div>
           `;
-          el.querySelector('#btn-9').onclick = () => {
-            const v = el.querySelector('#an-9').value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            el.querySelector('#res-9').textContent = v === 'HIVER'
-              ? "Bien trouvé ! C'est l'hiver, et ce soir on se fait notre film + appel."
-              : "Pas encore, indice : ça commence par H.";
+          const box = el.querySelector('#ice-box');
+          const txt = el.querySelector('#ice-txt');
+          const sub = el.querySelector('#ice-sub');
+          box.onclick = () => {
+            taps++;
+            if (taps < 8) {
+              txt.textContent = `Tapote encore (${taps} / 8)`;
+              sub.textContent = taps > 4 ? "Ça fissure !" : "Continue de taper !";
+            } else {
+              box.style.background = "#ffe0e0";
+              box.style.borderColor = "#be185d";
+              box.style.color = "#831843";
+              txt.textContent = "Glace brisée !";
+              sub.textContent = "Bon pour un appel ce soir même si je tombe de sommeil.";
+            }
           };
         }
       },
+
+      // CASE 3 : QUESTION SUR MOI 1/6
       {
-        day: 10,
-        caption: "Un soir ordinaire pas si banal",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Toutes les journées n'ont pas besoin d'être extraordinaires pour être réussies.",
-              "Parfois, il suffit d'une journée normale, d'un bon repas — des lasagnes pour moi, ou du surimi pour toi — et de notre appel du soir."
-            ],
-            choices: [
-              { label: "C'est ça ton programme idéal ?", reply: "Simple, calme et avec toi : oui, clairement." }
-            ]
-          }
-        ], "Fin de la case : profite de ta soirée sans te prendre la tête.")
+        day: 3,
+        caption: "À me demander #1",
+        render: (el) => mountAskMeCard(
+          el,
+          "Quel est le tout premier souvenir que tu gardes de nous deux ?",
+          "Envoie-moi cette question ce soir, je te raconte exactement ce que je me suis dit."
+        )
       },
+
+      // CASE 4 : PARCOURS PLEIN ÉCRAN MÊME ONGLET
       {
-        day: 11,
-        caption: "La conversation tardive",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Il y a toujours un moment dans la soirée où la fatigue arrive, mais où personne n'a vraiment envie de raccrocher tout de suite.",
-              "On parle doucement, on rigole d'un rien, et le temps passe sans qu'on s'en rende compte."
-            ],
-            choices: [
-              { label: "Et si je m'endors en premier ?", reply: "Je te laisse te reposer tranquillement." }
-            ]
-          }
-        ], "Fin de la case : bonus douceur pour notre prochain appel.")
-      },
-      {
-        day: 12,
-        caption: "La nuit du douze",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Nous voilà au douzième jour. La moitié du calendrier est derrière nous, et l'hiver est bien installé.",
-              "En me baladant dans mes pensées ce soir, je réalise à quel point nos habitudes — les films du soir, les appels, nos petits délires — ont pris de la place."
-            ],
-            choices: [
-              { label: "Quel est ton moment préféré entre les films et les appels ?", reply: "Les appels qui suivent le film, quand on est juste nous deux." },
-              { label: "Et mes goûts bizarres ?", reply: "Même avec la pizza à l'ananas et le surimi, ça fait partie de l'histoire." }
-            ]
-          },
-          {
-            paragraphs: [
-              "Encore douze jours avant le 24. Chaque case ouvre une petite porte de plus vers la fin du mois."
-            ]
-          }
-        ], "Fin de la case 12 : bravo d'être arrivée jusqu'à la moitié du calendrier. Ce soir, tu choisis le programme.")
-      },
-      {
-        day: 13,
-        caption: "Les petites manies",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Chacun a ses habitudes et ses petits travers. Moi j'ai mes lasagnes et Central Cee, toi tu as ton surimi et ta pizza à l'ananas.",
-              "Au lieu de chercher à tout changer, c'est souvent ce qui rend les échanges plus vivants et plus drôles."
-            ],
-            choices: [
-              { label: "Tu assumes vraiment de ne pas aimer l'ananas ?", reply: "À 100 %, mais je te laisse le champ libre." }
-            ]
-          }
-        ], "Fin de la case : jocker sur les petits débats du soir.")
-      },
-      {
-        day: 14,
-        caption: "Le compte à rebours",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "On regarde souvent l'heure qui tourne en attendant le soir, ou la date qui avance en attendant de se retrouver.",
-              "Ce calendrier est là pour marquer ces jours-là avec un peu plus d'attention."
-            ],
-            choices: [
-              { label: "On en est où ?", reply: "Plus près de la fin du calendrier qu'au début." }
-            ]
-          }
-        ], "Fin de la case : une petite attention de plus pour ta soirée.")
-      },
-      {
-        day: 15,
-        caption: "Entre deux scènes",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Pendant un film à distance, il y a toujours des répliques qu'on commente en même temps ou des moments où l'on part sur un tout autre sujet.",
-              "Peu importe si on suit l'histoire à la lettre : l'important, c'est d'être ensemble."
-            ],
-            choices: [
-              { label: "Tu préfères quel genre de film ensemble ?", reply: "Ceux qui nous font réagir et discuter après." }
-            ]
-          }
-        ], "Fin de la case : ce soir, pause ou replay à ta demande.")
-      },
-      {
-        day: 16,
-        caption: "L'histoire du surimi",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Il fallait bien qu'il ait sa propre histoire. Le surimi, c'est un peu le personnage secondaire récurrent de nos discussions.",
-              "Toujours là quand on ne l'attend pas, toujours défendu avec conviction."
-            ],
-            choices: [
-              { label: "Tu en as mangé récemment ?", reply: "Si oui, j'espère que tu t'es régalée." }
-            ]
-          }
-        ], "Fin de la case : mention spéciale au surimi, mais ce soir on parle surtout de nous.")
-      },
-      {
-        day: 17,
-        caption: "Les mots qui restent",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Quand on est à distance, les mots comptent double : un message envoyé au bon moment ou une voix au téléphone changent vite l'ambiance d'une journée.",
-              "J'aime savoir qu'on peut se dire les choses simplement."
-            ],
-            choices: [
-              { label: "Tu as un truc à me dire ce soir ?", reply: "Je te le garde pour notre appel." }
-            ]
-          }
-        ], "Fin de la case : rendez-vous ce soir en appel.")
-      },
-      {
-        day: 18,
-        caption: "Retour sur le chemin",
+        day: 4,
+        caption: "Le parcours",
         render: (el) => {
           el.innerHTML = `
-            <p>Tu veux refaire le parcours complet sur le même onglet jusqu'à l'arrivée ?</p>
-            <button class="btn-primary" id="re-18">Relancer le parcours</button>
+            <p>Avance étape par étape sur ton écran jusqu'à l'arrivée :</p>
+            <button class="btn-primary" id="open-j4" style="width:100%;">Lancer le parcours</button>
           `;
-          el.querySelector('#re-18').onclick = () => {
+          el.querySelector('#open-j4').onclick = () => {
             document.getElementById('modal-backdrop').classList.remove('active');
             openJourneyFullView();
           };
         }
       },
+
+      // CASE 5 : GRATTAGE TACTILE AU DOIGT
+      {
+        day: 5,
+        caption: "Ticket à gratter",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Frotte l'écran avec ton doigt pour découvrir ce qui se cache dessous :</p>
+            <div class="scratch-wrap">
+              <div class="scratch-under">Ce soir, tu as le droit de me poser 3 questions sans que je puisse esquiver.</div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+          `;
+          setTimeout(() => {
+            const c = el.querySelector('#scratch-canvas');
+            const ctx = c.getContext('2d');
+            c.width = c.offsetWidth; c.height = c.offsetHeight;
+            ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Plus Jakarta Sans'; ctx.textAlign = 'center';
+            ctx.fillText('Gratte avec ton doigt', c.width / 2, c.height / 2 + 5);
+            let down = false;
+            const wipe = (x, y) => { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill(); };
+            c.onmousedown = () => down = true; window.onmouseup = () => down = false;
+            c.onmousemove = (e) => { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } };
+            c.ontouchstart = (e) => { const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+            c.ontouchmove = (e) => { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+          }, 40);
+        }
+      },
+
+      // CASE 6 : JEU TACTILE — CONSTELLATION À RELIER (1 -> 5)
+      {
+        day: 6,
+        caption: "Relie les étoiles",
+        render: (el) => {
+          let nextStar = 1;
+          el.innerHTML = `
+            <p>Touche les étoiles dans l'ordre de <strong>1 à 5</strong> pour allumer la constellation :</p>
+            <div class="panel-soft" style="position:relative; height:190px; overflow:hidden;" id="star-sky">
+              <svg id="star-lines" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></svg>
+            </div>
+            <p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:#0369a1;"></p>
+          `;
+          const sky = el.querySelector('#star-sky');
+          const svg = el.querySelector('#star-lines');
+          const pts = [
+            { n: 1, x: 18, y: 65 },
+            { n: 2, x: 38, y: 24 },
+            { n: 3, x: 52, y: 74 },
+            { n: 4, x: 74, y: 28 },
+            { n: 5, x: 85, y: 68 }
+          ];
+          let prev = null;
+          pts.forEach(p => {
+            const btn = document.createElement('button');
+            btn.textContent = p.n;
+            btn.style.cssText = `position:absolute; left:calc(${p.x}% - 20px); top:calc(${p.y}% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #0284c7; background:#fff; color:#0f172a; font-weight:700; cursor:pointer; touch-action:manipulation;`;
+            btn.onclick = () => {
+              if (p.n !== nextStar) {
+                el.querySelector('#star-msg').textContent = `Touche d'abord le numéro ${nextStar} !`;
+                return;
+              }
+              btn.style.background = '#fde68a';
+              btn.style.borderColor = '#d97706';
+              if (prev) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', prev.x + '%');
+                line.setAttribute('y1', prev.y + '%');
+                line.setAttribute('x2', p.x + '%');
+                line.setAttribute('y2', p.y + '%');
+                line.setAttribute('stroke', '#0284c7');
+                line.setAttribute('stroke-width', '2.5');
+                svg.appendChild(line);
+              }
+              prev = p;
+              nextStar++;
+              if (nextStar > 5) {
+                el.querySelector('#star-msg').textContent = "Constellation allumée ! Bon pour un souhait ce soir en appel.";
+              } else {
+                el.querySelector('#star-msg').textContent = `Bien ! Maintenant touche le ${nextStar}.`;
+              }
+            };
+            sky.appendChild(btn);
+          });
+        }
+      },
+
+      // CASE 7 : QUESTION SUR MOI 2/6
+      {
+        day: 7,
+        caption: "À me demander #2",
+        render: (el) => mountAskMeCard(
+          el,
+          "Quelle est la chose la plus folle ou spontanée que tu aimerais faire un jour ?",
+          "Pose-moi cette question quand on s'appelle ce soir, tu risques d'être surprise."
+        )
+      },
+
+      // CASE 8 : JEU TACTILE — MEMORY DES PAIRES
+      {
+        day: 8,
+        caption: "Les paires d'hiver",
+        render: (el) => {
+          const pairs = ['1', '2', '3', '4', '1', '2', '3', '4'].sort(() => Math.random() - 0.5);
+          const sym = { '1': '❄', '2': '★', '3': '♥', '4': '✦' };
+          let open = [], found = 0;
+          el.innerHTML = `<p>Retourne les cartes deux par deux pour trouver les 4 paires :</p><div class="mem-board" id="mem-8"></div><p id="m-8" style="margin-top:0.75rem; font-weight:600; color:#0f766e;"></p>`;
+          const board = el.querySelector('#mem-8');
+          pairs.forEach(code => {
+            const tile = document.createElement('div');
+            tile.className = 'mem-tile'; tile.textContent = '?';
+            tile.onclick = () => {
+              if (open.length === 2 || tile.classList.contains('open')) return;
+              tile.classList.add('open'); tile.textContent = sym[code]; open.push({ tile, code });
+              if (open.length === 2) {
+                if (open[0].code === open[1].code) { found++; open = []; if (found === 4) el.querySelector('#m-8').textContent = "Bravo ! Toutes les paires trouvées."; }
+                else setTimeout(() => { open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; }); open = []; }, 550);
+              }
+            };
+            board.appendChild(tile);
+          });
+        }
+      },
+
+      // CASE 9 : ÉNIGME RAPIDE
+      {
+        day: 9,
+        caption: "Mot mystère",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Touche les lettres dans le bon ordre pour former le mot caché :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <div id="word-slots" style="font-size:1.4rem; font-weight:700; letter-spacing:0.25em; color:var(--night-mid); min-height:36px;">_ _ _ _ _</div>
+              <div id="letter-btns" style="display:flex; justify-content:center; gap:0.45rem; margin-top:0.8rem; flex-wrap:wrap;"></div>
+              <button class="btn-primary" id="reset-w" style="margin-top:0.7rem; padding:0.45rem 0.9rem; min-height:36px; font-size:0.8rem;">Effacer</button>
+              <p id="res-9" style="margin-top:0.7rem; font-weight:600; color:#0369a1;"></p>
+            </div>
+          `;
+          const letters = ['V', 'H', 'R', 'I', 'E'];
+          let built = "";
+          const slots = el.querySelector('#word-slots');
+          const box = el.querySelector('#letter-btns');
+          function renderLetters() {
+            box.innerHTML = "";
+            letters.forEach((l) => {
+              const b = document.createElement('button');
+              b.textContent = l;
+              b.style.cssText = "width:46px; height:46px; border-radius:12px; border:1.5px solid #0284c7; background:#fff; font-weight:700; font-size:1.1rem; cursor:pointer; touch-action:manipulation;";
+              b.onclick = () => {
+                if (built.length >= 5) return;
+                built += l;
+                slots.textContent = built.padEnd(5, '_').split('').join(' ');
+                if (built === 'HIVER') {
+                  el.querySelector('#res-9').textContent = "Trouvé : HIVER ! Bien joué.";
+                } else if (built.length === 5) {
+                  el.querySelector('#res-9').textContent = "Pas tout à fait, appuie sur Effacer et réessaie.";
+                }
+              };
+              box.appendChild(b);
+            });
+          }
+          renderLetters();
+          el.querySelector('#reset-w').onclick = () => {
+            built = "";
+            slots.textContent = "_ _ _ _ _";
+            el.querySelector('#res-9').textContent = "";
+          };
+        }
+      },
+
+      // CASE 10 : QUESTION SUR MOI 3/6
+      {
+        day: 10,
+        caption: "À me demander #3",
+        render: (el) => mountAskMeCard(
+          el,
+          "Qu'est-ce qui te fait le plus rire ou te met direct de bonne humeur quand tu es fatigué ?",
+          "Demande-moi ça ce soir, surtout après une grosse journée de cours."
+        )
+      },
+
+      // CASE 11 : JEU TACTILE — BULLES D'HIVER À ÉCLATER
+      {
+        day: 11,
+        caption: "Éclate les flocons",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Éclate les 8 bulles givrées en tapotant dessus :</p>
+            <div class="panel-soft" id="pop-zone" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.55rem; text-align:center;"></div>
+            <p id="pop-res" style="margin-top:0.75rem; font-weight:600; color:#be185d;"></p>
+          `;
+          const zone = el.querySelector('#pop-zone');
+          let popped = 0;
+          for (let i = 0; i < 8; i++) {
+            const b = document.createElement('button');
+            b.textContent = '❄';
+            b.style.cssText = "aspect-ratio:1; border-radius:50%; border:2px solid #0284c7; background:#bae6fd; font-size:1.3rem; cursor:pointer; touch-action:manipulation;";
+            b.onclick = () => {
+              if (b.disabled) return;
+              b.disabled = true;
+              b.style.background = '#ffe0e0';
+              b.style.borderColor = '#be185d';
+              b.textContent = '♥';
+              popped++;
+              if (popped === 8) {
+                el.querySelector('#pop-res').textContent = "Tout éclaté ! Même la pizza à l'ananas ne m'empêchera pas de t'aimer.";
+              }
+            };
+            zone.appendChild(b);
+          }
+        }
+      },
+
+      // CASE 12 : HISTOIRE 2/3
+      {
+        day: 12,
+        caption: "La moitié du chemin",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Nous voilà déjà au douzième jour. La moitié des cases est passée, et on garde notre rythme : chacun sa journée, puis nos films et nos appels le soir.",
+              "J'aime bien quand tu me donnes des surnoms comme « mon loulou » ou « mon chat » — même si je fais semblant de rien, ça me fait toujours sourire."
+            ],
+            choices: [
+              { label: "Je vais t'en trouver un nouveau", reply: "J'attends de voir ce que tu vas inventer ce soir." },
+              { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Encore douze cases avant le 24. Merci d'être là chaque soir."
+            ]
+          }
+        ], "Fin de la case 12 : ce soir, c'est toi qui choisis l'heure de notre appel.")
+      },
+
+      // CASE 13 : QUESTION SUR MOI 4/6
+      {
+        day: 13,
+        caption: "À me demander #4",
+        render: (el) => mountAskMeCard(
+          el,
+          "Si on pouvait partir tous les deux n'importe où pendant un week-end, tu nous emmènerais où ?",
+          "Copie la question et envoie-la-moi pour voir si on a la même destination en tête."
+        )
+      },
+
+      // CASE 14 : JEU TACTILE — CADENAS À CODE (INDICE : PLAT PRÉFÉRÉ EN LETTRES / CHIFFRE)
+      {
+        day: 14,
+        caption: "Le coffre secret",
+        render: (el) => {
+          let code = "";
+          el.innerHTML = `
+            <p>Entre le code à 4 chiffres pour ouvrir le coffre (Indice : <strong>2412</strong> comme le soir de Noël) :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--night-mid); min-height:36px;">- - - -</div>
+              <div class="pad-grid" id="pad-14"></div>
+              <p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:#be185d;"></p>
+            </div>
+          `;
+          const pad = el.querySelector('#pad-14');
+          const disp = el.querySelector('#code-disp');
+          ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(k => {
+            const btn = document.createElement('button');
+            btn.className = 'pad-key';
+            btn.textContent = k;
+            btn.onclick = () => {
+              if (k === 'C') { code = ""; disp.textContent = "- - - -"; el.querySelector('#pad-res').textContent = ""; return; }
+              if (k === 'OK') {
+                el.querySelector('#pad-res').textContent = code === '2412'
+                  ? "Coffre ouvert ! Tu as débloqué un bonus lasagnes + film ensemble dès qu'on se voit."
+                  : "Mauvais code, essaie 2412 !";
+                return;
+              }
+              if (code.length < 4) {
+                code += k;
+                disp.textContent = code.padEnd(4, '-').split('').join(' ');
+              }
+            };
+            pad.appendChild(btn);
+          });
+        }
+      },
+
+      // CASE 15 : JEU TACTILE — REMPLIR LA JAUGE EN TAPOTANT VITE
+      {
+        day: 15,
+        caption: "Jauge d'énergie",
+        render: (el) => {
+          let pct = 0;
+          el.innerHTML = `
+            <p>Tapote vite sur le bouton pour remplir la jauge à 100 % :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>
+              <button class="btn-primary" id="b-15" style="width:100%;">Tapoter !</button>
+              <p id="t-15" style="margin-top:0.7rem; font-weight:600; color:#be185d;"></p>
+            </div>
+          `;
+          el.querySelector('#b-15').onclick = () => {
+            pct = Math.min(100, pct + 14);
+            el.querySelector('#g-15').style.width = pct + '%';
+            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % atteint ! Énergie rechargée pour notre appel de ce soir.";
+          };
+        }
+      },
+
+      // CASE 16 : QUESTION SUR MOI 5/6
+      {
+        day: 16,
+        caption: "À me demander #5",
+        render: (el) => mountAskMeCard(
+          el,
+          "Quel est le truc que tu préfères chez nous deux depuis qu'on se parle ?",
+          "Pose-moi la question ce soir, je te répondrai sans filtre."
+        )
+      },
+
+      // CASE 17 : JEU TACTILE — ROUE DES SOIRÉES À TOURNER
+      {
+        day: 17,
+        caption: "La roue du soir",
+        render: (el) => {
+          const items = [
+            "Tu choisis le film de ce soir",
+            "On met Central Cee en fond pendant qu'on discute",
+            "Appel jusqu'à ce que l'un de nous s'endorme",
+            "Tu as le droit à un compliment sur mesure",
+            "Tu me poses la question de ton choix"
+          ];
+          el.innerHTML = `
+            <p>Appuie sur le bouton pour lancer la roue :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <p id="wheel-res" style="font-weight:700; font-size:1.05rem; color:var(--night-mid); min-height:48px; display:flex; align-items:center; justify-content:center;">Prête ?</p>
+              <button class="btn-primary" id="spin-btn" style="width:100%;">Faire tourner</button>
+            </div>
+          `;
+          el.querySelector('#spin-btn').onclick = function() {
+            this.disabled = true;
+            let count = 0;
+            const iv = setInterval(() => {
+              el.querySelector('#wheel-res').textContent = items[count % items.length];
+              count++;
+              if (count > 14) {
+                clearInterval(iv);
+                el.querySelector('#wheel-res').textContent = items[Math.floor(Math.random() * items.length)];
+                this.disabled = false;
+              }
+            }, 90);
+          };
+        }
+      },
+
+      // CASE 18 : JEU TACTILE — TEST DE RÉFLEXES
+      {
+        day: 18,
+        caption: "Top chrono",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Touche le cadre dès qu'il passe au rose :</p>
+            <div class="panel-soft" id="rx-18" style="cursor:pointer; text-align:center; padding:2rem; touch-action:manipulation;">
+              <span id="tx-18" style="font-weight:700;">Touche ici pour commencer</span>
+            </div>
+          `;
+          const box = el.querySelector('#rx-18'), txt = el.querySelector('#tx-18');
+          let st = 'idle', t0 = 0, tm = null;
+          box.onclick = () => {
+            if (st === 'idle') {
+              st = 'w'; txt.textContent = 'Attends...';
+              tm = setTimeout(() => { st = 'g'; box.style.background = '#ffe0e0'; txt.textContent = 'TOUCHE MAINTENANT !'; t0 = Date.now(); }, Math.random() * 2000 + 900);
+            } else if (st === 'w') {
+              clearTimeout(tm); st = 'idle'; txt.textContent = 'Trop tôt ! Touche pour recommencer.';
+            } else {
+              const ms = Date.now() - t0; st = 'idle'; box.style.background = '#eef4ff';
+              txt.textContent = `${ms} ms ! Touche pour rejouer.`;
+            }
+          };
+        }
+      },
+
+      // CASE 19 : ÉNIGME MYSTÉRIEUSE
       {
         day: 19,
-        caption: "L'énigme de la nuit",
+        caption: "Énigme de la nuit",
         render: (el) => {
           el.innerHTML = `
             <p style="font-style:italic; color:var(--night-mid);">« Je traverse des kilomètres sans bouger d'un centimètre, je m'allume quand la nuit tombe et je ne fais aucun bruit. Qui suis-je ? »</p>
-            <button class="choice-btn" data-ok="true">L'écran / l'appel du soir</button>
-            <button class="choice-btn" data-ok="false">Un tracteur</button>
-            <button class="choice-btn" data-ok="false">Une brique</button>
+            <button class="choice-btn" data-ok="true">L'écran / notre appel du soir</button>
+            <button class="choice-btn" data-ok="false">Un train de nuit</button>
+            <button class="choice-btn" data-ok="false">Une horloge</button>
             <p id="r-19" style="margin-top:0.8rem; font-weight:600; color:#0369a1;"></p>
           `;
           el.querySelectorAll('.choice-btn').forEach(b => {
@@ -1247,66 +1554,98 @@
           });
         }
       },
+
+      // CASE 20 : QUESTION SUR MOI 6/6
       {
         day: 20,
-        caption: "Vers la fin de décembre",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "Le 20 décembre approche. Les journées défilent vite et l'ambiance des fêtes se fait sentir partout.",
-              "Même loin, j'aime l'idée qu'on partage ces soirées d'hiver ensemble."
-            ],
-            choices: [
-              { label: "Prête pour les derniers jours ?", reply: "Plus que quatre cases après celle-ci." }
-            ]
-          }
-        ], "Fin de la case : merci pour ces 20 jours partagés.")
+        caption: "À me demander #6",
+        render: (el) => mountAskMeCard(
+          el,
+          "C'est quoi un détail de ma personnalité que presque personne ne remarque au début ?",
+          "Dernière question à me poser ce soir en appel."
+        )
       },
+
+      // CASE 21 : JEU TACTILE — CHOISIS UNE DES 3 CARTES
       {
         day: 21,
-        caption: "Le solstice d'hiver",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "C'est l'hiver pour de bon. Les nuits sont longues, alors autant en profiter pour se faire un bon film et un long appel.",
-              "Prends ton plaid, installe-toi bien, et laisse la journée derrière toi."
-            ],
-            choices: [
-              { label: "On commence tôt ou tard ce soir ?", reply: "À l'heure qui t'arrange le mieux." }
-            ]
-          }
-        ], "Fin de la case : soirée bien au chaud ce soir.")
+        caption: "3 cartes mystères",
+        render: (el) => {
+          const prizes = [
+            "Tu choisis le prochain film sans discussion.",
+            "Je reste en appel avec toi aussi tard que tu veux ce soir.",
+            "Dès qu'on se voit, je te prépare ou je t'invite à manger ce que tu veux (même du surimi)."
+          ];
+          el.innerHTML = `
+            <p>Touche l'une des trois cartes pour révéler ton avantage :</p>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">
+              <button class="btn-primary" data-o="0" style="width:100%;">Carte 1</button>
+              <button class="btn-primary" data-o="1" style="width:100%;">Carte 2</button>
+              <button class="btn-primary" data-o="2" style="width:100%;">Carte 3</button>
+            </div>
+            <p id="r-21" style="margin-top:0.85rem; font-weight:600; color:#be185d; text-align:center;"></p>
+          `;
+          el.querySelectorAll('[data-o]').forEach(b => {
+            b.onclick = () => { el.querySelector('#r-21').textContent = prizes[b.dataset.o]; };
+          });
+        }
       },
+
+      // CASE 22 : JEU TACTILE — PIERRE FEUILLE CISEAUX
       {
         day: 22,
-        caption: "La carte blanche",
-        render: (el) => mountStory(el, [
-          {
-            paragraphs: [
-              "À deux pas de la fin du calendrier, je te laisse carte blanche pour notre soirée.",
-              "Le film, l'heure de l'appel, le sujet de discussion : c'est toi qui décides."
-            ],
-            choices: [
-              { label: "Vraiment tout ?", reply: "Oui, tout ce qui est possible à distance ce soir." }
-            ]
-          }
-        ], "Fin de la case : carte blanche activée pour ce soir.")
+        caption: "Duel rapide",
+        render: (el) => {
+          el.innerHTML = `
+            <p>Si tu me bats, tu gagnes un gage au choix ce soir :</p>
+            <div class="panel-soft" style="text-align:center;">
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.45rem;">
+                <button class="btn-primary" data-m="Pierre" style="width:100%; margin-top:0;">Pierre</button>
+                <button class="btn-primary" data-m="Feuille" style="width:100%; margin-top:0;">Feuille</button>
+                <button class="btn-primary" data-m="Ciseaux" style="width:100%; margin-top:0;">Ciseaux</button>
+              </div>
+              <p id="r-22" style="margin-top:0.85rem; font-weight:600; color:#0369a1;"></p>
+            </div>
+          `;
+          const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
+          el.querySelectorAll('[data-m]').forEach(b => {
+            b.onclick = () => {
+              const u = b.dataset.m, bot = mvs[Math.floor(Math.random() * 3)];
+              if (u === bot) el.querySelector('#r-22').textContent = `Égalité (${bot}) — rejoue !`;
+              else if ((u === 'Pierre' && bot === 'Ciseaux') || (u === 'Feuille' && bot === 'Pierre') || (u === 'Ciseaux' && bot === 'Feuille')) {
+                el.querySelector('#r-22').textContent = `Gagné (${u} bat ${bot}) ! Fais un screen, tu choisis mon gage ce soir.`;
+              } else {
+                el.querySelector('#r-22').textContent = `J'ai gagné (${bot} bat ${u}), mais tu peux rejouer autant que tu veux.`;
+              }
+            };
+          });
+        }
       },
+
+      // CASE 23 : HISTOIRE 3/3 (LA VEILLE DU 24)
       {
         day: 23,
         caption: "La veille du 24",
         render: (el) => mountStory(el, [
           {
             paragraphs: [
-              "Plus qu'un seul jour avant la dernière case du calendrier.",
-              "Si tu as lu les histoires, essayé les jeux et suivi les petites surprises jusqu'ici, tu sais déjà tout ce que je voulais te glisser au fil du mois."
+              "Vingt-troisième soir. Demain, la dernière case s'ouvre enfin.",
+              "Au fil de ce mois, on a enchaîné les films, les appels tard le soir, nos petits débats sur le surimi et la pizza à l'ananas, et ces moments où même après une grosse journée je n'avais qu'une envie : t'entendre."
             ],
             choices: [
-              { label: "Qu'est-ce qu'il y a dans la 24 ?", reply: "Rendez-vous demain pour le découvrir en entier." }
+              { label: "Hâte d'être à demain", reply: "Moi aussi, la case 24 t'attend." },
+              { label: "Merci pour tout ce mois", reply: "C'est moi qui te remercie d'être toi." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Rendez-vous demain pour ouvrir la 24."
             ]
           }
-        ], "Fin de la case : à demain pour la case 24.")
+        ], "Fin de la case 23 : dors bien ce soir, demain c'est le grand final.")
       },
+
+      // CASE 24 : LES 100 RAISONS DE T'AIMER
       {
         day: 24,
         caption: "100 raisons de t'aimer",
@@ -1315,9 +1654,9 @@
             `<div class="hundred-row"><span class="hundred-idx">${idx + 1}.</span>${txt}</div>`
           ).join('');
           return `
-            <p>Pour ce 24 décembre, voici 100 raisons de t'aimer :</p>
+            <p>Pour ce 24 décembre, voici 100 raisons pour lesquelles je t'aime :</p>
             <div class="hundred-box">${rows}</div>
-            <p style="margin-top:0.9rem; font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:#be185d; text-align:center;">Joyeux Noël, je t'aime fort.</p>
+            <p style="margin-top:0.9rem; font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:#be185d; text-align:center;">Joyeux Noël, je t'aime fort.</p>
           `;
         }
       }
@@ -1330,7 +1669,7 @@
     const modalBody = document.getElementById('modal-body');
     const closeModal = document.getElementById('close-modal');
 
-    const opened = JSON.parse(localStorage.getItem('adventOpenedV8') || '[]');
+    const opened = JSON.parse(localStorage.getItem('adventOpenedV9') || '[]');
 
     daysData.forEach(item => {
       const card = document.createElement('div');
@@ -1349,7 +1688,7 @@
       card.onclick = () => {
         if (!opened.includes(item.day)) {
           opened.push(item.day);
-          localStorage.setItem('adventOpenedV8', JSON.stringify(opened));
+          localStorage.setItem('adventOpenedV9', JSON.stringify(opened));
           card.classList.add('opened');
         }
         modalDay.textContent = `Case ${item.day}`;
@@ -1388,12 +1727,12 @@
     window.addEventListener('resize', sizeCanvas);
     sizeCanvas();
 
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < 48; i++) {
       flakes.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.2 + 0.8,
-        v: Math.random() * 0.65 + 0.25,
+        r: Math.random() * 2.1 + 0.8,
+        v: Math.random() * 0.6 + 0.25,
         tint: Math.random() > 0.65
       });
     }
