@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>24 Nuits d'Hiver</title>
+  <title>24 Cadeaux d'Hiver</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --night-top: #0b132b;
-      --night-mid: #14213d;
-      --night-deep: #060913;
-      --frost: #f4f7ff;
-      --frost-soft: #dce5fa;
-      --ink: #0f172a;
-      --ink-muted: #475569;
-      --rose-accent: #ffe0e0;
-      --ice-blue: #7dd3fc;
-      --star-gold: #fde68a;
+      --bg-top: #2f111c;
+      --bg-mid: #471929;
+      --bg-bot: #1c0910;
+      --cream: #fff7f5;
+      --blush: #ffe0e0;
+      --rose-soft: #f9c5d1;
+      --ink: #2d1019;
+      --ink-muted: #784857;
+      --berry: #b8294c;
+      --berry-dark: #871934;
+      --gold: #e6b86a;
+      --pine: #2c5e4b;
     }
 
     * {
@@ -31,17 +33,17 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(125, 211, 252, 0.16), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(255, 224, 224, 0.14), transparent 38%),
-        linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 52%, var(--night-deep) 100%);
-      color: var(--frost);
+        radial-gradient(circle at 15% 10%, rgba(255, 224, 224, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 16%, rgba(230, 184, 106, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
       padding-bottom: 4.5rem;
     }
 
-    #sky-canvas {
+    #festive-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -50,48 +52,49 @@
       z-index: 0;
     }
 
-    .star-wire {
+    /* Guirlande festive & cœurs */
+    .garland {
       width: 100%;
       overflow: hidden;
       position: relative;
       z-index: 2;
     }
 
-    .star-wire svg {
+    .garland svg {
       width: 100%;
       min-width: 720px;
-      height: 48px;
+      height: 50px;
       display: block;
     }
 
-    .star-twinkle {
-      animation: starPulse 2.3s infinite ease-in-out alternate;
+    .bulb {
+      animation: bulbGlow 2.4s infinite alternate ease-in-out;
     }
-    .star-twinkle:nth-child(even) {
-      animation-delay: 1.15s;
+    .bulb:nth-child(even) {
+      animation-delay: 1.2s;
     }
 
-    @keyframes starPulse {
-      from { opacity: 0.45; }
+    @keyframes bulbGlow {
+      from { opacity: 0.5; }
       to { opacity: 1; }
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0.4rem 1rem 0;
+      padding: 0.4rem 1.05rem 0;
       position: relative;
       z-index: 1;
     }
 
     header {
       text-align: center;
-      margin-bottom: 1.8rem;
+      margin-bottom: 2rem;
     }
 
     .test-chip {
       display: inline-block;
-      background: var(--rose-accent);
+      background: var(--blush);
       color: var(--ink);
       font-size: 0.68rem;
       font-weight: 700;
@@ -99,24 +102,24 @@
       text-transform: uppercase;
       padding: 0.28rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
     }
 
     .music-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(244, 247, 255, 0.1);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(255, 247, 245, 0.1);
+      border: 1px solid rgba(255, 224, 224, 0.35);
       border-radius: 999px;
       padding: 0.35rem 0.9rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
       font-size: 0.8rem;
-      color: var(--frost-soft);
+      color: var(--blush);
     }
 
     .music-btn {
-      background: var(--frost);
+      background: var(--blush);
       color: var(--ink);
       border: none;
       border-radius: 999px;
@@ -127,47 +130,57 @@
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 6vw, 3.55rem);
       font-weight: 700;
-      color: var(--frost);
+      color: var(--cream);
       line-height: 1.1;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
 
     .subtitle {
-      color: var(--frost-soft);
+      color: var(--blush);
       max-width: 520px;
-      margin: 0 auto 1.3rem;
+      margin: 0 auto 1.45rem;
       font-size: 0.92rem;
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
-    .countdown-panel {
-      display: inline-flex;
+    /* Widgets Calendrier : Compteur + Jours avant le 24 + Progression */
+    .calendar-widgets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .widget-box {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 0.85rem 1.4rem;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
       flex-direction: column;
       align-items: center;
-      background: rgba(244, 247, 255, 0.96);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 0.8rem 1.6rem;
-      border: 2px solid var(--ice-blue);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      min-width: 155px;
     }
 
-    .countdown-title {
-      font-size: 0.7rem;
+    .widget-label {
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       font-weight: 700;
-      color: #0369a1;
-      margin-bottom: 0.25rem;
+      color: var(--berry);
+      margin-bottom: 0.28rem;
     }
 
     .countdown-digits {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -178,102 +191,164 @@
     }
 
     .digit-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1;
     }
 
     .digit-lbl {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--ink-muted);
-      margin-top: 0.12rem;
+      margin-top: 0.1rem;
     }
 
-    /* Grille mobile-friendly : 3 colonnes sur téléphone, plus large sur écran */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #f3dce2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--berry);
+      transition: width 0.3s ease;
+    }
+
+    /* Grille aérée façon paquets cadeaux */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.72rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+      padding-top: 0.35rem;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 540px) {
       .grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
       }
     }
 
-    .window-tile {
-      aspect-ratio: 1 / 1.05;
-      background: linear-gradient(155deg, rgba(244, 247, 255, 0.96), rgba(220, 229, 250, 0.92));
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.35rem;
+      }
+    }
+
+    .gift-card {
+      background: var(--cream);
       color: var(--ink);
-      border-radius: 16px;
-      padding: 0.8rem;
+      border-radius: 22px;
+      padding: 1.1rem 1rem 1rem;
+      min-height: 138px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
-      border: 1.5px solid rgba(125, 211, 252, 0.8);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
 
-    .window-tile:active {
+    /* Ruban vertical et nœud cadeau */
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      background: rgba(255, 224, 224, 0.55);
+      pointer-events: none;
+    }
+
+    .gift-card::after {
+      content: "🎀";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.15rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .gift-card:nth-child(even) {
+      background: var(--blush);
+      border-color: var(--rose-soft);
+    }
+
+    .gift-card.gift-24 {
+      background: linear-gradient(155deg, #fffaf0, #ffe0e0);
+      border: 2.5px solid var(--berry);
+    }
+
+    .gift-card:active {
       transform: scale(0.96);
     }
 
-    .window-tile:nth-child(even) {
-      background: linear-gradient(155deg, #fff5f6, #ffe0e0);
-      border-color: rgba(255, 224, 224, 0.95);
+    @media (hover: hover) {
+      .gift-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
+      }
     }
 
-    .window-tile.tile-24 {
-      background: linear-gradient(155deg, #fffdf5, #fef08a);
-      border: 2px solid var(--star-gold);
-    }
-
-    .tile-top {
+    .gift-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      z-index: 1;
+      margin-top: 0.2rem;
     }
 
-    .tile-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+    .gift-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.85rem;
       font-weight: 700;
-      color: var(--night-mid);
+      color: var(--berry);
       line-height: 1;
     }
 
-    .tile-seen {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #0284c7;
-      opacity: 0;
+    .gift-heart {
+      font-size: 0.9rem;
+      color: var(--berry);
+      opacity: 0.28;
     }
 
-    .window-tile.opened .tile-seen {
-      opacity: 0.9;
+    .gift-card.opened .gift-heart {
+      opacity: 1;
     }
 
-    .tile-label {
-      font-size: 0.76rem;
+    .gift-title {
+      position: relative;
+      z-index: 1;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.25;
+      line-height: 1.28;
+      background: rgba(255, 247, 245, 0.78);
+      padding: 0.35rem 0.5rem;
+      border-radius: 10px;
+      margin-top: 0.75rem;
     }
 
-    /* Modale mobile-first */
+    /* Modale */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.84);
+      background: rgba(18, 5, 10, 0.84);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -292,13 +367,13 @@
     }
 
     .modal-box {
-      background: var(--frost);
+      background: var(--cream);
       color: var(--ink);
       border-radius: 24px 24px 0 0;
-      border-top: 2.5px solid var(--ice-blue);
-      max-width: 540px;
+      border-top: 2.5px solid var(--gold);
+      max-width: 550px;
       width: 100%;
-      padding: 1.6rem 1.35rem 2.1rem;
+      padding: 1.65rem 1.35rem 2.1rem;
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
@@ -308,7 +383,7 @@
     @media (min-width: 600px) {
       .modal-box {
         border-radius: 22px;
-        border: 2px solid var(--ice-blue);
+        border: 2px solid var(--gold);
         padding: 1.85rem;
       }
     }
@@ -336,12 +411,12 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #0369a1;
+      color: var(--berry);
       margin-bottom: 0.2rem;
     }
 
     .modal-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.85rem;
       color: var(--ink);
       line-height: 1.15;
@@ -351,11 +426,10 @@
 
     .modal-body {
       font-size: 0.95rem;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--ink);
     }
 
-    /* Boutons tactiles confortables */
     .btn-primary, .btn-rose, .btn-copy {
       display: inline-flex;
       align-items: center;
@@ -377,17 +451,17 @@
     }
 
     .btn-primary {
-      background: var(--night-mid);
+      background: var(--berry);
       color: #fff;
     }
 
     .btn-rose {
-      background: #be185d;
+      background: var(--pine);
       color: #fff;
     }
 
     .btn-copy {
-      background: #0284c7;
+      background: var(--berry-dark);
       color: #fff;
       width: 100%;
     }
@@ -399,7 +473,7 @@
       text-align: left;
       background: #fff;
       color: var(--ink);
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #e5c4cc;
       border-radius: 14px;
       padding: 0.75rem 1rem;
       margin-top: 0.55rem;
@@ -410,22 +484,21 @@
     }
 
     .choice-btn:active {
-      background: #e0f2fe;
-      border-color: #0284c7;
+      background: var(--blush);
+      border-color: var(--berry);
     }
 
     .panel-soft {
-      background: #eef4ff;
-      border: 1.5px solid #bae6fd;
+      background: #fff1f3;
+      border: 1.5px dashed var(--berry);
       border-radius: 16px;
       padding: 1.15rem;
       margin-top: 0.7rem;
     }
 
-    /* Carte Question "Apprendre à me connaître" */
     .ask-card {
-      background: linear-gradient(155deg, #fff5f7, #ffe0e0);
-      border: 2px solid #f472b6;
+      background: linear-gradient(155deg, #fff6f7, #ffe0e0);
+      border: 2px solid var(--berry);
       border-radius: 18px;
       padding: 1.25rem;
       margin-top: 0.6rem;
@@ -434,7 +507,7 @@
 
     .ask-tag {
       display: inline-block;
-      background: #be185d;
+      background: var(--berry);
       color: #fff;
       font-size: 0.7rem;
       font-weight: 700;
@@ -446,8 +519,8 @@
     }
 
     .ask-question {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
@@ -459,10 +532,9 @@
       color: var(--ink-muted);
     }
 
-    /* Histoires (3 cases uniquement) */
     .story-stage {
-      background: #eef4ff;
-      border: 1.5px solid #bae6fd;
+      background: #fff1f3;
+      border: 1.5px solid var(--rose-soft);
       border-radius: 16px;
       padding: 1.2rem;
       margin-top: 0.5rem;
@@ -473,7 +545,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #0369a1;
+      color: var(--berry);
       margin-bottom: 0.5rem;
     }
 
@@ -482,26 +554,25 @@
     }
 
     .story-ending {
-      background: #fff4f6;
-      border: 1.5px solid #be185d;
+      background: #ffe0e0;
+      border: 1.5px solid var(--berry);
       border-radius: 14px;
       padding: 0.95rem;
       margin-top: 0.8rem;
       font-weight: 600;
-      color: #9d174d;
+      color: var(--berry-dark);
     }
 
-    /* Bloc de glace à casser au doigt */
     .ice-block {
       height: 150px;
-      background: linear-gradient(135deg, #bae6fd, #38bdf8);
-      border: 2px solid #0284c7;
+      background: linear-gradient(135deg, #ffe0e0, #f9c5d1);
+      border: 2px solid var(--berry);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #0c4a6e;
+      color: var(--ink);
       font-weight: 700;
       cursor: pointer;
       user-select: none;
@@ -514,18 +585,17 @@
       transform: scale(0.95);
     }
 
-    /* Grattage tactile */
     .scratch-wrap {
       position: relative;
       height: 125px;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid #0284c7;
+      border: 2px solid var(--gold);
       margin-top: 0.8rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #eef4ff;
+      background: #fff1f3;
       touch-action: none;
     }
 
@@ -533,7 +603,7 @@
       padding: 0 1rem;
       text-align: center;
       font-weight: 600;
-      color: var(--night-mid);
+      color: var(--berry-dark);
       font-size: 0.94rem;
     }
 
@@ -544,7 +614,6 @@
       height: 100%;
     }
 
-    /* Memory */
     .mem-board {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -555,9 +624,9 @@
     .mem-tile {
       aspect-ratio: 1;
       border-radius: 12px;
-      background: var(--night-mid);
+      background: var(--berry);
       color: #fff;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Fraunces', serif;
       font-size: 1.4rem;
       font-weight: 700;
       display: flex;
@@ -569,15 +638,14 @@
     }
 
     .mem-tile.open {
-      background: #0284c7;
+      background: var(--pine);
     }
 
-    /* Jauge */
     .gauge-outer {
       width: 100%;
       height: 24px;
       background: #fff;
-      border: 1.5px solid #0284c7;
+      border: 1.5px solid var(--berry);
       border-radius: 999px;
       overflow: hidden;
       margin: 0.85rem 0;
@@ -586,11 +654,10 @@
     .gauge-inner {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #7dd3fc, #be185d);
+      background: linear-gradient(90deg, #f9c5d1, var(--berry));
       transition: width 0.12s;
     }
 
-    /* Cadenas à code tactile */
     .pad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -602,7 +669,7 @@
     .pad-key {
       height: 48px;
       border-radius: 12px;
-      border: 1.5px solid #93c5fd;
+      border: 1.5px solid var(--rose-soft);
       background: #fff;
       font-size: 1.1rem;
       font-weight: 700;
@@ -612,15 +679,14 @@
     }
 
     .pad-key:active {
-      background: #bae6fd;
+      background: var(--blush);
     }
 
-    /* Vue pleine page même onglet */
     .full-view-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, var(--night-top) 0%, var(--night-deep) 100%);
-      color: var(--frost);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--cream);
       z-index: 80;
       display: none;
       flex-direction: column;
@@ -641,17 +707,17 @@
       align-items: center;
       gap: 0.8rem;
       padding-bottom: 0.7rem;
-      border-bottom: 1px solid rgba(244, 247, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 224, 224, 0.25);
     }
 
     .full-view-card {
       max-width: 820px;
       width: 100%;
       margin: 0 auto;
-      background: var(--frost);
+      background: var(--cream);
       color: var(--ink);
       border-radius: 22px;
-      border: 2px solid var(--ice-blue);
+      border: 2px solid var(--gold);
       padding: 1.4rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
@@ -671,7 +737,7 @@
 
     .step-pill {
       background: #fff;
-      border: 2px solid #93c5fd;
+      border: 2px solid var(--rose-soft);
       border-radius: 12px;
       padding: 0.65rem 0.35rem;
       text-align: center;
@@ -680,22 +746,22 @@
     }
 
     .step-pill.now {
-      background: var(--night-mid);
+      background: var(--berry);
       color: #fff;
-      border-color: var(--night-mid);
+      border-color: var(--berry);
     }
 
     .step-pill.passed {
-      background: #dbeafe;
-      border-color: #2563eb;
-      color: #1e3a8a;
+      background: var(--blush);
+      border-color: var(--berry);
+      color: var(--berry-dark);
     }
 
     .hundred-box {
       max-height: 340px;
       overflow-y: auto;
       background: #fff8f8;
-      border: 1.5px solid #be185d;
+      border: 1.5px solid var(--berry);
       border-radius: 14px;
       padding: 0.95rem;
       margin-top: 0.8rem;
@@ -708,12 +774,12 @@
       font-size: 0.88rem;
       line-height: 1.45;
       padding-bottom: 0.4rem;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      border-bottom: 1px solid rgba(45, 16, 25, 0.1);
     }
 
     .hundred-idx {
       font-weight: 700;
-      color: #be185d;
+      color: var(--berry);
       margin-right: 0.35rem;
     }
 
@@ -730,24 +796,24 @@
 </head>
 <body>
 
-  <canvas id="sky-canvas"></canvas>
+  <canvas id="festive-canvas"></canvas>
   <div id="yt-music-holder"></div>
 
-  <div class="star-wire">
-    <svg viewBox="0 0 1200 52" preserveAspectRatio="none">
-      <path d="M0,10 Q150,40 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(125,211,252,0.45)" stroke-width="2"/>
-      <circle cx="85" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="175,16 178,23 185,23 179,27 181,34 175,30 169,34 171,27 165,23 172,23" fill="#7dd3fc" class="star-twinkle"/>
-      <circle cx="260" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="370" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="455,16 458,23 465,23 459,27 461,34 455,30 449,34 451,27 445,23 452,23" fill="#7dd3fc" class="star-twinkle"/>
-      <circle cx="545" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="670" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="760,16 763,23 770,23 764,27 766,34 760,30 754,34 756,27 750,23 757,23" fill="#7dd3fc" class="star-twinkle"/>
-      <circle cx="845" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
-      <circle cx="965" cy="21" r="5" fill="#fde68a" class="star-twinkle"/>
-      <polygon points="1055,16 1058,23 1065,23 1059,27 1061,34 1055,30 1049,34 1051,27 1045,23 1052,23" fill="#7dd3fc" class="star-twinkle"/>
-      <circle cx="1135" cy="18" r="5" fill="#ffe0e0" class="star-twinkle"/>
+  <div class="garland">
+    <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
+      <path d="M0,10 Q150,42 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(255,224,224,0.45)" stroke-width="2"/>
+      <circle cx="85" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
+      <path d="M175 33 C168 28, 165 24, 169 21 C172 19, 174 21, 175 23 C176 21, 178 19, 181 21 C185 24, 182 28, 175 33 Z" fill="#ffe0e0" class="bulb"/>
+      <polygon points="258,15 251,26 265,26" fill="#4aa682" class="bulb"/>
+      <circle cx="370" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
+      <path d="M455 33 C448 28, 445 24, 449 21 C452 19, 454 21, 455 23 C456 21, 458 19, 461 21 C465 24, 462 28, 455 33 Z" fill="#ffe0e0" class="bulb"/>
+      <polygon points="545,15 538,26 552,26" fill="#4aa682" class="bulb"/>
+      <circle cx="670" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
+      <path d="M760 33 C753 28, 750 24, 754 21 C757 19, 759 21, 760 23 C761 21, 763 19, 766 21 C770 24, 767 28, 760 33 Z" fill="#ffe0e0" class="bulb"/>
+      <polygon points="845,15 838,26 852,26" fill="#4aa682" class="bulb"/>
+      <circle cx="965" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
+      <path d="M1055 33 C1048 28, 1045 24, 1049 21 C1052 19, 1054 21, 1055 23 C1056 21, 1058 19, 1061 21 C1065 24, 1062 28, 1055 33 Z" fill="#ffe0e0" class="bulb"/>
+      <polygon points="1135,15 1128,26 1142,26" fill="#4aa682" class="bulb"/>
     </svg>
   </div>
 
@@ -756,21 +822,37 @@
       <div><span class="test-chip">Version Test — Toutes les cases ouvertes</span></div>
 
       <div class="music-pill">
-        <span>Son d'ambiance (dès 0:53)</span>
+        <span>Musique (dès 0:53)</span>
         <button class="music-btn" id="toggle-music">Lancer</button>
       </div>
 
-      <h1>24 Nuits d'Hiver</h1>
-      <p class="subtitle">Des mini-jeux tactiles, des questions pour apprendre à me connaître et trois petites histoires jusqu'au 24 décembre.</p>
+      <h1>24 Cadeaux d'Hiver</h1>
+      <p class="subtitle">Des petits paquets à ouvrir jour après jour, entre magie de Noël, jeux tactiles et tendresse.</p>
 
-      <div class="countdown-panel">
-        <span class="countdown-title">Prochaine case dans</span>
-        <div class="countdown-digits">
-          <div class="digit-block"><span class="digit-val" id="cd-h">00</span><span class="digit-lbl">heures</span></div>
-          <span class="digit-val">:</span>
-          <div class="digit-block"><span class="digit-val" id="cd-m">00</span><span class="digit-lbl">minutes</span></div>
-          <span class="digit-val">:</span>
-          <div class="digit-block"><span class="digit-val" id="cd-s">00</span><span class="digit-lbl">secondes</span></div>
+      <div class="calendar-widgets">
+        <div class="widget-box">
+          <span class="widget-label">Prochaine case dans</span>
+          <div class="countdown-digits">
+            <div class="digit-block"><span class="digit-val" id="cd-h">00</span><span class="digit-lbl">h</span></div>
+            <span class="digit-val">:</span>
+            <div class="digit-block"><span class="digit-val" id="cd-m">00</span><span class="digit-lbl">m</span></div>
+            <span class="digit-val">:</span>
+            <div class="digit-block"><span class="digit-val" id="cd-s">00</span><span class="digit-lbl">s</span></div>
+          </div>
+        </div>
+
+        <div class="widget-box">
+          <span class="widget-label">Jusqu'au 24 décembre</span>
+          <span class="digit-val" id="days-to-24">-- j</span>
+          <span class="digit-lbl">avant la case 24</span>
+        </div>
+
+        <div class="widget-box">
+          <span class="widget-label">Cases découvertes</span>
+          <span class="digit-val" id="opened-count">0 / 24</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="opened-bar"></div>
+          </div>
         </div>
       </div>
     </header>
@@ -789,8 +871,8 @@
 
   <div class="full-view-overlay" id="full-view">
     <div class="full-view-topbar">
-      <span style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--frost);">Le Parcours Jusqu'à Moi</span>
-      <button class="btn-rose" style="margin-top:0;" id="close-full-view">Revenir au calendrier</button>
+      <span style="font-family:'Fraunces',serif; font-size:1.25rem; color:var(--cream);">Le Parcours Jusqu'à Moi</span>
+      <button class="btn-primary" style="margin-top:0;" id="close-full-view">Retour</button>
     </div>
     <div class="full-view-card" id="full-view-body"></div>
   </div>
@@ -826,7 +908,7 @@
       if (!musicPlaying) startMusic();
     }, { once: true });
 
-    // Helper pour les 3 seules cases histoires
+    // Helper 3 histoires
     function mountStory(el, chapters, finalReward) {
       let idx = 0;
       let bonusNote = "";
@@ -843,9 +925,9 @@
 
         el.innerHTML = `
           <div class="story-stage">
-            <div class="story-progress">Étape ${idx + 1} / ${chapters.length}</div>
+            <div class="story-progress">Partie ${idx + 1} / ${chapters.length}</div>
             <div class="story-text">${ch.paragraphs.map(p => `<p>${p}</p>`).join("")}</div>
-            <div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:#0369a1; font-weight:600;">${bonusNote}</div>
+            <div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:var(--berry); font-weight:600;">${bonusNote}</div>
             ${choicesHtml}
             <div style="margin-top:0.8rem;">
               ${!isLast
@@ -870,22 +952,20 @@
       draw();
     }
 
-    // Helper pour les cases "Apprendre à me connaître" (questions uniquement sur lui à lui poser)
+    // Helper questions "À me demander"
     function mountAskMeCard(el, questionText, contextHint) {
       el.innerHTML = `
-        <p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi que tu ne connais peut-être pas encore. Pose-la-moi ce soir par message ou en appel :</p>
+        <p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi à me poser ce soir par message ou en appel :</p>
         <div class="ask-card">
           <span class="ask-tag">À me demander</span>
           <div class="ask-question">« ${questionText} »</div>
           <p class="ask-hint">${contextHint}</p>
           <button class="btn-copy" id="copy-q-btn">Copier la question pour me l'envoyer</button>
-          <p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:#0f766e;"></p>
+          <p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:var(--pine);"></p>
         </div>
       `;
       el.querySelector('#copy-q-btn').onclick = () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(questionText);
-        }
+        if (navigator.clipboard) navigator.clipboard.writeText(questionText);
         el.querySelector('#copy-confirm').textContent = "Copié ! Colle-la dans notre discussion pour que je te réponde.";
       };
     }
@@ -1028,9 +1108,9 @@
           `;
         } else if (s.choice) {
           controlsHtml = `
-            <p style="margin-top:0.5rem; font-weight:600; color:var(--night-mid);">${s.clue}</p>
+            <p style="margin-top:0.5rem; font-weight:600; color:var(--berry-dark);">${s.clue}</p>
             ${s.choice.map((c, i) => `<button class="choice-btn" data-choice="${i}">${c}</button>`).join('')}
-            <p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:#be185d;"></p>
+            <p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>
           `;
         } else {
           controlsHtml = `
@@ -1040,7 +1120,7 @@
         }
 
         body.innerHTML = `
-          <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; margin-bottom:0.4rem;">${s.name}</h2>
+          <h2 style="font-family:'Fraunces',serif; font-size:1.75rem; margin-bottom:0.4rem;">${s.name}</h2>
           <div class="track-steps">${nodesHtml}</div>
           <div class="panel-soft">${controlsHtml}</div>
         `;
@@ -1068,11 +1148,8 @@
       document.getElementById('full-view').classList.remove('active');
     };
 
-    // ==========================================
-    // 24 CASES : 3 HISTOIRES + JEUX TACTILES + QUESTIONS SUR MOI
-    // ==========================================
+    // 24 cases : 3 histoires + jeux tactiles + questions sur moi
     const daysData = [
-      // CASE 1 : HISTOIRE 1/3
       {
         day: 1,
         caption: "Le début de décembre",
@@ -1080,7 +1157,7 @@
           {
             paragraphs: [
               "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
-              "J'ai préparé ces 24 cases pour qu'on ait un petit rituel à nous chaque jour : des mini-jeux sur ton téléphone, quelques questions sur moi que tu ne connais pas encore, et deux ou trois histoires."
+              "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour : des mini-jeux sur ton téléphone, des questions sur moi et trois petites histoires."
             ],
             choices: [
               { label: "Prête à ouvrir la suite jour après jour", reply: "Parfait, installe-toi bien." },
@@ -1094,18 +1171,16 @@
           }
         ], "Récompense du jour : tu choisis le film de ce soir avant notre appel.")
       },
-
-      // CASE 2 : JEU TACTILE — BLOC DE GLACE À CASSER EN TAPOTANT
       {
         day: 2,
-        caption: "Brise la glace",
+        caption: "Casse le paquet glacé",
         render: (el) => {
           let taps = 0;
           el.innerHTML = `
-            <p>Tapote 8 fois sur le bloc de glace avec ton doigt pour libérer le message caché dedans :</p>
+            <p>Tapote 8 fois sur le paquet givré pour ouvrir le petit mot dedans :</p>
             <div class="ice-block" id="ice-box">
               <span id="ice-txt" style="font-size:1.1rem;">Tapote ici (0 / 8)</span>
-              <span id="ice-sub" style="font-size:0.8rem; margin-top:0.3rem; font-weight:500;">La glace est encore solide</span>
+              <span id="ice-sub" style="font-size:0.8rem; margin-top:0.3rem; font-weight:500;">Encore fermé</span>
             </div>
           `;
           const box = el.querySelector('#ice-box');
@@ -1115,19 +1190,16 @@
             taps++;
             if (taps < 8) {
               txt.textContent = `Tapote encore (${taps} / 8)`;
-              sub.textContent = taps > 4 ? "Ça fissure !" : "Continue de taper !";
+              sub.textContent = taps > 4 ? "Presque ouvert !" : "Continue de taper !";
             } else {
               box.style.background = "#ffe0e0";
-              box.style.borderColor = "#be185d";
-              box.style.color = "#831843";
-              txt.textContent = "Glace brisée !";
+              box.style.borderColor = "#b8294c";
+              txt.textContent = "Ouvert !";
               sub.textContent = "Bon pour un appel ce soir même si je tombe de sommeil.";
             }
           };
         }
       },
-
-      // CASE 3 : QUESTION SUR MOI 1/6
       {
         day: 3,
         caption: "À me demander #1",
@@ -1137,8 +1209,6 @@
           "Envoie-moi cette question ce soir, je te raconte exactement ce que je me suis dit."
         )
       },
-
-      // CASE 4 : PARCOURS PLEIN ÉCRAN MÊME ONGLET
       {
         day: 4,
         caption: "Le parcours",
@@ -1153,8 +1223,6 @@
           };
         }
       },
-
-      // CASE 5 : GRATTAGE TACTILE AU DOIGT
       {
         day: 5,
         caption: "Ticket à gratter",
@@ -1170,7 +1238,7 @@
             const c = el.querySelector('#scratch-canvas');
             const ctx = c.getContext('2d');
             c.width = c.offsetWidth; c.height = c.offsetHeight;
-            ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#b8294c'; ctx.fillRect(0, 0, c.width, c.height);
             ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Plus Jakarta Sans'; ctx.textAlign = 'center';
             ctx.fillText('Gratte avec ton doigt', c.width / 2, c.height / 2 + 5);
             let down = false;
@@ -1182,19 +1250,17 @@
           }, 40);
         }
       },
-
-      // CASE 6 : JEU TACTILE — CONSTELLATION À RELIER (1 -> 5)
       {
         day: 6,
         caption: "Relie les étoiles",
         render: (el) => {
           let nextStar = 1;
           el.innerHTML = `
-            <p>Touche les étoiles dans l'ordre de <strong>1 à 5</strong> pour allumer la constellation :</p>
+            <p>Touche les étoiles dans l'ordre de <strong>1 à 5</strong> :</p>
             <div class="panel-soft" style="position:relative; height:190px; overflow:hidden;" id="star-sky">
               <svg id="star-lines" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></svg>
             </div>
-            <p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:#0369a1;"></p>
+            <p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>
           `;
           const sky = el.querySelector('#star-sky');
           const svg = el.querySelector('#star-lines');
@@ -1209,38 +1275,30 @@
           pts.forEach(p => {
             const btn = document.createElement('button');
             btn.textContent = p.n;
-            btn.style.cssText = `position:absolute; left:calc(${p.x}% - 20px); top:calc(${p.y}% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #0284c7; background:#fff; color:#0f172a; font-weight:700; cursor:pointer; touch-action:manipulation;`;
+            btn.style.cssText = `position:absolute; left:calc(${p.x}% - 20px); top:calc(${p.y}% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #b8294c; background:#fff; color:#2d1019; font-weight:700; cursor:pointer; touch-action:manipulation;`;
             btn.onclick = () => {
               if (p.n !== nextStar) {
                 el.querySelector('#star-msg').textContent = `Touche d'abord le numéro ${nextStar} !`;
                 return;
               }
-              btn.style.background = '#fde68a';
-              btn.style.borderColor = '#d97706';
+              btn.style.background = '#ffe0e0';
               if (prev) {
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                 line.setAttribute('x1', prev.x + '%');
                 line.setAttribute('y1', prev.y + '%');
                 line.setAttribute('x2', p.x + '%');
                 line.setAttribute('y2', p.y + '%');
-                line.setAttribute('stroke', '#0284c7');
+                line.setAttribute('stroke', '#b8294c');
                 line.setAttribute('stroke-width', '2.5');
                 svg.appendChild(line);
               }
-              prev = p;
-              nextStar++;
-              if (nextStar > 5) {
-                el.querySelector('#star-msg').textContent = "Constellation allumée ! Bon pour un souhait ce soir en appel.";
-              } else {
-                el.querySelector('#star-msg').textContent = `Bien ! Maintenant touche le ${nextStar}.`;
-              }
+              prev = p; nextStar++;
+              el.querySelector('#star-msg').textContent = nextStar > 5 ? "Constellation terminée !" : `Bien ! Touche le ${nextStar}.`;
             };
             sky.appendChild(btn);
           });
         }
       },
-
-      // CASE 7 : QUESTION SUR MOI 2/6
       {
         day: 7,
         caption: "À me demander #2",
@@ -1250,16 +1308,14 @@
           "Pose-moi cette question quand on s'appelle ce soir, tu risques d'être surprise."
         )
       },
-
-      // CASE 8 : JEU TACTILE — MEMORY DES PAIRES
       {
         day: 8,
-        caption: "Les paires d'hiver",
+        caption: "Les paires de Noël",
         render: (el) => {
           const pairs = ['1', '2', '3', '4', '1', '2', '3', '4'].sort(() => Math.random() - 0.5);
-          const sym = { '1': '❄', '2': '★', '3': '♥', '4': '✦' };
+          const sym = { '1': '♥', '2': '★', '3': '❄', '4': '✦' };
           let open = [], found = 0;
-          el.innerHTML = `<p>Retourne les cartes deux par deux pour trouver les 4 paires :</p><div class="mem-board" id="mem-8"></div><p id="m-8" style="margin-top:0.75rem; font-weight:600; color:#0f766e;"></p>`;
+          el.innerHTML = `<p>Retourne les cartes deux par deux :</p><div class="mem-board" id="mem-8"></div><p id="m-8" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>`;
           const board = el.querySelector('#mem-8');
           pairs.forEach(code => {
             const tile = document.createElement('div');
@@ -1268,7 +1324,7 @@
               if (open.length === 2 || tile.classList.contains('open')) return;
               tile.classList.add('open'); tile.textContent = sym[code]; open.push({ tile, code });
               if (open.length === 2) {
-                if (open[0].code === open[1].code) { found++; open = []; if (found === 4) el.querySelector('#m-8').textContent = "Bravo ! Toutes les paires trouvées."; }
+                if (open[0].code === open[1].code) { found++; open = []; if (found === 4) el.querySelector('#m-8').textContent = "Bravo !"; }
                 else setTimeout(() => { open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; }); open = []; }, 550);
               }
             };
@@ -1276,8 +1332,6 @@
           });
         }
       },
-
-      // CASE 9 : ÉNIGME RAPIDE
       {
         day: 9,
         caption: "Mot mystère",
@@ -1285,45 +1339,32 @@
           el.innerHTML = `
             <p>Touche les lettres dans le bon ordre pour former le mot caché :</p>
             <div class="panel-soft" style="text-align:center;">
-              <div id="word-slots" style="font-size:1.4rem; font-weight:700; letter-spacing:0.25em; color:var(--night-mid); min-height:36px;">_ _ _ _ _</div>
+              <div id="word-slots" style="font-size:1.4rem; font-weight:700; letter-spacing:0.25em; color:var(--berry); min-height:36px;">_ _ _ _ _</div>
               <div id="letter-btns" style="display:flex; justify-content:center; gap:0.45rem; margin-top:0.8rem; flex-wrap:wrap;"></div>
               <button class="btn-primary" id="reset-w" style="margin-top:0.7rem; padding:0.45rem 0.9rem; min-height:36px; font-size:0.8rem;">Effacer</button>
-              <p id="res-9" style="margin-top:0.7rem; font-weight:600; color:#0369a1;"></p>
+              <p id="res-9" style="margin-top:0.7rem; font-weight:600; color:var(--pine);"></p>
             </div>
           `;
           const letters = ['V', 'H', 'R', 'I', 'E'];
           let built = "";
           const slots = el.querySelector('#word-slots');
           const box = el.querySelector('#letter-btns');
-          function renderLetters() {
-            box.innerHTML = "";
-            letters.forEach((l) => {
-              const b = document.createElement('button');
-              b.textContent = l;
-              b.style.cssText = "width:46px; height:46px; border-radius:12px; border:1.5px solid #0284c7; background:#fff; font-weight:700; font-size:1.1rem; cursor:pointer; touch-action:manipulation;";
-              b.onclick = () => {
-                if (built.length >= 5) return;
-                built += l;
-                slots.textContent = built.padEnd(5, '_').split('').join(' ');
-                if (built === 'HIVER') {
-                  el.querySelector('#res-9').textContent = "Trouvé : HIVER ! Bien joué.";
-                } else if (built.length === 5) {
-                  el.querySelector('#res-9').textContent = "Pas tout à fait, appuie sur Effacer et réessaie.";
-                }
-              };
-              box.appendChild(b);
-            });
-          }
-          renderLetters();
-          el.querySelector('#reset-w').onclick = () => {
-            built = "";
-            slots.textContent = "_ _ _ _ _";
-            el.querySelector('#res-9').textContent = "";
-          };
+          letters.forEach((l) => {
+            const b = document.createElement('button');
+            b.textContent = l;
+            b.style.cssText = "width:46px; height:46px; border-radius:12px; border:1.5px solid #b8294c; background:#fff; font-weight:700; font-size:1.1rem; cursor:pointer; touch-action:manipulation;";
+            b.onclick = () => {
+              if (built.length >= 5) return;
+              built += l;
+              slots.textContent = built.padEnd(5, '_').split('').join(' ');
+              if (built === 'HIVER') el.querySelector('#res-9').textContent = "Trouvé : HIVER !";
+              else if (built.length === 5) el.querySelector('#res-9').textContent = "Pas ça, appuie sur Effacer.";
+            };
+            box.appendChild(b);
+          });
+          el.querySelector('#reset-w').onclick = () => { built = ""; slots.textContent = "_ _ _ _ _"; el.querySelector('#res-9').textContent = ""; };
         }
       },
-
-      // CASE 10 : QUESTION SUR MOI 3/6
       {
         day: 10,
         caption: "À me demander #3",
@@ -1333,47 +1374,40 @@
           "Demande-moi ça ce soir, surtout après une grosse journée de cours."
         )
       },
-
-      // CASE 11 : JEU TACTILE — BULLES D'HIVER À ÉCLATER
       {
         day: 11,
-        caption: "Éclate les flocons",
+        caption: "Éclate les cœurs",
         render: (el) => {
           el.innerHTML = `
-            <p>Éclate les 8 bulles givrées en tapotant dessus :</p>
+            <p>Éclate les 8 bulles en tapotant dessus :</p>
             <div class="panel-soft" id="pop-zone" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.55rem; text-align:center;"></div>
-            <p id="pop-res" style="margin-top:0.75rem; font-weight:600; color:#be185d;"></p>
+            <p id="pop-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>
           `;
           const zone = el.querySelector('#pop-zone');
           let popped = 0;
           for (let i = 0; i < 8; i++) {
             const b = document.createElement('button');
             b.textContent = '❄';
-            b.style.cssText = "aspect-ratio:1; border-radius:50%; border:2px solid #0284c7; background:#bae6fd; font-size:1.3rem; cursor:pointer; touch-action:manipulation;";
+            b.style.cssText = "aspect-ratio:1; border-radius:50%; border:2px solid #b8294c; background:#ffe0e0; font-size:1.3rem; cursor:pointer; touch-action:manipulation;";
             b.onclick = () => {
               if (b.disabled) return;
               b.disabled = true;
-              b.style.background = '#ffe0e0';
-              b.style.borderColor = '#be185d';
+              b.style.background = '#f9c5d1';
               b.textContent = '♥';
               popped++;
-              if (popped === 8) {
-                el.querySelector('#pop-res').textContent = "Tout éclaté ! Même la pizza à l'ananas ne m'empêchera pas de t'aimer.";
-              }
+              if (popped === 8) el.querySelector('#pop-res').textContent = "Tout ouvert ! Même la pizza à l'ananas ne m'empêchera pas de t'aimer.";
             };
             zone.appendChild(b);
           }
         }
       },
-
-      // CASE 12 : HISTOIRE 2/3
       {
         day: 12,
         caption: "La moitié du chemin",
         render: (el) => mountStory(el, [
           {
             paragraphs: [
-              "Nous voilà déjà au douzième jour. La moitié des cases est passée, et on garde notre rythme : chacun sa journée, puis nos films et nos appels le soir.",
+              "Nous voilà déjà au douzième jour. La moitié des cadeaux est passée, et on garde notre rythme : chacun sa journée, puis nos films et nos appels le soir.",
               "J'aime bien quand tu me donnes des surnoms comme « mon loulou » ou « mon chat » — même si je fais semblant de rien, ça me fait toujours sourire."
             ],
             choices: [
@@ -1388,8 +1422,6 @@
           }
         ], "Fin de la case 12 : ce soir, c'est toi qui choisis l'heure de notre appel.")
       },
-
-      // CASE 13 : QUESTION SUR MOI 4/6
       {
         day: 13,
         caption: "À me demander #4",
@@ -1399,49 +1431,41 @@
           "Copie la question et envoie-la-moi pour voir si on a la même destination en tête."
         )
       },
-
-      // CASE 14 : JEU TACTILE — CADENAS À CODE (INDICE : PLAT PRÉFÉRÉ EN LETTRES / CHIFFRE)
       {
         day: 14,
-        caption: "Le coffre secret",
+        caption: "Le coffre de Noël",
         render: (el) => {
           let code = "";
           el.innerHTML = `
-            <p>Entre le code à 4 chiffres pour ouvrir le coffre (Indice : <strong>2412</strong> comme le soir de Noël) :</p>
+            <p>Entre le code à 4 chiffres (Indice : <strong>2412</strong>) :</p>
             <div class="panel-soft" style="text-align:center;">
-              <div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--night-mid); min-height:36px;">- - - -</div>
+              <div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--berry); min-height:36px;">- - - -</div>
               <div class="pad-grid" id="pad-14"></div>
-              <p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:#be185d;"></p>
+              <p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>
             </div>
           `;
           const pad = el.querySelector('#pad-14');
           const disp = el.querySelector('#code-disp');
           ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(k => {
             const btn = document.createElement('button');
-            btn.className = 'pad-key';
-            btn.textContent = k;
+            btn.className = 'pad-key'; btn.textContent = k;
             btn.onclick = () => {
               if (k === 'C') { code = ""; disp.textContent = "- - - -"; el.querySelector('#pad-res').textContent = ""; return; }
               if (k === 'OK') {
                 el.querySelector('#pad-res').textContent = code === '2412'
-                  ? "Coffre ouvert ! Tu as débloqué un bonus lasagnes + film ensemble dès qu'on se voit."
+                  ? "Coffre ouvert ! Bonus lasagnes + film ensemble dès qu'on se voit."
                   : "Mauvais code, essaie 2412 !";
                 return;
               }
-              if (code.length < 4) {
-                code += k;
-                disp.textContent = code.padEnd(4, '-').split('').join(' ');
-              }
+              if (code.length < 4) { code += k; disp.textContent = code.padEnd(4, '-').split('').join(' '); }
             };
             pad.appendChild(btn);
           });
         }
       },
-
-      // CASE 15 : JEU TACTILE — REMPLIR LA JAUGE EN TAPOTANT VITE
       {
         day: 15,
-        caption: "Jauge d'énergie",
+        caption: "Jauge d'amour",
         render: (el) => {
           let pct = 0;
           el.innerHTML = `
@@ -1449,18 +1473,16 @@
             <div class="panel-soft" style="text-align:center;">
               <div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>
               <button class="btn-primary" id="b-15" style="width:100%;">Tapoter !</button>
-              <p id="t-15" style="margin-top:0.7rem; font-weight:600; color:#be185d;"></p>
+              <p id="t-15" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>
             </div>
           `;
           el.querySelector('#b-15').onclick = () => {
             pct = Math.min(100, pct + 14);
             el.querySelector('#g-15').style.width = pct + '%';
-            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % atteint ! Énergie rechargée pour notre appel de ce soir.";
+            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % atteint !";
           };
         }
       },
-
-      // CASE 16 : QUESTION SUR MOI 5/6
       {
         day: 16,
         caption: "À me demander #5",
@@ -1470,8 +1492,6 @@
           "Pose-moi la question ce soir, je te répondrai sans filtre."
         )
       },
-
-      // CASE 17 : JEU TACTILE — ROUE DES SOIRÉES À TOURNER
       {
         day: 17,
         caption: "La roue du soir",
@@ -1486,13 +1506,12 @@
           el.innerHTML = `
             <p>Appuie sur le bouton pour lancer la roue :</p>
             <div class="panel-soft" style="text-align:center;">
-              <p id="wheel-res" style="font-weight:700; font-size:1.05rem; color:var(--night-mid); min-height:48px; display:flex; align-items:center; justify-content:center;">Prête ?</p>
+              <p id="wheel-res" style="font-weight:700; font-size:1.05rem; color:var(--berry); min-height:48px; display:flex; align-items:center; justify-content:center;">Prête ?</p>
               <button class="btn-primary" id="spin-btn" style="width:100%;">Faire tourner</button>
             </div>
           `;
           el.querySelector('#spin-btn').onclick = function() {
-            this.disabled = true;
-            let count = 0;
+            this.disabled = true; let count = 0;
             const iv = setInterval(() => {
               el.querySelector('#wheel-res').textContent = items[count % items.length];
               count++;
@@ -1505,14 +1524,12 @@
           };
         }
       },
-
-      // CASE 18 : JEU TACTILE — TEST DE RÉFLEXES
       {
         day: 18,
         caption: "Top chrono",
         render: (el) => {
           el.innerHTML = `
-            <p>Touche le cadre dès qu'il passe au rose :</p>
+            <p>Touche le cadre dès qu'il passe rose poudré :</p>
             <div class="panel-soft" id="rx-18" style="cursor:pointer; text-align:center; padding:2rem; touch-action:manipulation;">
               <span id="tx-18" style="font-weight:700;">Touche ici pour commencer</span>
             </div>
@@ -1526,24 +1543,22 @@
             } else if (st === 'w') {
               clearTimeout(tm); st = 'idle'; txt.textContent = 'Trop tôt ! Touche pour recommencer.';
             } else {
-              const ms = Date.now() - t0; st = 'idle'; box.style.background = '#eef4ff';
+              const ms = Date.now() - t0; st = 'idle'; box.style.background = '#fff1f3';
               txt.textContent = `${ms} ms ! Touche pour rejouer.`;
             }
           };
         }
       },
-
-      // CASE 19 : ÉNIGME MYSTÉRIEUSE
       {
         day: 19,
         caption: "Énigme de la nuit",
         render: (el) => {
           el.innerHTML = `
-            <p style="font-style:italic; color:var(--night-mid);">« Je traverse des kilomètres sans bouger d'un centimètre, je m'allume quand la nuit tombe et je ne fais aucun bruit. Qui suis-je ? »</p>
+            <p style="font-style:italic; color:var(--berry-dark);">« Je traverse des kilomètres sans bouger d'un centimètre, je m'allume quand la nuit tombe et je ne fais aucun bruit. Qui suis-je ? »</p>
             <button class="choice-btn" data-ok="true">L'écran / notre appel du soir</button>
             <button class="choice-btn" data-ok="false">Un train de nuit</button>
             <button class="choice-btn" data-ok="false">Une horloge</button>
-            <p id="r-19" style="margin-top:0.8rem; font-weight:600; color:#0369a1;"></p>
+            <p id="r-19" style="margin-top:0.8rem; font-weight:600; color:var(--pine);"></p>
           `;
           el.querySelectorAll('.choice-btn').forEach(b => {
             b.onclick = () => {
@@ -1554,8 +1569,6 @@
           });
         }
       },
-
-      // CASE 20 : QUESTION SUR MOI 6/6
       {
         day: 20,
         caption: "À me demander #6",
@@ -1565,11 +1578,9 @@
           "Dernière question à me poser ce soir en appel."
         )
       },
-
-      // CASE 21 : JEU TACTILE — CHOISIS UNE DES 3 CARTES
       {
         day: 21,
-        caption: "3 cartes mystères",
+        caption: "3 cartes surprises",
         render: (el) => {
           const prizes = [
             "Tu choisis le prochain film sans discussion.",
@@ -1577,21 +1588,19 @@
             "Dès qu'on se voit, je te prépare ou je t'invite à manger ce que tu veux (même du surimi)."
           ];
           el.innerHTML = `
-            <p>Touche l'une des trois cartes pour révéler ton avantage :</p>
+            <p>Touche l'une des trois cartes :</p>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">
               <button class="btn-primary" data-o="0" style="width:100%;">Carte 1</button>
               <button class="btn-primary" data-o="1" style="width:100%;">Carte 2</button>
               <button class="btn-primary" data-o="2" style="width:100%;">Carte 3</button>
             </div>
-            <p id="r-21" style="margin-top:0.85rem; font-weight:600; color:#be185d; text-align:center;"></p>
+            <p id="r-21" style="margin-top:0.85rem; font-weight:600; color:var(--berry); text-align:center;"></p>
           `;
           el.querySelectorAll('[data-o]').forEach(b => {
             b.onclick = () => { el.querySelector('#r-21').textContent = prizes[b.dataset.o]; };
           });
         }
       },
-
-      // CASE 22 : JEU TACTILE — PIERRE FEUILLE CISEAUX
       {
         day: 22,
         caption: "Duel rapide",
@@ -1604,7 +1613,7 @@
                 <button class="btn-primary" data-m="Feuille" style="width:100%; margin-top:0;">Feuille</button>
                 <button class="btn-primary" data-m="Ciseaux" style="width:100%; margin-top:0;">Ciseaux</button>
               </div>
-              <p id="r-22" style="margin-top:0.85rem; font-weight:600; color:#0369a1;"></p>
+              <p id="r-22" style="margin-top:0.85rem; font-weight:600; color:var(--berry);"></p>
             </div>
           `;
           const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
@@ -1621,15 +1630,13 @@
           });
         }
       },
-
-      // CASE 23 : HISTOIRE 3/3 (LA VEILLE DU 24)
       {
         day: 23,
         caption: "La veille du 24",
         render: (el) => mountStory(el, [
           {
             paragraphs: [
-              "Vingt-troisième soir. Demain, la dernière case s'ouvre enfin.",
+              "Vingt-troisième soir. Demain, le dernier paquet s'ouvre enfin.",
               "Au fil de ce mois, on a enchaîné les films, les appels tard le soir, nos petits débats sur le surimi et la pizza à l'ananas, et ces moments où même après une grosse journée je n'avais qu'une envie : t'entendre."
             ],
             choices: [
@@ -1639,13 +1646,11 @@
           },
           {
             paragraphs: [
-              "Rendez-vous demain pour ouvrir la 24."
+              "Rendez-vous demain pour ouvrir le 24."
             ]
           }
         ], "Fin de la case 23 : dors bien ce soir, demain c'est le grand final.")
       },
-
-      // CASE 24 : LES 100 RAISONS DE T'AIMER
       {
         day: 24,
         caption: "100 raisons de t'aimer",
@@ -1656,7 +1661,7 @@
           return `
             <p>Pour ce 24 décembre, voici 100 raisons pour lesquelles je t'aime :</p>
             <div class="hundred-box">${rows}</div>
-            <p style="margin-top:0.9rem; font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:#be185d; text-align:center;">Joyeux Noël, je t'aime fort.</p>
+            <p style="margin-top:0.9rem; font-family:'Fraunces',serif; font-size:1.35rem; font-weight:700; color:var(--berry); text-align:center;">Joyeux Noël, je t'aime fort.</p>
           `;
         }
       }
@@ -1669,29 +1674,41 @@
     const modalBody = document.getElementById('modal-body');
     const closeModal = document.getElementById('close-modal');
 
-    const opened = JSON.parse(localStorage.getItem('adventOpenedV9') || '[]');
+    const opened = JSON.parse(localStorage.getItem('adventOpenedV10') || '[]');
+
+    function updateCalendarStats() {
+      document.getElementById('opened-count').textContent = `${opened.length} / 24`;
+      document.getElementById('opened-bar').style.width = `${(opened.length / 24) * 100}%`;
+
+      const now = new Date();
+      let target24 = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
+      if (now > target24) target24 = new Date(now.getFullYear() + 1, 11, 24, 0, 0, 0);
+      const diffDays = Math.max(0, Math.ceil((target24 - now) / 86400000));
+      document.getElementById('days-to-24').textContent = `${diffDays} j`;
+    }
 
     daysData.forEach(item => {
       const card = document.createElement('div');
-      card.className = 'window-tile'
+      card.className = 'gift-card'
         + (opened.includes(item.day) ? ' opened' : '')
-        + (item.day === 24 ? ' tile-24' : '');
+        + (item.day === 24 ? ' gift-24' : '');
 
       card.innerHTML = `
-        <div class="tile-top">
-          <span class="tile-num">${item.day}</span>
-          <span class="tile-seen"></span>
+        <div class="gift-top">
+          <span class="gift-num">${item.day}</span>
+          <span class="gift-heart">♥</span>
         </div>
-        <div class="tile-label">${item.caption}</div>
+        <div class="gift-title">${item.caption}</div>
       `;
 
       card.onclick = () => {
         if (!opened.includes(item.day)) {
           opened.push(item.day);
-          localStorage.setItem('adventOpenedV9', JSON.stringify(opened));
+          localStorage.setItem('adventOpenedV10', JSON.stringify(opened));
           card.classList.add('opened');
+          updateCalendarStats();
         }
-        modalDay.textContent = `Case ${item.day}`;
+        modalDay.textContent = `Cadeau ${item.day}`;
         modalTitle.textContent = item.caption;
         modalBody.innerHTML = '';
         const res = item.render(modalBody);
@@ -1715,8 +1732,10 @@
     }
     setInterval(tickCountdown, 1000);
     tickCountdown();
+    updateCalendarStats();
 
-    const canvas = document.getElementById('sky-canvas');
+    // Flocons et rose poudré doux
+    const canvas = document.getElementById('festive-canvas');
     const ctx = canvas.getContext('2d');
     let flakes = [];
 
@@ -1733,24 +1752,24 @@
         y: Math.random() * canvas.height,
         r: Math.random() * 2.1 + 0.8,
         v: Math.random() * 0.6 + 0.25,
-        tint: Math.random() > 0.65
+        pink: Math.random() > 0.55
       });
     }
 
-    function loopSky() {
+    function loopParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       flakes.forEach(p => {
         ctx.beginPath();
-        ctx.fillStyle = p.tint ? 'rgba(255, 224, 224, 0.45)' : 'rgba(244, 247, 255, 0.35)';
+        ctx.fillStyle = p.pink ? 'rgba(255, 224, 224, 0.42)' : 'rgba(255, 247, 245, 0.35)';
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
         p.y += p.v;
         p.x += Math.sin(p.y * 0.01) * 0.3;
         if (p.y > canvas.height) { p.y = -4; p.x = Math.random() * canvas.width; }
       });
-      requestAnimationFrame(loopSky);
+      requestAnimationFrame(loopParticles);
     }
-    loopSky();
+    loopParticles();
   </script>
 </body>
 </html>
