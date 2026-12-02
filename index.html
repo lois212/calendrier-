@@ -930,27 +930,24 @@
   </div>
 
   <script>
-    // Verrouillage actif selon la date réelle
     const LOCK_BY_DATE = true;
 
     function isDayUnlocked(dayNum) {
       if (!LOCK_BY_DATE) return true;
       const now = new Date();
-      // En décembre (mois 11 en JS), chaque jour du mois débloque sa case
       if (now.getMonth() === 11) {
         return now.getDate() >= dayNum;
       }
       return false;
     }
 
-    // Musique YouTube démarrant à 0:53
     let musicPlaying = false;
     const musicHolder = document.getElementById('yt-music-holder');
     const toggleMusicBtn = document.getElementById('toggle-music');
 
     function startMusic() {
       if (musicPlaying) return;
-      musicHolder.innerHTML = `<iframe width="200" height="200" src="https://www.youtube.com/embed/tjIjDxYYnIo?start=53&autoplay=1&loop=1&playlist=tjIjDxYYnIo" title="Musique" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+      musicHolder.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/tjIjDxYYnIo?start=53&autoplay=1&loop=1&playlist=tjIjDxYYnIo" title="Musique" frameborder="0" allow="autoplay; encrypted-media"></iframe>';
       musicPlaying = true;
       toggleMusicBtn.textContent = "Couper";
     }
@@ -961,17 +958,16 @@
       toggleMusicBtn.textContent = "Lancer";
     }
 
-    toggleMusicBtn.onclick = (e) => {
+    toggleMusicBtn.onclick = function(e) {
       e.stopPropagation();
       if (musicPlaying) stopMusic();
       else startMusic();
     };
 
-    document.body.addEventListener('click', () => {
+    document.body.addEventListener('click', function() {
       if (!musicPlaying) startMusic();
     }, { once: true });
 
-    // Helper 3 histoires (Cases 1, 12, 23)
     function mountStory(el, chapters, finalReward) {
       let idx = 0;
       let bonusNote = "";
@@ -981,58 +977,62 @@
         const isLast = idx === chapters.length - 1;
         let choicesHtml = "";
         if (!isLast && ch.choices && ch.choices.length) {
-          choicesHtml = ch.choices.map(c =>
-            `<button class="choice-btn" data-reply="${encodeURIComponent(c.reply)}">${c.label}</button>`
-          ).join("");
+          choicesHtml = ch.choices.map(function(c) {
+            return '<button class="choice-btn" data-reply="' + encodeURIComponent(c.reply) + '">' + c.label + '</button>';
+          }).join("");
         }
 
-        el.innerHTML = `
-          <div class="story-stage">
-            <div class="story-progress">Partie ${idx + 1} /${chapters.length}</div>
-            <div class="story-text">${ch.paragraphs.map(p => `<p>${p}</p>`).join("")}</div>
-            <div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:var(--berry); font-weight:600;">${bonusNote}</div>${choicesHtml}
-            <div style="margin-top:0.8rem;">
-              ${!isLast
-                ? `<button class="btn-primary" id="ch-next">Continuer</button>`
-                : `<div class="story-ending">${finalReward}</div>`
-              }
-            </div>
-          </div>
-        `;
+        el.innerHTML =
+          '<div class="story-stage">' +
+            '<div class="story-progress">Partie ' + (idx + 1) + ' / ' + chapters.length + '</div>' +
+            '<div class="story-text">' + ch.paragraphs.map(function(p) { return '<p>' + p + '</p>'; }).join("") + '</div>' +
+            '<div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:var(--berry); font-weight:600;">' + bonusNote + '</div>' +
+            choicesHtml +
+            '<div style="margin-top:0.8rem;">' +
+              (!isLast
+                ? '<button class="btn-primary" id="ch-next">Continuer</button>'
+                : '<div class="story-ending">' + finalReward + '</div>') +
+            '</div>' +
+          '</div>';
 
-        el.querySelectorAll('.choice-btn').forEach(btn => {
-          btn.onclick = () => {
+        el.querySelectorAll('.choice-btn').forEach(function(btn) {
+          btn.onclick = function() {
             bonusNote = decodeURIComponent(btn.dataset.reply);
             el.querySelector('#ch-reply').textContent = bonusNote;
           };
         });
 
-        if (el.querySelector('#ch-next')) {
-          el.querySelector('#ch-next').onclick = () => { idx++; bonusNote = ""; draw(); };
+        const nextBtn = el.querySelector('#ch-next');
+        if (nextBtn) {
+          nextBtn.onclick = function() {
+            idx++;
+            bonusNote = "";
+            draw();
+          };
         }
       }
       draw();
     }
 
-    // Helper questions "À me demander" (uniquement sur lui)
     function mountAskMeCard(el, questionText, contextHint) {
-      el.innerHTML = `
-        <p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi à me poser ce soir par message ou en appel :</p>
-        <div class="ask-card">
-          <span class="ask-tag">À me demander</span>
-          <div class="ask-question">« ${questionText} »</div>
-          <p class="ask-hint">${contextHint}</p>
-          <button class="btn-copy" id="copy-q-btn">Copier la question pour me l'envoyer</button>
-          <p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:var(--pine);"></p>
-        </div>
-      `;
-      el.querySelector('#copy-q-btn').onclick = () => {
-        if (navigator.clipboard) navigator.clipboard.writeText(questionText);
+      el.innerHTML =
+        '<p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi à me poser ce soir par message ou en appel :</p>' +
+        '<div class="ask-card">' +
+          '<span class="ask-tag">À me demander</span>' +
+          '<div class="ask-question">« ' + questionText + ' »</div>' +
+          '<p class="ask-hint">' + contextHint + '</p>' +
+          '<button class="btn-copy" id="copy-q-btn">Copier la question pour me l\'envoyer</button>' +
+          '<p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:var(--pine);"></p>' +
+        '</div>';
+
+      el.querySelector('#copy-q-btn').onclick = function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(questionText);
+        }
         el.querySelector('#copy-confirm').textContent = "Copié ! Colle-la dans notre discussion pour que je te réponde.";
       };
     }
 
-    // 100 raisons de t'aimer (Case 24)
     const hundredReasons = [
       "Pour ton sourire qui me fait craquer même à distance.",
       "Parce que nos appels du soir sont le meilleur moment de ma journée, même quand je suis fatigué après les cours.",
@@ -1136,7 +1136,6 @@
       "Tout simplement parce que c'est toi, et que je t'aime à la folie."
     ];
 
-    // Parcours sur le même onglet (Case 4)
     function openJourneyFullView() {
       const overlay = document.getElementById('full-view');
       const body = document.getElementById('full-view-body');
@@ -1152,28 +1151,529 @@
 
       function renderStep() {
         const s = steps[step];
-        const nodesHtml = steps.map((st, idx) => {
+        const nodesHtml = steps.map(function(st, idx) {
           let cls = 'step-pill';
           if (idx === step) cls += ' now';
           else if (idx < step) cls += ' passed';
-          return `<div class="${cls}">${st.name}</div>`;
+          return '<div class="' + cls + '">' + st.name + '</div>';
         }).join('');
 
         let controlsHtml = '';
         if (s.finished) {
-          controlsHtml = `
-            <div class="story-ending" style="text-align:center;">
-              <p style="font-size:1.05rem;">Tu es arrivée jusqu'à moi !</p>
-              <p style="margin-top:0.45rem; font-weight:500;">Cadeau : on joue à un jeu de plateau et je n'ai pas le droit de m'énerver.</p>
-              <button class="btn-primary" id="restart-journey">Refaire le trajet</button>
-            </div>
-          `;
+          controlsHtml =
+            '<div class="story-ending" style="text-align:center;">' +
+              '<p style="font-size:1.05rem;">Tu es arrivée jusqu\'à moi !</p>' +
+              '<p style="margin-top:0.45rem; font-weight:500;">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</p>' +
+              '<button class="btn-primary" id="restart-journey">Refaire le trajet</button>' +
+            '</div>';
         } else if (s.choice) {
-          controlsHtml = `
-            <p style="margin-top:0.5rem; font-weight:600; color:var(--berry-dark);">${s.clue}</p>${s.choice.map((c, i) => `<button class="choice-btn" data-choice="${i}">${c}</button>`).join('')}
-            <p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>
-          `;
+          controlsHtml =
+            '<p style="margin-top:0.5rem; font-weight:600; color:var(--berry-dark);">' + s.clue + '</p>' +
+            s.choice.map(function(c, i) {
+              return '<button class="choice-btn" data-choice="' + i + '">' + c + '</button>';
+            }).join('') +
+            '<p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>';
         } else {
-          controlsHtml = `
-            <p style="margin-top:0.5rem;">${s.clue}</p>
-            <button class="btn-primary" id="next-step-btn">${s.action}</
+          controlsHtml =
+            '<p style="margin-top:0.5rem;">' + s.clue + '</p>' +
+            '<button class="btn-primary" id="next-step-btn">' + s.action + '</button>';
+        }
+
+        body.innerHTML =
+          '<h2 style="font-family:\'Fraunces\',serif; font-size:1.75rem; margin-bottom:0.4rem;">' + s.name + '</h2>' +
+          '<div class="track-steps">' + nodesHtml + '</div>' +
+          '<div class="panel-soft">' + controlsHtml + '</div>';
+
+        const nextBtn = body.querySelector('#next-step-btn');
+        if (nextBtn) {
+          nextBtn.onclick = function() {
+            step++;
+            renderStep();
+          };
+        }
+        const restartBtn = body.querySelector('#restart-journey');
+        if (restartBtn) {
+          restartBtn.onclick = function() {
+            step = 0;
+            renderStep();
+          };
+        }
+        body.querySelectorAll('[data-choice]').forEach(function(btn) {
+          btn.onclick = function() {
+            const idx = parseInt(btn.dataset.choice, 10);
+            if (idx === s.answer) {
+              step++;
+              renderStep();
+            } else {
+              body.querySelector('#step-feedback').textContent = "Pas ça, essaie encore !";
+            }
+          };
+        });
+      }
+
+      renderStep();
+      overlay.classList.add('active');
+    }
+
+    document.getElementById('close-full-view').onclick = function() {
+      document.getElementById('full-view').classList.remove('active');
+    };
+
+    const daysData = [
+      {
+        day: 1,
+        render: function(el) {
+          mountStory(el, [
+            {
+              paragraphs: [
+                "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
+                "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour : des gestes simples sur ton téléphone, des questions sur moi et trois petites histoires."
+              ],
+              choices: [
+                { label: "Prête à ouvrir la suite", reply: "Parfait, installe-toi bien." },
+                { label: "J'ai hâte de voir ce que tu as mis", reply: "Chaque case a son petit truc." }
+              ]
+            },
+            { paragraphs: ["Même à distance, chaque petit moment partagé compte."] }
+          ], "Cadeau : on joue à un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.");
+        }
+      },
+      {
+        day: 2,
+        render: function(el) {
+          el.innerHTML =
+            '<p>Fais glisser le ruban jusqu\'au bout pour ouvrir le paquet :</p>' +
+            '<div class="ribbon-track" id="rib-track">' +
+              '<div class="ribbon-fill" id="rib-fill"></div>' +
+              '<div class="ribbon-thumb" id="rib-thumb">Glisse →</div>' +
+            '</div>' +
+            '<div class="story-ending" id="rib-prize" style="display:none;">Cadeau : bon pour un appel ce soir même si je suis crevé après mes cours.</div>';
+          const track = el.querySelector('#rib-track'), fill = el.querySelector('#rib-fill'), thumb = el.querySelector('#rib-thumb'), prize = el.querySelector('#rib-prize');
+          let dragging = false, done = false;
+          const move = function(cx) {
+            if (done) return;
+            const r = track.getBoundingClientRect();
+            const maxX = Math.max(10, r.width - thumb.offsetWidth - 8);
+            const dx = Math.max(0, Math.min(maxX, cx - r.left - 4));
+            thumb.style.transform = 'translateX(' + dx + 'px)';
+            const pct = Math.round((dx / maxX) * 100);
+            fill.style.width = pct + '%';
+            if (pct >= 88) {
+              done = true;
+              thumb.textContent = "Ouvert !";
+              fill.style.width = "100%";
+              prize.style.display = "block";
+            }
+          };
+          thumb.onmousedown = function() { dragging = true; };
+          window.addEventListener('mouseup', function() { dragging = false; });
+          window.addEventListener('mousemove', function(e) { if (dragging) move(e.clientX); });
+          thumb.addEventListener('touchstart', function(e) { dragging = true; move(e.touches[0].clientX); }, { passive: true });
+          window.addEventListener('touchmove', function(e) { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+          window.addEventListener('touchend', function() { dragging = false; });
+        }
+      },
+      {
+        day: 3,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "Quel est le tout premier souvenir que tu gardes de nous deux ?",
+            "Envoie-moi cette question ce soir, je te raconte exactement ce que je me suis dit."
+          );
+        }
+      },
+      {
+        day: 4,
+        render: function(el) {
+          el.innerHTML = '<p>Avance étape par étape sur ton écran :</p><button class="btn-primary" id="open-j4" style="width:100%;">Lancer le parcours</button>';
+          el.querySelector('#open-j4').onclick = function() {
+            document.getElementById('modal-backdrop').classList.remove('active');
+            openJourneyFullView();
+          };
+        }
+      },
+      {
+        day: 5,
+        render: function(el) {
+          el.innerHTML =
+            '<p>Frotte avec ton doigt pour effacer la buée et lire le cadeau :</p>' +
+            '<div class="scratch-wrap">' +
+              '<div class="scratch-under">Cadeau : ce soir tu peux me poser 3 questions et je te réponds sans esquiver.</div>' +
+              '<canvas id="scratch-canvas"></canvas>' +
+            '</div>';
+          setTimeout(function() {
+            const c = el.querySelector('#scratch-canvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            c.width = c.offsetWidth;
+            c.height = c.offsetHeight;
+            ctx.fillStyle = 'rgba(235, 244, 250, 0.96)';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 14px Plus Jakarta Sans';
+            ctx.textAlign = 'center';
+            ctx.fillText('Passe ton doigt sur la vitre', c.width / 2, c.height / 2 + 5);
+            let down = false;
+            const wipe = function(x, y) {
+              ctx.globalCompositeOperation = 'destination-out';
+              ctx.beginPath();
+              ctx.arc(x, y, 25, 0, Math.PI * 2);
+              ctx.fill();
+            };
+            c.onmousedown = function() { down = true; };
+            window.addEventListener('mouseup', function() { down = false; });
+            c.onmousemove = function(e) { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } };
+            c.ontouchstart = function(e) { const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+            c.ontouchmove = function(e) { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
+          }, 40);
+        }
+      },
+      {
+        day: 6,
+        render: function(el) {
+          let nextStar = 1, prev = null;
+          el.innerHTML =
+            '<p>Touche les étoiles dans l\'ordre de <strong>1 à 5</strong> :</p>' +
+            '<div class="panel-soft" style="position:relative; height:185px; overflow:hidden;" id="star-sky">' +
+              '<svg id="star-lines" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></svg>' +
+            '</div>' +
+            '<p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>';
+          const sky = el.querySelector('#star-sky'), svg = el.querySelector('#star-lines');
+          const pts = [{ n: 1, x: 18, y: 65 }, { n: 2, x: 38, y: 24 }, { n: 3, x: 52, y: 74 }, { n: 4, x: 74, y: 28 }, { n: 5, x: 85, y: 68 }];
+          pts.forEach(function(p) {
+            const btn = document.createElement('button');
+            btn.textContent = p.n;
+            btn.style.cssText = 'position:absolute; left:calc(' + p.x + '% - 20px); top:calc(' + p.y + '% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #b8294c; background:#fff; color:#2d1019; font-weight:700; cursor:pointer; touch-action:manipulation;';
+            btn.onclick = function() {
+              if (p.n !== nextStar) {
+                el.querySelector('#star-msg').textContent = 'Touche le ' + nextStar + ' d\'abord.';
+                return;
+              }
+              btn.style.background = '#ffe0e0';
+              if (prev) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', prev.x + '%');
+                line.setAttribute('y1', prev.y + '%');
+                line.setAttribute('x2', p.x + '%');
+                line.setAttribute('y2', p.y + '%');
+                line.setAttribute('stroke', '#b8294c');
+                line.setAttribute('stroke-width', '2.5');
+                svg.appendChild(line);
+              }
+              prev = p;
+              nextStar++;
+              el.querySelector('#star-msg').textContent = nextStar > 5 ? "Cadeau : un bon dîner lasagnes dès qu'on se retrouve." : 'Bien ! Touche le ' + nextStar + '.';
+            };
+            sky.appendChild(btn);
+          });
+        }
+      },
+      {
+        day: 7,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "Quelle est la chose la plus folle ou spontanée que tu aimerais faire un jour ?",
+            "Pose-moi cette question quand on s'appelle ce soir, tu risques d'être surprise."
+          );
+        }
+      },
+      {
+        day: 8,
+        render: function(el) {
+          el.innerHTML =
+            '<p>Tire la languette jusqu\'au bout pour faire sortir la surprise :</p>' +
+            '<div class="pull-stage">' +
+              '<div style="font-weight:700; color:var(--berry); margin-bottom:0.4rem;" id="pull-pct">0 %</div>' +
+              '<input type="range" min="0" max="100" value="0" class="pull-range" id="pull-slider" />' +
+              '<div class="pull-reveal" id="pull-box">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</div>' +
+            '</div>';
+          const slider = el.querySelector('#pull-slider'), pctEl = el.querySelector('#pull-pct'), box = el.querySelector('#pull-box');
+          slider.oninput = function() {
+            const v = parseInt(slider.value, 10);
+            pctEl.textContent = v + ' %';
+            if (v >= 95) {
+              box.style.display = 'block';
+              pctEl.textContent = 'Sortie !';
+            }
+          };
+        }
+      },
+      {
+        day: 9,
+        render: function(el) {
+          const seq = ['Cœur', 'Étoile', 'Flocon'];
+          let step = 0;
+          el.innerHTML =
+            '<p>Appuie sur les 3 symboles dans cet ordre précis : <strong>Cœur → Étoile → Flocon</strong>.</p>' +
+            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">' +
+              '<button class="btn-primary" data-s="Cœur" style="width:100%;">♥ Cœur</button>' +
+              '<button class="btn-primary" data-s="Étoile" style="width:100%;">★ Étoile</button>' +
+              '<button class="btn-primary" data-s="Flocon" style="width:100%;">❄ Flocon</button>' +
+            '</div>' +
+            '<p id="seq-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>';
+          el.querySelectorAll('[data-s]').forEach(function(b) {
+            b.onclick = function() {
+              if (b.dataset.s === seq[step]) {
+                step++;
+                if (step === seq.length) {
+                  el.querySelector('#seq-res').textContent = "Réussi ! Cadeau : on écoute du Central Cee en appel ce soir.";
+                  step = 0;
+                } else {
+                  el.querySelector('#seq-res').textContent = 'Bien (' + step + '/3)...';
+                }
+              } else {
+                step = 0;
+                el.querySelector('#seq-res').textContent = "Raté, recommence : Cœur → Étoile → Flocon.";
+              }
+            };
+          });
+        }
+      },
+      {
+        day: 10,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "Qu'est-ce qui te fait le plus rire ou te met direct de bonne humeur quand tu es fatigué ?",
+            "Demande-moi ça ce soir, surtout après une grosse journée de cours."
+          );
+        }
+      },
+      {
+        day: 11,
+        render: function(el) {
+          el.innerHTML =
+            '<p>Choisis une seule des deux boîtes :</p>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; margin-top:0.75rem;">' +
+              '<button class="btn-primary" id="box-a" style="width:100%;">Boîte Douceur</button>' +
+              '<button class="btn-rose" id="box-b" style="width:100%;">Boîte Plateau</button>' +
+            '</div>' +
+            '<div class="story-ending" id="box-out" style="display:none;"></div>';
+          const out = el.querySelector('#box-out');
+          const lock = function() {
+            el.querySelector('#box-a').disabled = true;
+            el.querySelector('#box-b').disabled = true;
+            out.style.display = 'block';
+          };
+          el.querySelector('#box-a').onclick = function() {
+            lock();
+            out.textContent = "Tu as ouvert la Boîte Douceur : appel du soir garanti même si j'ai les yeux qui piquent.";
+          };
+          el.querySelector('#box-b').onclick = function() {
+            lock();
+            out.textContent = "Tu as ouvert la Boîte Plateau : on joue ensemble et je n'ai pas le droit de m'énerver.";
+          };
+        }
+      },
+      {
+        day: 12,
+        render: function(el) {
+          mountStory(el, [
+            {
+              paragraphs: [
+                "Déjà le douzième jour. La moitié des cadeaux est passée, et on garde notre rythme : chacun sa journée, puis nos appels et nos moments ensemble.",
+                "J'aime bien quand tu me donnes des surnoms comme « mon loulou » ou « mon chat » — même si je fais semblant de rien, ça me fait toujours sourire."
+              ],
+              choices: [
+                { label: "Je vais t'en trouver un nouveau", reply: "J'attends de voir ce que tu vas inventer ce soir." },
+                { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
+              ]
+            },
+            { paragraphs: ["Encore douze paquets avant le 24."] }
+          ], "Cadeau : même avec de la pizza à l'ananas dans les parages, je te laisse gagner ce point.");
+        }
+      },
+      {
+        day: 13,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "Si on pouvait partir tous les deux n'importe où pendant un week-end, tu nous emmènerais où ?",
+            "Copie la question et envoie-la-moi pour voir si on a la même destination en tête."
+          );
+        }
+      },
+      {
+        day: 14,
+        render: function(el) {
+          let hits = 0;
+          el.innerHTML =
+            '<p>Touche le cœur <strong>3 fois</strong> quand il bouge :</p>' +
+            '<div class="panel-soft" style="position:relative; height:165px; overflow:hidden;" id="target-arena">' +
+              '<button id="target-heart" style="position:absolute; left:38%; top:35%; width:54px; height:54px; border-radius:50%; border:2px solid #b8294c; background:#ffe0e0; color:#b8294c; font-size:1.4rem; font-weight:700; cursor:pointer; touch-action:manipulation; transition:left 0.25s, top 0.25s;">♥</button>' +
+            '</div>' +
+            '<p id="target-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>';
+          const btn = el.querySelector('#target-heart');
+          btn.onclick = function() {
+            hits++;
+            if (hits < 3) {
+              btn.style.left = Math.floor(Math.random() * 68 + 6) + '%';
+              btn.style.top = Math.floor(Math.random() * 58 + 8) + '%';
+              el.querySelector('#target-msg').textContent = 'Touché ' + hits + ' / 3 !';
+            } else {
+              btn.disabled = true;
+              el.querySelector('#target-msg').textContent = "3 / 3 ! Cadeau : dès qu'on se voit, on mange ce que tu veux (même du surimi).";
+            }
+          };
+        }
+      },
+      {
+        day: 15,
+        render: function(el) {
+          let pct = 0;
+          el.innerHTML =
+            '<p>Tapote vite pour remplir la jauge à 100 % :</p>' +
+            '<div class="panel-soft" style="text-align:center;">' +
+              '<div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>' +
+              '<button class="btn-primary" id="b-15" style="width:100%;">Tapoter !</button>' +
+              '<p id="t-15" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>' +
+            '</div>';
+          el.querySelector('#b-15').onclick = function() {
+            pct = Math.min(100, pct + 14);
+            el.querySelector('#g-15').style.width = pct + '%';
+            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % ! Cadeau : je reste en appel avec toi aussi tard que tu veux ce soir.";
+          };
+        }
+      },
+      {
+        day: 16,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "Quel est le truc que tu préfères chez nous deux depuis qu'on se parle ?",
+            "Pose-moi la question ce soir, je te répondrai sans filtre."
+          );
+        }
+      },
+      {
+        day: 17,
+        render: function(el) {
+          let pos = 0, dir = 1, stopped = false;
+          el.innerHTML =
+            '<p>Appuie sur <strong>Stop</strong> quand le curseur est proche du milieu (40–60 %) :</p>' +
+            '<div class="panel-soft" style="text-align:center;">' +
+              '<div style="position:relative; height:24px; background:#fff; border:1.5px solid var(--berry); border-radius:999px; overflow:hidden;">' +
+                '<div style="position:absolute; left:40%; width:20%; top:0; bottom:0; background:rgba(255,224,224,0.9);"></div>' +
+                '<div id="cur-17" style="position:absolute; left:0; top:2px; bottom:2px; width:14px; border-radius:999px; background:var(--berry);"></div>' +
+              '</div>' +
+              '<button class="btn-primary" id="stop-17" style="width:100%;">Stop</button>' +
+              '<p id="res-17" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>' +
+            '</div>';
+          const cur = el.querySelector('#cur-17');
+          const iv = setInterval(function() {
+            if (stopped) return;
+            pos += dir * 3;
+            if (pos >= 94) { pos = 94; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            cur.style.left = pos + '%';
+          }, 22);
+          el.querySelector('#stop-17').onclick = function() {
+            if (stopped) return;
+            stopped = true;
+            clearInterval(iv);
+            el.querySelector('#res-17').textContent = (pos >= 36 && pos <= 62)
+              ? 'Bien visé (' + pos + ' %) ! Cadeau : revanche au jeu de plateau sans que je m\'énerve.'
+              : 'Arrêté à ' + pos + ' %. Pas grave, tu as quand même le droit à un câlin dès qu\'on se voit.';
+          };
+        }
+      },
+      {
+        day: 18,
+        render: function(el) {
+          const cards = ['1', '2', '3', '1', '2', '3'].sort(function() { return Math.random() - 0.5; });
+          const sym = { '1': '♥', '2': '★', '3': '❄' };
+          let open = [], found = 0;
+          el.innerHTML = '<p>Trouve les 3 paires :</p><div class="mem-board-6" id="mem-18"></div><p id="m-18" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>';
+          const board = el.querySelector('#mem-18');
+          cards.forEach(function(code) {
+            const tile = document.createElement('div');
+            tile.className = 'mem-tile';
+            tile.textContent = '?';
+            tile.onclick = function() {
+              if (open.length === 2 || tile.classList.contains('open')) return;
+              tile.classList.add('open');
+              tile.textContent = sym[code];
+              open.push({ tile: tile, code: code });
+              if (open.length === 2) {
+                if (open[0].code === open[1].code) {
+                  found++;
+                  open = [];
+                  if (found === 3) el.querySelector('#m-18').textContent = "Bravo ! Cadeau : un petit mot rien que pour toi ce soir.";
+                } else {
+                  setTimeout(function() {
+                    open.forEach(function(x) {
+                      x.tile.classList.remove('open');
+                      x.tile.textContent = '?';
+                    });
+                    open = [];
+                  }, 500);
+                }
+              }
+            };
+            board.appendChild(tile);
+          });
+        }
+      },
+      {
+        day: 19,
+        render: function(el) {
+          let code = "";
+          el.innerHTML =
+            '<p>Entre le code à 4 chiffres (Indice : <strong>2412</strong>) :</p>' +
+            '<div class="panel-soft" style="text-align:center;">' +
+              '<div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--berry); min-height:36px;">- - - -</div>' +
+              '<div class="pad-grid" id="pad-19"></div>' +
+              '<p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>' +
+            '</div>';
+          const pad = el.querySelector('#pad-19'), disp = el.querySelector('#code-disp');
+          ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(function(k) {
+            const btn = document.createElement('button');
+            btn.className = 'pad-key';
+            btn.textContent = k;
+            btn.onclick = function() {
+              if (k === 'C') {
+                code = "";
+                disp.textContent = "- - - -";
+                el.querySelector('#pad-res').textContent = "";
+                return;
+              }
+              if (k === 'OK') {
+                el.querySelector('#pad-res').textContent = code === '2412'
+                  ? "Coffre ouvert ! Cadeau : on fait une partie de jeu de plateau et je n'ai pas le droit de m'énerver."
+                  : "Mauvais code, essaie 2412 !";
+                return;
+              }
+              if (code.length < 4) {
+                code += k;
+                disp.textContent = code.padEnd(4, '-').split('').join(' ');
+              }
+            };
+            pad.appendChild(btn);
+          });
+        }
+      },
+      {
+        day: 20,
+        render: function(el) {
+          mountAskMeCard(
+            el,
+            "C'est quoi un détail de ma personnalité que presque personne ne remarque au début ?",
+            "Dernière question à me poser ce soir en appel."
+          );
+        }
+      },
+      {
+        day: 21,
+        render: function(el) {
+          let count = 0;
+          el.innerHTML =
+            '<p>Touche les 5 boutons cœur pour ouvrir le paquet :</p>' +
+            '<div class="panel-soft" id="h-row" style="display:flex; justify-content:space-between; gap:0.35rem;"></div>' +
+            '<p id="h-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>';
+          const row = el.querySelector('#h-row');
+          for (let i = 0; i < 5; i++) {
+            const b = document.createElement('button');
+            b.textContent = '♡';
+            b.style.cssText = 'flex:1; height:48px; border-radius:12px; border:1.5px solid #b8294c; background:#fff; color:#b8294c; font-size:1.25rem;
