@@ -19,7 +19,6 @@
       --rose-accent: #ffe0e0;
       --ice-blue: #7dd3fc;
       --star-gold: #fde68a;
-      --pine-soft: #2dd4bf;
     }
 
     * {
@@ -50,7 +49,6 @@
       z-index: 0;
     }
 
-    /* Guirlande d'étoiles et flocons */
     .star-wire {
       width: 100%;
       overflow: hidden;
@@ -192,7 +190,6 @@
       margin-top: 0.15rem;
     }
 
-    /* Grille des 24 fenêtres givrées — zéro spoil */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -265,7 +262,6 @@
       line-height: 1.3;
     }
 
-    /* Modale */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -286,9 +282,9 @@
       color: var(--ink);
       border-radius: 22px;
       border: 2px solid var(--ice-blue);
-      max-width: 530px;
+      max-width: 560px;
       width: 100%;
-      padding: 1.85rem;
+      padding: 1.9rem;
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
@@ -336,9 +332,92 @@
     }
 
     .modal-body {
-      font-size: 0.95rem;
-      line-height: 1.62;
+      font-size: 0.96rem;
+      line-height: 1.66;
       color: var(--ink);
+    }
+
+    /* Styles d'aventure interactive dans les cases */
+    .story-stage {
+      background: #eef4ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-top: 0.6rem;
+    }
+
+    .story-progress {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0369a1;
+      margin-bottom: 0.5rem;
+    }
+
+    .story-text p {
+      margin-bottom: 0.75rem;
+    }
+
+    .story-ending {
+      background: #fff4f6;
+      border: 1.5px solid #be185d;
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 0.8rem;
+      font-weight: 600;
+      color: #9d174d;
+    }
+
+    .btn-primary {
+      background: var(--night-mid);
+      color: #fff;
+      border: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #1e3a8a;
+      transform: translateY(-1px);
+    }
+
+    .btn-rose {
+      background: #be185d;
+      color: #fff;
+      border: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.72rem 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .choice-btn:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
     }
 
     /* Vue pleine page même onglet */
@@ -380,65 +459,6 @@
       border: 2px solid var(--ice-blue);
       padding: 1.8rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .btn-primary {
-      background: var(--night-mid);
-      color: #fff;
-      border: none;
-      padding: 0.72rem 1.3rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-top: 0.85rem;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-primary:hover {
-      background: #1e3a8a;
-      transform: translateY(-1px);
-    }
-
-    .btn-rose {
-      background: #be185d;
-      color: #fff;
-      border: none;
-      padding: 0.72rem 1.3rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-top: 0.85rem;
-    }
-
-    .choice-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      color: var(--ink);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      margin-top: 0.55rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .choice-btn:hover {
-      border-color: #0284c7;
-      background: #f0f9ff;
-    }
-
-    .panel-soft {
-      background: #eef4ff;
-      border: 1.5px dashed #0284c7;
-      border-radius: 16px;
-      padding: 1.15rem;
-      margin-top: 1rem;
     }
 
     .scene-box {
@@ -487,79 +507,6 @@
       background: #dbeafe;
       border-color: #2563eb;
       color: #1e3a8a;
-    }
-
-    .mem-board {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-      margin-top: 0.8rem;
-    }
-
-    .mem-tile {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      background: var(--night-mid);
-      color: #fff;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .mem-tile.open {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    .scratch-wrap {
-      position: relative;
-      height: 115px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #0284c7;
-      margin-top: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #eef4ff;
-    }
-
-    .scratch-under {
-      padding: 0 1rem;
-      text-align: center;
-      font-weight: 600;
-      color: var(--night-mid);
-      font-size: 0.94rem;
-    }
-
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-
-    .gauge-outer {
-      width: 100%;
-      height: 22px;
-      background: #fff;
-      border: 1.5px solid #0284c7;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.9rem 0;
-    }
-
-    .gauge-inner {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #7dd3fc, #be185d);
-      transition: width 0.15s;
     }
 
     .hundred-box {
@@ -623,7 +570,6 @@
   <canvas id="sky-canvas"></canvas>
   <div id="yt-music-holder"></div>
 
-  <!-- Guirlande étoilée d'hiver -->
   <div class="star-wire">
     <svg viewBox="0 0 1200 56" preserveAspectRatio="none">
       <path d="M0,10 Q150,42 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(125,211,252,0.45)" stroke-width="2"/>
@@ -652,7 +598,7 @@
       </div>
 
       <h1>24 Nuits d'Hiver</h1>
-      <p class="subtitle">Vingt-quatre fenêtres interactives entre ambiance d'hiver, énigmes et clins d'œil jusqu'au 24 décembre.</p>
+      <p class="subtitle">Chaque case est une petite histoire ou une aventure à vivre jusqu'au bout, suivie d'un petit clin d'œil à la fin.</p>
 
       <div class="countdown-panel">
         <span class="countdown-title">Prochaine case dans</span>
@@ -689,9 +635,7 @@
   <script>
     const LOCK_BY_DATE = false;
 
-    // ==========================================
-    // MUSIQUE YOUTUBE (START 53s)
-    // ==========================================
+    // Musique YouTube (démarrage à 53 secondes)
     let musicPlaying = false;
     const musicHolder = document.getElementById('yt-music-holder');
     const toggleMusicBtn = document.getElementById('toggle-music');
@@ -719,9 +663,67 @@
       if (!musicPlaying) startMusic();
     }, { once: true });
 
-    // ==========================================
-    // 100 RAISONS DE T'AIMER (CASE 24)
-    // ==========================================
+    // Helper pour créer une petite aventure narrative en plusieurs étapes avec fin surprise
+    function mountStory(el, chapters, finalReward) {
+      let idx = 0;
+      let bonusNote = "";
+
+      function draw() {
+        const ch = chapters[idx];
+        const isLast = idx === chapters.length - 1;
+
+        let choicesHtml = "";
+        if (!isLast && ch.choices && ch.choices.length) {
+          choicesHtml = ch.choices.map(c =>
+            `<button class="choice-btn" data-reply="${encodeURIComponent(c.reply)}">${c.label}</button>`
+          ).join("");
+        }
+
+        el.innerHTML = `
+          <div class="story-stage">
+            <div class="story-progress">Chapitre ${idx + 1} / ${chapters.length}</div>
+            <div class="story-text">
+              ${ch.paragraphs.map(p => `<p>${p}</p>`).join("")}
+            </div>
+            <div id="ch-reply" style="margin-top:0.5rem; font-style:italic; color:#0369a1; font-weight:600;">${bonusNote}</div>
+            ${choicesHtml}
+            <div style="margin-top:0.8rem;">
+              ${!isLast
+                ? `<button class="btn-primary" id="ch-next">Continuer l'histoire</button>`
+                : `<div class="story-ending">${finalReward}</div><button class="btn-rose" id="ch-replay">Relire depuis le début</button>`
+              }
+            </div>
+          </div>
+        `;
+
+        el.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.onclick = () => {
+            bonusNote = decodeURIComponent(btn.dataset.reply);
+            el.querySelector('#ch-reply').textContent = bonusNote;
+          };
+        });
+
+        if (el.querySelector('#ch-next')) {
+          el.querySelector('#ch-next').onclick = () => {
+            idx++;
+            bonusNote = "";
+            draw();
+          };
+        }
+
+        if (el.querySelector('#ch-replay')) {
+          el.querySelector('#ch-replay').onclick = () => {
+            idx = 0;
+            bonusNote = "";
+            draw();
+          };
+        }
+      }
+
+      draw();
+    }
+
+    // Les 100 raisons de t'aimer pour la case 24
     const hundredReasons = [
       "Pour ton sourire qui me fait craquer même à distance.",
       "Parce que nos appels du soir sont le meilleur moment de ma journée.",
@@ -825,9 +827,7 @@
       "Tout simplement parce que c'est toi, et que je t'aime à la folie."
     ];
 
-    // ==========================================
-    // PARCOURS JUSQU'À MOI (VUE PLEINE PAGE)
-    // ==========================================
+    // Parcours sur le même onglet
     function openJourneyFullView() {
       const overlay = document.getElementById('full-view');
       const body = document.getElementById('full-view-body');
@@ -853,9 +853,9 @@
         let controlsHtml = '';
         if (s.finished) {
           controlsHtml = `
-            <div class="panel-soft" style="text-align:center;">
-              <p style="font-weight:700; color:var(--night-mid); font-size:1.1rem;">Arrivée réussie !</p>
-              <p style="margin-top:0.45rem;">On se fait notre film et notre appel ce soir ?</p>
+            <div class="story-ending" style="text-align:center;">
+              <p style="font-size:1.05rem;">Tu es arrivée jusqu'à moi !</p>
+              <p style="margin-top:0.45rem; font-weight:500;">On se fait notre film et notre appel ce soir ?</p>
               <button class="btn-primary" id="restart-journey">Refaire le trajet</button>
             </div>
           `;
@@ -916,332 +916,310 @@
     };
 
     // ==========================================
-    // 24 CASES UNIQUES & INTUITIVES
+    // 24 CASES — AVENTURES & HISTOIRES À LIRE
     // ==========================================
     const daysData = [
       {
         day: 1,
-        caption: "Fenêtre n°1",
-        render: (el) => {
-          el.innerHTML = `
-            <div class="scene-box">
-              <svg width="96" height="62" viewBox="0 0 96 62">
-                <polygon points="48,10 32,34 40,34 30,48 66,48 56,34 64,34" fill="#0f766e" stroke="#fde68a" stroke-width="1.5"/>
-                <circle cx="48" cy="8" r="3" fill="#fde68a"/>
-              </svg>
-            </div>
-            <p>Première case de décembre. Chaque jour, un truc différent t'attend ici.</p>
-            <button class="btn-primary" id="rev-1">Révéler le mot du jour</button>
-            <p id="msg-1" style="display:none; margin-top:0.8rem; font-weight:600; color:#be185d;">Passe une belle journée, et à ce soir pour notre film et notre appel.</p>
-          `;
-          el.querySelector('#rev-1').onclick = function() {
-            el.querySelector('#msg-1').style.display = 'block';
-            this.style.display = 'none';
-          };
-        }
+        caption: "La lettre d'hiver",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Il fait froid dehors, les lumières de décembre commencent à s'allumer et, de mon côté, je m'installe tranquillement avec une musique en fond.",
+              "Je me dis que même si plusieurs kilomètres nous séparent aujourd'hui, il suffit d'un message ou d'un appel pour que tout paraisse plus léger."
+            ],
+            choices: [
+              { label: "Tu es déjà sous ton plaid ?", reply: "Parfait, garde-le bien chaud pour ce soir." },
+              { label: "Tu penses à moi aujourd'hui ?", reply: "Plus souvent que tu ne l'imagines." }
+            ]
+          },
+          {
+            paragraphs: [
+              "J'ai préparé ce calendrier pour qu'à chaque jour, tu aies une petite histoire, une surprise ou une réflexion à lire tranquillement.",
+              "Pas de précipitation : prends ton temps, lis jusqu'au bout et vois ce qui t'attend à la fin."
+            ]
+          },
+          {
+            paragraphs: [
+              "La nuit tombe doucement, l'heure de notre rendez-vous du soir approche peu à peu..."
+            ]
+          }
+        ], "Fin de l'histoire du jour : ce soir, on se pose ensemble devant un film avant notre appel.")
       },
       {
         day: 2,
-        caption: "Cible rapide",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Clique sur 7 cibles avant qu'elles ne bougent :</p>
-            <div class="panel-soft" id="target-zone" style="height:175px; position:relative; overflow:hidden; text-align:center;">
-              <button class="btn-primary" id="start-t">Démarrer</button>
-            </div>
-            <p id="t-score" style="margin-top:0.6rem; font-weight:600; color:#0369a1;"></p>
-          `;
-          const zone = el.querySelector('#target-zone');
-          const sc = el.querySelector('#t-score');
-          el.querySelector('#start-t').onclick = () => {
-            let n = 0; zone.innerHTML = ''; sc.textContent = '0 / 7';
-            const pop = () => {
-              if (n >= 7) { zone.innerHTML = '<p style="padding-top:52px; font-weight:700; color:#0f766e;">Bien joué !</p>'; return; }
-              const b = document.createElement('button');
-              b.textContent = '✦';
-              b.style.cssText = `position:absolute; left:${Math.random()*75+8}%; top:${Math.random()*65+10}%; width:36px; height:36px; border-radius:50%; border:none; background:#0284c7; color:#fff; font-weight:bold; cursor:pointer;`;
-              b.onclick = () => { n++; sc.textContent = `${n} / 7`; b.remove(); pop(); };
-              zone.appendChild(b);
-            };
-            pop();
-          };
-        }
+        caption: "Écouteurs & minuit",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Imagine une soirée calme : casque sur les oreilles, rythme posé, Central Cee qui tourne en fond pendant que je repense à notre journée.",
+              "Quand j'entends un bon son, mon premier réflexe c'est toujours de me demander si tu aimerais l'ambiance."
+            ],
+            choices: [
+              { label: "Tu me ferais écouter quel son ?", reply: "Celui qui me fait penser à nos discussions du soir." },
+              { label: "Et après la musique ?", reply: "On passe direct à notre soirée film et appel." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Le plus drôle avec la distance, c'est que chacun vit sa journée de son côté, mais qu'on se retrouve toujours au même point le soir."
+            ]
+          }
+        ], "Récompense de fin de case : tu as le droit de lancer ta musique préférée en premier ce soir.")
       },
       {
         day: 3,
-        caption: "Question rapide",
+        caption: "Le chemin jusqu'à moi",
         render: (el) => {
           el.innerHTML = `
-            <p style="font-weight:700; color:var(--night-mid);">Quel est mon rappeur préféré ?</p>
-            <button class="choice-btn" data-ok="false">Jul</button>
-            <button class="choice-btn" data-ok="true">Central Cee</button>
-            <button class="choice-btn" data-ok="false">Ninho</button>
-            <p id="q-3" style="margin-top:0.8rem; font-weight:600; color:#0f766e;"></p>
+            <p>Cette case t'ouvre le parcours complet sur le même onglet pour avancer étape par étape jusqu'à moi :</p>
+            <button class="btn-primary" id="open-j3">Démarrer le parcours</button>
           `;
-          el.querySelectorAll('.choice-btn').forEach(b => {
-            b.onclick = () => { el.querySelector('#q-3').textContent = b.dataset.ok === 'true' ? "Exact, Central Cee !" : "Raté, essaie encore."; };
-          });
-        }
-      },
-      {
-        day: 4,
-        caption: "Le trajet",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Ouvre le parcours en grand sur cet onglet et avance jusqu'à l'arrivée :</p>
-            <button class="btn-primary" id="go-track">Ouvrir le parcours</button>
-          `;
-          el.querySelector('#go-track').onclick = () => {
+          el.querySelector('#open-j3').onclick = () => {
             document.getElementById('modal-backdrop').classList.remove('active');
             openJourneyFullView();
           };
         }
       },
       {
+        day: 4,
+        caption: "Le dîner impossible",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Si on pouvait se téléporter à la même table ce soir, le menu serait déjà un sujet de débat à lui tout seul.",
+              "De mon côté, je vote sans hésiter pour de bonnes lasagnes bien chaudes. De ton côté, je sais très bien que tu rêves de surimi et d'une pizza à l'ananas."
+            ],
+            choices: [
+              { label: "Je défends la pizza à l'ananas", reply: "Tu as le droit de défendre ton camp, même si je n'en mangerai pas une part." },
+              { label: "Je te laisse tes lasagnes", reply: "C'est gentil, mais je te laisserai quand même ton surimi tranquille." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Au fond, peu importe ce qu'il y a dans l'assiette : le meilleur moment reste de pouvoir parler ensemble tranquillement."
+            ]
+          }
+        ], "Fin de la case : je te promets de ne jamais te faire la morale sur ton surimi.")
+      },
+      {
         day: 5,
-        caption: "À gratter",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Gratte la surface pour lire ce qui s'y cache :</p>
-            <div class="scratch-wrap">
-              <div class="scratch-under">Tu as droit à un appel long ce soir où tu choisis le sujet.</div>
-              <canvas id="scratch-canvas"></canvas>
-            </div>
-          `;
-          setTimeout(() => {
-            const c = el.querySelector('#scratch-canvas');
-            const ctx = c.getContext('2d');
-            c.width = c.offsetWidth; c.height = c.offsetHeight;
-            ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, c.width, c.height);
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Plus Jakarta Sans'; ctx.textAlign = 'center';
-            ctx.fillText('Gratte ici', c.width / 2, c.height / 2 + 5);
-            let down = false;
-            const wipe = (x, y) => { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill(); };
-            c.onmousedown = () => down = true; window.onmouseup = () => down = false;
-            c.onmousemove = (e) => { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } };
-            c.ontouchmove = (e) => { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; wipe(t.clientX - r.left, t.clientY - r.top); };
-          }, 40);
-        }
+        caption: "La séance du soir",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "C'est l'heure classique : on cherche un film pendant dix minutes, on hésite entre trois titres, et on finit par se mettre d'accord.",
+              "Chacun appuie sur play de son côté, avec le téléphone ou l'appel prêt pour commenter les scènes."
+            ],
+            choices: [
+              { label: "Plutôt film de Noël ou comédie ?", reply: "Les deux marchent très bien tant qu'on est ensemble." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Même séparés par l'écran, regarder le même film crée toujours notre petite bulle rien qu'à nous."
+            ]
+          }
+        ], "Fin de la case : ce soir, c'est toi qui as le dernier mot sur le film.")
       },
       {
         day: 6,
-        caption: "Option du soir",
-        render: (el) => {
-          const picks = [
-            "Film de Noël + appel juste après",
-            "Comédie + blabla jusqu'à tard",
-            "Film d'aventure + débrief en appel",
-            "Tu choisis le film sans condition"
-          ];
-          el.innerHTML = `
-            <p>Tire une idée pour notre soirée à distance :</p>
-            <div class="panel-soft" style="text-align:center;">
-              <p id="p-6" style="font-weight:700; color:var(--night-mid); min-height:40px; display:flex; align-items:center; justify-content:center;">Clique pour tirer</p>
-              <button class="btn-primary" id="b-6">Tirer</button>
-            </div>
-          `;
-          el.querySelector('#b-6').onclick = () => { el.querySelector('#p-6').textContent = picks[Math.floor(Math.random() * picks.length)]; };
-        }
+        caption: "L'appel d'après-film",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Le générique du film défile. Personne ne raccroche vraiment tout de suite, parce que c'est souvent là que les vraies discussions commencent.",
+              "On passe du film à tout ce qu'on a dans la tête, parfois en rigolant, parfois juste en parlant calmement."
+            ],
+            choices: [
+              { label: "On parle de quoi ce soir ?", reply: "De ta journée, de nos projets ou de n'importe quoi qui te passe par la tête." }
+            ]
+          }
+        ], "Fin de la case : pass appel long débloqué pour ce soir.")
       },
       {
         day: 7,
-        caption: "Question assiette",
-        render: (el) => {
-          el.innerHTML = `
-            <p style="font-weight:700; color:var(--night-mid);">Quel est mon plat préféré ?</p>
-            <button class="choice-btn" data-ok="false">Pizza à l'ananas</button>
-            <button class="choice-btn" data-ok="true">Les lasagnes</button>
-            <button class="choice-btn" data-ok="false">Du surimi nature</button>
-            <p id="q-7" style="margin-top:0.8rem; font-weight:600; color:#0f766e;"></p>
-          `;
-          el.querySelectorAll('.choice-btn').forEach(b => {
-            b.onclick = () => { el.querySelector('#q-7').textContent = b.dataset.ok === 'true' ? "Bien joué, les lasagnes." : "Non, ça c'est plutôt ton truc !"; };
-          });
-        }
+        caption: "Entre deux kilomètres",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Les relations à distance ont un truc particulier : on apprend à apprécier chaque parole, chaque message et chaque moment partagé.",
+              "Quand on n'a pas la possibilité de se voir tous les jours, chaque appel prend une autre valeur."
+            ],
+            choices: [
+              { label: "Tu trouves ça dur parfois ?", reply: "Oui parfois, mais ça me montre aussi à quel point tu comptes." }
+            ]
+          }
+        ], "Fin de la case : chaque jour qui passe nous rapproche un peu plus de nos prochaines retrouvailles.")
       },
       {
         day: 8,
-        caption: "Les paires",
-        render: (el) => {
-          const pairs = ['1', '2', '3', '4', '1', '2', '3', '4'].sort(() => Math.random() - 0.5);
-          const sym = { '1': '❄', '2': '★', '3': '♥', '4': '✦' };
-          let open = [], found = 0;
-          el.innerHTML = `<p>Retrouve les 4 paires :</p><div class="mem-board" id="mem-8"></div><p id="m-8" style="margin-top:0.75rem; font-weight:600; color:#0f766e;"></p>`;
-          const board = el.querySelector('#mem-8');
-          pairs.forEach(code => {
-            const tile = document.createElement('div');
-            tile.className = 'mem-tile'; tile.textContent = '?';
-            tile.onclick = () => {
-              if (open.length === 2 || tile.classList.contains('open')) return;
-              tile.classList.add('open'); tile.textContent = sym[code]; open.push({ tile, code });
-              if (open.length === 2) {
-                if (open[0].code === open[1].code) { found++; open = []; if (found === 4) el.querySelector('#m-8').textContent = "Terminé !"; }
-                else setTimeout(() => { open.forEach(x => { x.tile.classList.remove('open'); x.tile.textContent = '?'; }); open = []; }, 600);
-              }
-            };
-            board.appendChild(tile);
-          });
-        }
+        caption: "La boîte à idées",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Quand on ne peut pas sortir ensemble dans la vraie vie, il faut inventer nos propres rendez-vous à distance.",
+              "Un film en synchro, un appel tard le soir, ou se raconter nos journées autour d'un truc chaud : tout ça compte."
+            ],
+            choices: [
+              { label: "Tu as une autre idée de date à distance ?", reply: "On en invente une nouvelle ensemble dès ce soir." }
+            ]
+          }
+        ], "Fin de la case : tu peux proposer n'importe quelle idée de soirée à distance ce soir.")
       },
       {
         day: 9,
-        caption: "Anagrame",
+        caption: "L'énigme de l'anagramme",
         render: (el) => {
           el.innerHTML = `
-            <p>Remets ces lettres dans l'ordre : <strong>V - I - H - E - R</strong></p>
-            <div class="panel-soft" style="text-align:center;">
-              <input type="text" id="a-9" placeholder="Mot..." style="padding:0.6rem; border-radius:10px; border:1.5px solid #0284c7; text-align:center;" />
-              <button class="btn-primary" id="btn-9" style="margin-top:0; margin-left:0.4rem;">OK</button>
-              <p id="r-9" style="margin-top:0.7rem; font-weight:600; color:#0369a1;"></p>
+            <p>Petite pause énigme : remets ces lettres dans l'ordre pour trouver la saison de ce calendrier : <strong>V - I - H - E - R</strong></p>
+            <div class="story-stage" style="text-align:center;">
+              <input type="text" id="an-9" placeholder="Ton mot..." style="padding:0.65rem; border-radius:10px; border:1.5px solid #0284c7; text-align:center;" />
+              <button class="btn-primary" id="btn-9" style="margin-top:0; margin-left:0.4rem;">Valider</button>
+              <p id="res-9" style="margin-top:0.8rem; font-weight:600; color:#0369a1;"></p>
             </div>
           `;
           el.querySelector('#btn-9').onclick = () => {
-            const v = el.querySelector('#a-9').value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            el.querySelector('#r-9').textContent = v === 'HIVER' ? "Exact, c'est la saison du calendrier." : "Indice : ça commence par H.";
+            const v = el.querySelector('#an-9').value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            el.querySelector('#res-9').textContent = v === 'HIVER'
+              ? "Bien trouvé ! C'est l'hiver, et ce soir on se fait notre film + appel."
+              : "Pas encore, indice : ça commence par H.";
           };
         }
       },
       {
         day: 10,
-        caption: "Réflexes",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Clique dès que le cadre change de couleur :</p>
-            <div class="panel-soft" id="rx-10" style="cursor:pointer; text-align:center; padding:1.7rem;">
-              <span id="tx-10" style="font-weight:600;">Clique pour lancer</span>
-            </div>
-          `;
-          const box = el.querySelector('#rx-10'), txt = el.querySelector('#tx-10');
-          let st = 'idle', t0 = 0, tm = null;
-          box.onclick = () => {
-            if (st === 'idle') { st = 'w'; txt.textContent = 'Attends...'; tm = setTimeout(() => { st = 'g'; box.style.background = '#ffe0e0'; txt.textContent = 'CLIQUE !'; t0 = Date.now(); }, Math.random() * 2000 + 1000); }
-            else if (st === 'w') { clearTimeout(tm); st = 'idle'; txt.textContent = 'Trop tôt ! Clique pour réessayer.'; }
-            else { const ms = Date.now() - t0; st = 'idle'; box.style.background = '#eef4ff'; txt.textContent = `${ms} ms ! Clique pour rejouer.`; }
-          };
-        }
+        caption: "Un soir ordinaire pas si banal",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Toutes les journées n'ont pas besoin d'être extraordinaires pour être réussies.",
+              "Parfois, il suffit d'une journée normale, d'un bon repas — des lasagnes pour moi, ou du surimi pour toi — et de notre appel du soir."
+            ],
+            choices: [
+              { label: "C'est ça ton programme idéal ?", reply: "Simple, calme et avec toi : oui, clairement." }
+            ]
+          }
+        ], "Fin de la case : profite de ta soirée sans te prendre la tête.")
       },
       {
         day: 11,
-        caption: "Le grand débat",
-        render: (el) => {
-          el.innerHTML = `
-            <p style="font-weight:700; color:var(--night-mid);">Que penses-tu de mon avis sur la pizza à l'ananas ?</p>
-            <button class="choice-btn" data-ok="true">Que je n'aime pas du tout ça</button>
-            <button class="choice-btn" data-ok="false">Que j'en rêve la nuit</button>
-            <p id="q-11" style="margin-top:0.8rem; font-weight:600; color:#be185d;"></p>
-          `;
-          el.querySelectorAll('.choice-btn').forEach(b => {
-            b.onclick = () => { el.querySelector('#q-11').textContent = b.dataset.ok === 'true' ? "Exact, zéro chance que j'aime ça." : "Jamais !"; };
-          });
-        }
+        caption: "La conversation tardive",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Il y a toujours un moment dans la soirée où la fatigue arrive, mais où personne n'a vraiment envie de raccrocher tout de suite.",
+              "On parle doucement, on rigole d'un rien, et le temps passe sans qu'on s'en rende compte."
+            ],
+            choices: [
+              { label: "Et si je m'endors en premier ?", reply: "Je te laisse te reposer tranquillement." }
+            ]
+          }
+        ], "Fin de la case : bonus douceur pour notre prochain appel.")
       },
       {
         day: 12,
-        caption: "Déjà 12",
-        render: () => `<p>La moitié des cases est passée. J'espère que le format te plaît et que tu t'amuses bien dessus.</p>`
+        caption: "La nuit du douze",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Nous voilà au douzième jour. La moitié du calendrier est derrière nous, et l'hiver est bien installé.",
+              "En me baladant dans mes pensées ce soir, je réalise à quel point nos habitudes — les films du soir, les appels, nos petits délires — ont pris de la place."
+            ],
+            choices: [
+              { label: "Quel est ton moment préféré entre les films et les appels ?", reply: "Les appels qui suivent le film, quand on est juste nous deux." },
+              { label: "Et mes goûts bizarres ?", reply: "Même avec la pizza à l'ananas et le surimi, ça fait partie de l'histoire." }
+            ]
+          },
+          {
+            paragraphs: [
+              "Encore douze jours avant le 24. Chaque case ouvre une petite porte de plus vers la fin du mois."
+            ]
+          }
+        ], "Fin de la case 12 : bravo d'être arrivée jusqu'à la moitié du calendrier. Ce soir, tu choisis le programme.")
       },
       {
         day: 13,
-        caption: "Pierre Feuille Ciseaux",
-        render: (el) => {
-          el.innerHTML = `
-            <p>Joue contre moi :</p>
-            <div class="panel-soft" style="text-align:center;">
-              <button class="btn-primary" data-m="Pierre" style="margin:0.2rem;">Pierre</button>
-              <button class="btn-primary" data-m="Feuille" style="margin:0.2rem;">Feuille</button>
-              <button class="btn-primary" data-m="Ciseaux" style="margin:0.2rem;">Ciseaux</button>
-              <p id="r-13" style="margin-top:0.85rem; font-weight:600; color:#0369a1;"></p>
-            </div>
-          `;
-          const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
-          el.querySelectorAll('[data-m]').forEach(b => {
-            b.onclick = () => {
-              const u = b.dataset.m, bot = mvs[Math.floor(Math.random() * 3)];
-              if (u === bot) el.querySelector('#r-13').textContent = `Égalité (${bot}) — rejoue.`;
-              else if ((u === 'Pierre' && bot === 'Ciseaux') || (u === 'Feuille' && bot === 'Pierre') || (u === 'Ciseaux' && bot === 'Feuille')) {
-                el.querySelector('#r-13').textContent = `Tu as gagné (${u} bat ${bot}) !`;
-              } else {
-                el.querySelector('#r-13').textContent = `J'ai gagné (${bot} bat ${u}), rejoue si tu veux.`;
-              }
-            };
-          });
-        }
+        caption: "Les petites manies",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Chacun a ses habitudes et ses petits travers. Moi j'ai mes lasagnes et Central Cee, toi tu as ton surimi et ta pizza à l'ananas.",
+              "Au lieu de chercher à tout changer, c'est souvent ce qui rend les échanges plus vivants et plus drôles."
+            ],
+            choices: [
+              { label: "Tu assumes vraiment de ne pas aimer l'ananas ?", reply: "À 100 %, mais je te laisse le champ libre." }
+            ]
+          }
+        ], "Fin de la case : jocker sur les petits débats du soir.")
       },
       {
         day: 14,
-        caption: "Devine le nombre",
-        render: (el) => {
-          const sec = Math.floor(Math.random() * 15) + 1;
-          el.innerHTML = `
-            <p>Trouve mon chiffre entre 1 et 15 :</p>
-            <div class="panel-soft" style="text-align:center;">
-              <input type="number" id="n-14" min="1" max="15" placeholder="1 - 15" style="padding:0.6rem; border-radius:10px; border:1.5px solid #0284c7; width:90px; text-align:center;" />
-              <button class="btn-primary" id="b-14" style="margin-top:0; margin-left:0.4rem;">Tester</button>
-              <p id="r-14" style="margin-top:0.7rem; font-weight:600; color:#0369a1;"></p>
-            </div>
-          `;
-          el.querySelector('#b-14').onclick = () => {
-            const v = parseInt(el.querySelector('#n-14').value, 10);
-            if (!v) return;
-            el.querySelector('#r-14').textContent = v === sec ? `Trouvé ! C'était ${sec}.` : (v < sec ? "Plus grand !" : "Plus petit !");
-          };
-        }
+        caption: "Le compte à rebours",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "On regarde souvent l'heure qui tourne en attendant le soir, ou la date qui avance en attendant de se retrouver.",
+              "Ce calendrier est là pour marquer ces jours-là avec un peu plus d'attention."
+            ],
+            choices: [
+              { label: "On en est où ?", reply: "Plus près de la fin du calendrier qu'au début." }
+            ]
+          }
+        ], "Fin de la case : une petite attention de plus pour ta soirée.")
       },
       {
         day: 15,
-        caption: "Jauge à remplir",
-        render: (el) => {
-          let pct = 0;
-          el.innerHTML = `
-            <p>Clique jusqu'à 100 % :</p>
-            <div class="panel-soft" style="text-align:center;">
-              <div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>
-              <button class="btn-primary" id="b-15">Monter</button>
-              <p id="t-15" style="margin-top:0.7rem; font-weight:600; color:#be185d;"></p>
-            </div>
-          `;
-          el.querySelector('#b-15').onclick = () => {
-            pct = Math.min(100, pct + 20);
-            el.querySelector('#g-15').style.width = pct + '%';
-            if (pct >= 100) el.querySelector('#t-15').textContent = "100 % atteint !";
-          };
-        }
+        caption: "Entre deux scènes",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Pendant un film à distance, il y a toujours des répliques qu'on commente en même temps ou des moments où l'on part sur un tout autre sujet.",
+              "Peu importe si on suit l'histoire à la lettre : l'important, c'est d'être ensemble."
+            ],
+            choices: [
+              { label: "Tu préfères quel genre de film ensemble ?", reply: "Ceux qui nous font réagir et discuter après." }
+            ]
+          }
+        ], "Fin de la case : ce soir, pause ou replay à ta demande.")
       },
       {
         day: 16,
-        caption: "Le surimi",
-        render: () => `<p>Même avec le surimi dans tous les coins, on garde le sourire. À ce soir pour le film !</p>`
+        caption: "L'histoire du surimi",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Il fallait bien qu'il ait sa propre histoire. Le surimi, c'est un peu le personnage secondaire récurrent de nos discussions.",
+              "Toujours là quand on ne l'attend pas, toujours défendu avec conviction."
+            ],
+            choices: [
+              { label: "Tu en as mangé récemment ?", reply: "Si oui, j'espère que tu t'es régalée." }
+            ]
+          }
+        ], "Fin de la case : mention spéciale au surimi, mais ce soir on parle surtout de nous.")
       },
       {
         day: 17,
-        caption: "3 portes",
-        render: (el) => {
-          const opts = [
-            "Tu choisis le prochain film sans discussion.",
-            "On garde l'appel ouvert aussi longtemps que tu veux ce soir.",
-            "Tu me poses 3 questions et je dois répondre sans filtre."
-          ];
-          el.innerHTML = `
-            <p>Choisis un bouton :</p>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.7rem;">
-              <button class="btn-primary" data-o="0">Option 1</button>
-              <button class="btn-primary" data-o="1">Option 2</button>
-              <button class="btn-primary" data-o="2">Option 3</button>
-            </div>
-            <p id="r-17" style="margin-top:0.85rem; font-weight:600; color:var(--night-mid); text-align:center;"></p>
-          `;
-          el.querySelectorAll('[data-o]').forEach(b => {
-            b.onclick = () => { el.querySelector('#r-17').textContent = opts[b.dataset.o]; };
-          });
-        }
+        caption: "Les mots qui restent",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Quand on est à distance, les mots comptent double : un message envoyé au bon moment ou une voix au téléphone changent vite l'ambiance d'une journée.",
+              "J'aime savoir qu'on peut se dire les choses simplement."
+            ],
+            choices: [
+              { label: "Tu as un truc à me dire ce soir ?", reply: "Je te le garde pour notre appel." }
+            ]
+          }
+        ], "Fin de la case : rendez-vous ce soir en appel.")
       },
       {
         day: 18,
-        caption: "En grand",
+        caption: "Retour sur le chemin",
         render: (el) => {
           el.innerHTML = `
-            <p>Envie de refaire le parcours en grand sur cet onglet ?</p>
-            <button class="btn-primary" id="re-18">Lancer</button>
+            <p>Tu veux refaire le parcours complet sur le même onglet jusqu'à l'arrivée ?</p>
+            <button class="btn-primary" id="re-18">Relancer le parcours</button>
           `;
           el.querySelector('#re-18').onclick = () => {
             document.getElementById('modal-backdrop').classList.remove('active');
@@ -1251,7 +1229,7 @@
       },
       {
         day: 19,
-        caption: "Énigme de la nuit",
+        caption: "L'énigme de la nuit",
         render: (el) => {
           el.innerHTML = `
             <p style="font-style:italic; color:var(--night-mid);">« Je traverse des kilomètres sans bouger d'un centimètre, je m'allume quand la nuit tombe et je ne fais aucun bruit. Qui suis-je ? »</p>
@@ -1271,32 +1249,63 @@
       },
       {
         day: 20,
-        caption: "Dernière ligne droite",
-        render: () => `<p>On approche de la fin du calendrier. Plus que quelques cases avant le 24.</p>`
+        caption: "Vers la fin de décembre",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Le 20 décembre approche. Les journées défilent vite et l'ambiance des fêtes se fait sentir partout.",
+              "Même loin, j'aime l'idée qu'on partage ces soirées d'hiver ensemble."
+            ],
+            choices: [
+              { label: "Prête pour les derniers jours ?", reply: "Plus que quatre cases après celle-ci." }
+            ]
+          }
+        ], "Fin de la case : merci pour ces 20 jours partagés.")
       },
       {
         day: 21,
-        caption: "Premier jour d'hiver",
-        render: () => `<p>L'hiver est là. Couvre-toi bien et garde ton bon mood pour ce soir.</p>`
+        caption: "Le solstice d'hiver",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "C'est l'hiver pour de bon. Les nuits sont longues, alors autant en profiter pour se faire un bon film et un long appel.",
+              "Prends ton plaid, installe-toi bien, et laisse la journée derrière toi."
+            ],
+            choices: [
+              { label: "On commence tôt ou tard ce soir ?", reply: "À l'heure qui t'arrange le mieux." }
+            ]
+          }
+        ], "Fin de la case : soirée bien au chaud ce soir.")
       },
       {
         day: 22,
-        caption: "Bonus à valider",
-        render: (el) => {
-          el.innerHTML = `
-            <div class="panel-soft" style="text-align:center;">
-              <p style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:var(--night-mid);">Joker du Soir</p>
-              <p style="margin-top:0.4rem; font-size:0.9rem;">Valable pour choisir l'activité de notre soirée à distance.</p>
-              <button class="btn-primary" id="b-22">Valider</button>
-            </div>
-          `;
-          el.querySelector('#b-22').onclick = function() { this.textContent = "Validé"; this.disabled = true; };
-        }
+        caption: "La carte blanche",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "À deux pas de la fin du calendrier, je te laisse carte blanche pour notre soirée.",
+              "Le film, l'heure de l'appel, le sujet de discussion : c'est toi qui décides."
+            ],
+            choices: [
+              { label: "Vraiment tout ?", reply: "Oui, tout ce qui est possible à distance ce soir." }
+            ]
+          }
+        ], "Fin de la case : carte blanche activée pour ce soir.")
       },
       {
         day: 23,
-        caption: "Avant le 24",
-        render: () => `<p>Demain c'est la case 24. Prépare-toi pour la dernière ouverture.</p>`
+        caption: "La veille du 24",
+        render: (el) => mountStory(el, [
+          {
+            paragraphs: [
+              "Plus qu'un seul jour avant la dernière case du calendrier.",
+              "Si tu as lu les histoires, essayé les jeux et suivi les petites surprises jusqu'ici, tu sais déjà tout ce que je voulais te glisser au fil du mois."
+            ],
+            choices: [
+              { label: "Qu'est-ce qu'il y a dans la 24 ?", reply: "Rendez-vous demain pour le découvrir en entier." }
+            ]
+          }
+        ], "Fin de la case : à demain pour la case 24.")
       },
       {
         day: 24,
@@ -1306,7 +1315,7 @@
             `<div class="hundred-row"><span class="hundred-idx">${idx + 1}.</span>${txt}</div>`
           ).join('');
           return `
-            <p>Voici les 100 raisons de t'aimer pour le 24 décembre :</p>
+            <p>Pour ce 24 décembre, voici 100 raisons de t'aimer :</p>
             <div class="hundred-box">${rows}</div>
             <p style="margin-top:0.9rem; font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:#be185d; text-align:center;">Joyeux Noël, je t'aime fort.</p>
           `;
@@ -1314,9 +1323,6 @@
       }
     ];
 
-    // ==========================================
-    // RENDU & COMPTE À REBOURS
-    // ==========================================
     const grid = document.getElementById('calendar-grid');
     const modalBackdrop = document.getElementById('modal-backdrop');
     const modalDay = document.getElementById('modal-day');
@@ -1324,7 +1330,7 @@
     const modalBody = document.getElementById('modal-body');
     const closeModal = document.getElementById('close-modal');
 
-    const opened = JSON.parse(localStorage.getItem('adventOpenedV7') || '[]');
+    const opened = JSON.parse(localStorage.getItem('adventOpenedV8') || '[]');
 
     daysData.forEach(item => {
       const card = document.createElement('div');
@@ -1343,7 +1349,7 @@
       card.onclick = () => {
         if (!opened.includes(item.day)) {
           opened.push(item.day);
-          localStorage.setItem('adventOpenedV7', JSON.stringify(opened));
+          localStorage.setItem('adventOpenedV8', JSON.stringify(opened));
           card.classList.add('opened');
         }
         modalDay.textContent = `Case ${item.day}`;
@@ -1371,9 +1377,6 @@
     setInterval(tickCountdown, 1000);
     tickCountdown();
 
-    // ==========================================
-    // CIEL D'HIVER & FLOCONS
-    // ==========================================
     const canvas = document.getElementById('sky-canvas');
     const ctx = canvas.getContext('2d');
     let flakes = [];
