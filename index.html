@@ -753,6 +753,15 @@
         renderPart();
       }
 
+      function mountEncouragement(el, headline, message, footerNote) {
+        el.innerHTML =
+          '<div class="story-stage">' +
+            '<p style="font-weight:800; color:var(--berry); font-size:1.05rem;">' + headline + '</p>' +
+            '<p>' + message + '</p>' +
+            '<div class="story-ending">' + footerNote + '</div>' +
+          '</div>';
+      }
+
       function mountApologyLetter(el) {
         let reply = '';
         function draw() {
@@ -875,6 +884,24 @@
               mountApologyLetter(el);
               return;
             }
+            if (d === 5) {
+              mountEncouragement(
+                el,
+                "Tu fais déjà tellement bien ❤️",
+                "Même quand la journée est lourde ou que tu doutes un peu, souviens-toi que tu as tout ce qu'il faut pour y arriver. Je crois en toi à mille pour cent.",
+                "Je t'aime fort, Louna — tu n'es jamais seule face à ta journée."
+              );
+              return;
+            }
+            if (d === 6) {
+              mountEncouragement(
+                el,
+                "Un pas après l'autre",
+                "Tu n'as pas besoin d'être parfaite aujourd'hui, fais de ton mieux à ton rythme. Moi je suis là, derrière toi, pour t'encourager et t'aimer.",
+                "Je suis fier de toi et je t'aime tellement."
+              );
+              return;
+            }
             if (d === 7) {
               mountAsk(el, "Quelle est la chose la plus folle ou spontanée que tu aimerais faire un jour ?", "Pose-moi cette question quand on s'appelle ce soir.");
               return;
@@ -889,8 +916,26 @@
               });
               return;
             }
+            if (d === 9) {
+              mountEncouragement(
+                el,
+                "Je t'aime plus que tu ne l'imagines",
+                "Peu importe la distance entre nous, ta place dans mon cœur ne bouge pas. Quand tu as un coup de mou, pense à nous et à ce qu'on va vivre.",
+                "Courage pour ta journée, mon amour, je t'aime fort."
+              );
+              return;
+            }
             if (d === 10) {
               mountAsk(el, "Qu'est-ce qui te fait le plus rire ou te met direct de bonne humeur quand tu es fatigué ?", "Demande-moi ça ce soir après les cours.");
+              return;
+            }
+            if (d === 11) {
+              mountEncouragement(
+                el,
+                "Tu es plus forte que tu ne le penses",
+                "Quand tout te paraît un peu long ou fatigant, respire un bon coup : tu gères déjà bien plus que tu ne te l'accordes. Je suis là pour te soutenir.",
+                "Je t'aime fort et je suis toujours dans ton équipe."
+              );
               return;
             }
             if (d === 12) {
@@ -913,6 +958,15 @@
               mountAsk(el, "Si on pouvait partir tous les deux n'importe où pendant un week-end, tu nous emmènerais où ?", "Copie la question et envoie-la-moi.");
               return;
             }
+            if (d === 14) {
+              mountEncouragement(
+                el,
+                "Rien que pour te dire que je t'aime",
+                "Pas besoin d'occasion spéciale pour te le rappeler : tu rends mes journées meilleures rien qu'en étant toi. Continue d'avancer, je veille sur toi de loin.",
+                "Je t'aime à la folie, passe une douce journée."
+              );
+              return;
+            }
             if (d === 15) {
               let pct = 0;
               el.innerHTML = '<div class="panel-soft" style="text-align:center;"><div class="gauge-outer"><div class="gauge-inner" id="g-in"></div></div><button type="button" class="btn-primary" id="g-btn" style="width:100%;">Tapoter !</button><p id="g-tx" style="margin-top:0.6rem; font-weight:700; color:var(--berry);"></p></div>';
@@ -926,6 +980,15 @@
             }
             if (d === 16) {
               mountAsk(el, "Quel est le truc que tu préfères chez nous deux depuis qu'on se parle ?", "Pose-moi la question ce soir.");
+              return;
+            }
+            if (d === 17) {
+              mountEncouragement(
+                el,
+                "Garde confiance en toi",
+                "Si tu as une épreuve, un truc qui te stresse ou juste besoin d'être rassurée, rappelle-toi que tu as déjà traversé plein de choses. Je crois en toi et je t'aime.",
+                "Je t'envoie plein de force et d'amour pour aujourd'hui."
+              );
               return;
             }
             if (d === 18) {
@@ -982,6 +1045,15 @@
               mountAsk(el, "C'est quoi un détail de ma personnalité que presque personne ne remarque au début ?", "Dernière question ce soir.");
               return;
             }
+            if (d === 21) {
+              mountEncouragement(
+                el,
+                "Presque au bout de décembre ensemble",
+                "Tu as assuré tout au long de ce mois. Je t'aime profondément, j'admire qui tu es et j'ai hâte de continuer à construire plein de beaux moments avec toi.",
+                "Je t'aime fort, mon cœur — continue de briller."
+              );
+              return;
+            }
             if (d === 22) {
               const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
               el.innerHTML = '<p>Si tu me bats, tu gagnes un gage au choix ce soir :</p><div class="panel-soft" style="text-align:center;"><div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem;">' + mvs.map(function(m) { return '<button type="button" class="btn-primary" data-m="' + m + '" style="width:100%; margin-top:0;">' + m + '</button>'; }).join('') + '</div><p id="r-pfc" style="margin-top:0.75rem; font-weight:700; color:var(--berry);"></p></div>';
@@ -1016,7 +1088,7 @@
               el.innerHTML = '<p>100 raisons pour lesquelles je t\'aime :</p><div class="hundred-box">' + reasons100.map(function(txt, i) { return '<div class="hundred-row"><strong>' + (i + 1) + '.</strong> ' + txt + '</div>'; }).join('') + '</div><p style="margin-top:0.8rem; font-weight:800; color:var(--berry); text-align:center;">Joyeux Noël, je t\'aime fort.</p>';
               return;
             }
-            el.innerHTML = '<div class="story-ending">Cadeau du jour ' + d + ' : appel du soir garanti même si je suis fatigué après mes cours.</div>';
+            el.innerHTML = '<div class="story-ending">Je t\'aime fort et je pense à toi.</div>';
           }
         });
       }
