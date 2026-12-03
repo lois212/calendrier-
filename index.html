@@ -774,7 +774,7 @@
               '<p id="ap-reply" style="color:var(--berry); font-weight:700;">' + reply + '</p>' +
               '<button type="button" class="choice-btn" data-a="Pardon accepté mon loulou, viens là ❤️">Pardon accepté mon loulou</button>' +
               '<button type="button" class="choice-btn" data-a="T\'inquiète, je sais que tu m\'aimes fort 😘">T\'inquiète, je sais que tu m\'aimes fort</button>' +
-              '<div class="story-ending">Cadeau du 4 décembre : un gros merci en personne dès qu\'on se retrouve + un appel bien doux ce soir.</div>' +
+              '<div class="story-ending">Cadeau : un gros merci en personne dès qu\'on se retrouve + un appel bien doux ce soir.</div>' +
             '</div>';
           el.querySelectorAll('[data-a]').forEach(function(btn) {
             btn.addEventListener('click', function() {
@@ -877,11 +877,11 @@
           day: d,
           render: function(el) {
             if (d === 3) {
-              mountAsk(el, "Quel est le tout premier souvenir que tu gardes de nous deux ?", "Envoie-moi cette question ce soir.");
+              mountApologyLetter(el);
               return;
             }
             if (d === 4) {
-              mountApologyLetter(el);
+              mountAsk(el, "Quel est le tout premier souvenir que tu gardes de nous deux ?", "Envoie-moi cette question ce soir.");
               return;
             }
             if (d === 5) {
