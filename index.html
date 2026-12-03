@@ -419,6 +419,13 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .choice-btn.selected {
+      background: var(--blush);
+      border-color: var(--berry);
+      color: var(--berry-dark);
     }
 
     .panel-soft {
@@ -716,19 +723,18 @@
 
       function mountStory(el, chapters, reward) {
         let idx = 0;
-        let note = '';
+        let selectedChoice = -1;
         function renderPart() {
           const ch = chapters[idx];
           const last = idx === chapters.length - 1;
           const choices = (!last && ch.choices)
-            ? ch.choices.map(function(c) {
-                return '<button type="button" class="choice-btn" data-r="' + encodeURIComponent(c.reply) + '">' + c.label + '</button>';
+            ? ch.choices.map(function(c, i) {
+                return '<button type="button" class="choice-btn' + (selectedChoice === i ? ' selected' : '') + '" data-ci="' + i + '">' + c.label + '</button>';
               }).join('')
             : '';
           el.innerHTML =
             '<div class="story-stage">' +
               ch.paragraphs.map(function(p) { return '<p>' + p + '</p>'; }).join('') +
-              '<p id="st-note" style="color:var(--berry); font-weight:700;">' + note + '</p>' +
               choices +
               (!last
                 ? '<button type="button" class="btn-primary" id="st-next">Continuer</button>'
@@ -736,16 +742,16 @@
             '</div>';
           el.querySelectorAll('.choice-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
-              note = decodeURIComponent(btn.dataset.r || '');
-              const nEl = el.querySelector('#st-note');
-              if (nEl) nEl.textContent = note;
+              selectedChoice = parseInt(btn.dataset.ci, 10);
+              el.querySelectorAll('.choice-btn').forEach(function(b) { b.classList.remove('selected'); });
+              btn.classList.add('selected');
             });
           });
           const nextBtn = el.querySelector('#st-next');
           if (nextBtn) {
             nextBtn.addEventListener('click', function() {
               idx++;
-              note = '';
+              selectedChoice = -1;
               renderPart();
             });
           }
@@ -763,28 +769,24 @@
       }
 
       function mountApologyLetter(el) {
-        let reply = '';
-        function draw() {
-          el.innerHTML =
-            '<div class="story-stage">' +
-              '<p>Mon cœur,</p>' +
-              '<p>Je voulais m\'excuser pour ton cadeau. J\'ai réalisé que je n\'avais pas assez bien remercié alors que tu as pensé à moi et que ça me touche vraiment beaucoup.</p>' +
-              '<p>Ce n\'était pas par manque d\'envie ou d\'attention — parfois je vais trop vite, je suis fatigué ou je ne trouve pas tout de suite les bons mots, mais sache que chaque geste de ta part compte énormément pour moi.</p>' +
-              '<p>Merci pour ton cadeau, merci d\'être là, et pardon de ne pas t\'avoir remercié comme tu le mérites. Je te le redis bien fort : merci mon amour, je t\'aime.</p>' +
-              '<p id="ap-reply" style="color:var(--berry); font-weight:700;">' + reply + '</p>' +
-              '<button type="button" class="choice-btn" data-a="Pardon accepté mon loulou, viens là ❤️">Pardon accepté mon loulou</button>' +
-              '<button type="button" class="choice-btn" data-a="T\'inquiète, je sais que tu m\'aimes fort 😘">T\'inquiète, je sais que tu m\'aimes fort</button>' +
-              '<div class="story-ending">Cadeau : un gros merci en personne dès qu\'on se retrouve + un appel bien doux ce soir.</div>' +
-            '</div>';
-          el.querySelectorAll('[data-a]').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-              reply = btn.getAttribute('data-a') || '';
-              const rEl = el.querySelector('#ap-reply');
-              if (rEl) rEl.textContent = reply;
-            });
+        let picked = -1;
+        el.innerHTML =
+          '<div class="story-stage">' +
+            '<p>Mon cœur,</p>' +
+            '<p>Je voulais m\'excuser pour ton cadeau. J\'ai réalisé que je n\'avais pas assez bien remercié alors que tu as pensé à moi et que ça me touche vraiment beaucoup.</p>' +
+            '<p>Ce n\'était pas par manque d\'envie ou d\'attention — parfois je vais trop vite, je suis fatigué ou je ne trouve pas tout de suite les bons mots, mais sache que chaque geste de ta part compte énormément pour moi.</p>' +
+            '<p>Merci pour ton cadeau, merci d\'être là, et pardon de ne pas t\'avoir remercié comme tu le mérites. Je te le redis bien fort : merci mon amour, je t\'aime.</p>' +
+            '<button type="button" class="choice-btn" data-ap="0">Pardon accepté mon loulou</button>' +
+            '<button type="button" class="choice-btn" data-ap="1">T\'inquiète, je sais que tu m\'aimes fort</button>' +
+            '<div class="story-ending">Cadeau : un gros merci en personne dès qu\'on se retrouve + un appel bien doux ce soir.</div>' +
+          '</div>';
+        el.querySelectorAll('[data-ap]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            picked = parseInt(btn.getAttribute('data-ap'), 10);
+            el.querySelectorAll('[data-ap]').forEach(function(b) { b.classList.remove('selected'); });
+            if (picked >= 0) btn.classList.add('selected');
           });
-        }
-        draw();
+        });
       }
 
       function mountAsk(el, q, hint) {
@@ -946,8 +948,8 @@
                     "J'aime bien quand tu me donnes des surnoms mignons — même si je fais semblant de rien, ça me fait toujours sourire."
                   ],
                   choices: [
-                    { label: "Je vais t'en trouver un nouveau", reply: "J'attends de voir ça ce soir." },
-                    { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
+                    { label: "Je vais t'en trouver un nouveau" },
+                    { label: "Tu préfères lequel ?" }
                   ]
                 },
                 { paragraphs: ["Encore douze paquets avant le 24."] }
@@ -1076,8 +1078,8 @@
                     "Au fil de ce mois, on a enchaîné les appels tard le soir, nos petits débats sur le surimi et la pizza à l'ananas, et ces moments où je n'avais qu'une envie : t'entendre."
                   ],
                   choices: [
-                    { label: "Hâte d'être à demain", reply: "Moi aussi, la case 24 t'attend." },
-                    { label: "Merci pour tout ce mois", reply: "C'est moi qui te remercie d'être toi." }
+                    { label: "Hâte d'être à demain" },
+                    { label: "Merci pour tout ce mois" }
                   ]
                 },
                 { paragraphs: ["Rendez-vous demain pour ouvrir le 24."] }
