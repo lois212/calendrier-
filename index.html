@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>24 Cadeaux d'Hiver</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #2f111c;
@@ -31,76 +28,35 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 224, 224, 0.16), transparent 38%),
-        radial-gradient(circle at 85% 16%, rgba(230, 184, 106, 0.14), transparent 40%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
       color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
       padding-bottom: 4.5rem;
-    }
-
-    #festive-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .garland {
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      z-index: 2;
-    }
-
-    .garland svg {
-      width: 100%;
-      min-width: 720px;
-      height: 50px;
-      display: block;
-    }
-
-    .bulb {
-      animation: bulbGlow 2.4s infinite alternate ease-in-out;
-    }
-    .bulb:nth-child(even) {
-      animation-delay: 1.2s;
-    }
-
-    @keyframes bulbGlow {
-      from { opacity: 0.5; }
-      to { opacity: 1; }
     }
 
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0.4rem 1.05rem 0;
-      position: relative;
-      z-index: 1;
+      padding: 1.2rem 1.05rem 0;
     }
 
     header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
     }
 
     .music-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(255, 247, 245, 0.1);
+      background: rgba(255, 247, 245, 0.12);
       border: 1px solid rgba(255, 224, 224, 0.35);
       border-radius: 999px;
       padding: 0.35rem 0.9rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
       color: var(--blush);
     }
 
@@ -111,25 +67,23 @@
       border-radius: 999px;
       padding: 0.32rem 0.85rem;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.2rem, 6vw, 3.55rem);
-      font-weight: 700;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      font-weight: 800;
       color: var(--cream);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
+      line-height: 1.12;
+      margin-bottom: 0.45rem;
     }
 
     .subtitle {
       color: var(--blush);
       max-width: 520px;
-      margin: 0 auto 1.45rem;
-      font-size: 0.92rem;
-      line-height: 1.52;
+      margin: 0 auto 1.35rem;
+      font-size: 0.94rem;
     }
 
     .calendar-widgets {
@@ -137,35 +91,33 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.8rem;
-      margin-bottom: 0.5rem;
     }
 
     .widget-box {
       background: var(--cream);
       color: var(--ink);
-      border-radius: 20px;
-      padding: 0.85rem 1.4rem;
+      border-radius: 18px;
+      padding: 0.8rem 1.3rem;
       border: 2px solid var(--gold);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 155px;
+      min-width: 150px;
     }
 
     .widget-label {
       font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       font-weight: 700;
       color: var(--berry);
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.25rem;
     }
 
     .countdown-digits {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -176,17 +128,15 @@
     }
 
     .digit-val {
-      font-family: 'Fraunces', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.38rem;
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1;
+      line-height: 1.05;
     }
 
     .digit-lbl {
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       color: var(--ink-muted);
-      margin-top: 0.1rem;
     }
 
     .progress-track {
@@ -195,75 +145,50 @@
       background: #f3dce2;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.45rem;
+      margin-top: 0.4rem;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
       background: var(--berry);
-      transition: width 0.3s ease;
+      transition: width 0.25s ease;
     }
 
-    .grid {
-      display: grid;
+    #calendar-grid.grid {
+      display: grid !important;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-      padding-top: 0.35rem;
+      gap: 1.1rem;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
 
     @media (min-width: 540px) {
-      .grid {
+      #calendar-grid.grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
       }
     }
 
     @media (min-width: 820px) {
-      .grid {
+      #calendar-grid.grid {
         grid-template-columns: repeat(4, 1fr);
-        gap: 1.35rem;
       }
     }
 
     .gift-card {
       background: var(--cream);
       color: var(--ink);
-      border-radius: 22px;
-      padding: 1.1rem 1rem 1rem;
-      min-height: 132px;
+      border-radius: 20px;
+      padding: 1rem;
+      min-height: 124px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
       border: 2px solid var(--gold);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
       touch-action: manipulation;
-    }
-
-    .gift-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 14px;
-      transform: translateX(-50%);
-      background: rgba(255, 224, 224, 0.55);
-      pointer-events: none;
-    }
-
-    .gift-card::after {
-      content: "🎀";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.15rem;
-      line-height: 1;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
     }
 
     .gift-card:nth-child(even) {
@@ -277,33 +202,18 @@
     }
 
     .gift-card.locked {
-      opacity: 0.72;
-    }
-
-    .gift-card:active {
-      transform: scale(0.96);
-    }
-
-    @media (hover: hover) {
-      .gift-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
-      }
+      opacity: 0.78;
     }
 
     .gift-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: relative;
-      z-index: 1;
-      margin-top: 0.2rem;
     }
 
     .gift-num {
-      font-family: 'Fraunces', serif;
-      font-size: 2rem;
-      font-weight: 700;
+      font-size: 1.9rem;
+      font-weight: 800;
       color: var(--berry);
       line-height: 1;
     }
@@ -319,22 +229,19 @@
     }
 
     .gift-bottom {
-      position: relative;
-      z-index: 1;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 28px;
-      margin-top: 0.75rem;
+      margin-top: 0.7rem;
     }
 
     .gift-mystery-dot {
-      font-family: 'Fraunces', serif;
       font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink-muted);
-      background: rgba(255, 247, 245, 0.72);
-      padding: 0.22rem 0.65rem;
+      background: rgba(255, 247, 245, 0.78);
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
     }
 
@@ -343,16 +250,10 @@
       inset: 0;
       background: rgba(18, 5, 10, 0.84);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 1rem;
       z-index: 50;
-    }
-
-    @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 1rem;
-      }
     }
 
     .modal-backdrop.active {
@@ -362,41 +263,28 @@
     .modal-box {
       background: var(--cream);
       color: var(--ink);
-      border-radius: 24px 24px 0 0;
-      border-top: 2.5px solid var(--gold);
-      max-width: 550px;
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      max-width: 540px;
       width: 100%;
-      padding: 1.65rem 1.35rem 2.1rem;
+      padding: 1.65rem 1.35rem;
       position: relative;
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    @media (min-width: 600px) {
-      .modal-box {
-        border-radius: 22px;
-        border: 2px solid var(--gold);
-        padding: 1.85rem;
-      }
     }
 
     .close-btn {
       position: absolute;
-      top: 0.95rem;
-      right: 0.95rem;
-      width: 38px;
-      height: 38px;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.5px solid var(--ink-muted);
       background: #fff;
       color: var(--ink);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: manipulation;
     }
 
     .modal-day {
@@ -409,17 +297,16 @@
     }
 
     .modal-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.85rem;
+      font-size: 1.7rem;
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
-      padding-right: 2.2rem;
+      margin-bottom: 0.85rem;
+      padding-right: 2rem;
     }
 
     .modal-body {
       font-size: 0.95rem;
-      line-height: 1.62;
+      line-height: 1.6;
       color: var(--ink);
     }
 
@@ -427,33 +314,25 @@
       background: #ffe0e0;
       border: 2px solid var(--berry);
       border-radius: 16px;
-      padding: 1.35rem 1rem;
+      padding: 1.3rem 1rem;
       text-align: center;
-      font-family: 'Fraunces', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.4rem;
+      font-weight: 800;
       color: var(--berry-dark);
-      margin-top: 0.4rem;
     }
 
     .btn-primary, .btn-rose, .btn-copy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 0.7rem 1.25rem;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 0.65rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
       border: none;
-      margin-top: 0.75rem;
-      touch-action: manipulation;
-      transition: transform 0.12s;
-    }
-
-    .btn-primary:active, .btn-rose:active, .btn-copy:active {
-      transform: scale(0.97);
+      margin-top: 0.7rem;
     }
 
     .btn-primary {
@@ -475,195 +354,86 @@
     .choice-btn {
       display: block;
       width: 100%;
-      min-height: 48px;
       text-align: left;
       background: #fff;
       color: var(--ink);
       border: 1.5px solid #e5c4cc;
-      border-radius: 14px;
-      padding: 0.75rem 1rem;
-      margin-top: 0.55rem;
-      font-size: 0.92rem;
-      font-weight: 500;
+      border-radius: 12px;
+      padding: 0.7rem 0.95rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .choice-btn:active {
-      background: var(--blush);
-      border-color: var(--berry);
     }
 
     .panel-soft {
       background: #fff1f3;
       border: 1.5px dashed var(--berry);
-      border-radius: 16px;
-      padding: 1.15rem;
-      margin-top: 0.7rem;
+      border-radius: 14px;
+      padding: 1.05rem;
+      margin-top: 0.65rem;
     }
 
     .ask-card {
-      background: linear-gradient(155deg, #fff6f7, #ffe0e0);
+      background: #ffe0e0;
       border: 2px solid var(--berry);
-      border-radius: 18px;
-      padding: 1.25rem;
-      margin-top: 0.6rem;
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-top: 0.55rem;
       text-align: center;
     }
 
-    .ask-tag {
-      display: inline-block;
-      background: var(--berry);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.7rem;
-    }
-
     .ask-question {
-      font-family: 'Fraunces', serif;
-      font-size: 1.48rem;
-      font-weight: 700;
+      font-size: 1.35rem;
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 0.6rem;
-    }
-
-    .ask-hint {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
+      margin: 0.45rem 0 0.5rem;
     }
 
     .story-stage {
       background: #fff1f3;
       border: 1.5px solid var(--rose-soft);
-      border-radius: 16px;
-      padding: 1.2rem;
-      margin-top: 0.5rem;
+      border-radius: 14px;
+      padding: 1.1rem;
     }
 
-    .story-progress {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--berry);
-      margin-bottom: 0.5rem;
-    }
-
-    .story-text p {
-      margin-bottom: 0.75rem;
+    .story-stage p {
+      margin-bottom: 0.7rem;
     }
 
     .story-ending {
       background: #ffe0e0;
       border: 1.5px solid var(--berry);
-      border-radius: 14px;
-      padding: 0.95rem;
-      margin-top: 0.8rem;
-      font-weight: 600;
-      color: var(--berry-dark);
-    }
-
-    .ribbon-track {
-      position: relative;
-      height: 58px;
-      background: #fff;
-      border: 2px solid var(--rose-soft);
-      border-radius: 999px;
-      padding: 4px;
-      margin-top: 0.8rem;
-      display: flex;
-      align-items: center;
-      user-select: none;
-      touch-action: none;
-      overflow: hidden;
-    }
-
-    .ribbon-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: linear-gradient(90deg, #ffe0e0, #f9c5d1);
-      pointer-events: none;
-    }
-
-    .ribbon-thumb {
-      position: relative;
-      z-index: 2;
-      height: 48px;
-      padding: 0 1rem;
-      border-radius: 999px;
-      background: var(--berry);
-      color: #fff;
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      white-space: nowrap;
-    }
-
-    .scratch-wrap {
-      position: relative;
-      height: 140px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      margin-top: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff7f5;
-      touch-action: none;
-    }
-
-    .scratch-under {
-      padding: 0.6rem 1rem;
-      text-align: center;
-      font-weight: 600;
       color: var(--berry-dark);
-      font-size: 0.95rem;
-    }
-
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
     }
 
     .pull-stage {
-      margin-top: 0.8rem;
+      margin-top: 0.7rem;
       background: #fff;
       border: 2px solid var(--rose-soft);
-      border-radius: 16px;
-      padding: 1rem;
+      border-radius: 14px;
+      padding: 0.95rem;
       text-align: center;
     }
 
     .pull-range {
       width: 100%;
       accent-color: var(--berry);
-      height: 36px;
+      height: 34px;
       cursor: pointer;
-      touch-action: manipulation;
     }
 
     .pull-reveal {
-      margin-top: 0.7rem;
+      margin-top: 0.65rem;
       background: #ffe0e0;
       border: 1.5px solid var(--berry);
       border-radius: 12px;
-      padding: 0.85rem;
-      font-weight: 600;
+      padding: 0.8rem;
+      font-weight: 700;
       color: var(--berry-dark);
       display: none;
     }
@@ -671,24 +441,19 @@
     .mem-board-6 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem;
-      margin-top: 0.8rem;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
     }
 
     .mem-tile {
-      aspect-ratio: 1.15;
-      border-radius: 14px;
+      height: 58px;
+      border-radius: 12px;
+      border: none;
       background: var(--berry);
       color: #fff;
-      font-family: 'Fraunces', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
       cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
     }
 
     .mem-tile.open {
@@ -697,18 +462,18 @@
 
     .gauge-outer {
       width: 100%;
-      height: 24px;
+      height: 22px;
       background: #fff;
       border: 1.5px solid var(--berry);
       border-radius: 999px;
       overflow: hidden;
-      margin: 0.85rem 0;
+      margin: 0.75rem 0;
     }
 
     .gauge-inner {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #f9c5d1, var(--berry));
+      background: var(--berry);
       transition: width 0.12s;
     }
 
@@ -716,24 +481,18 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.45rem;
-      max-width: 240px;
-      margin: 0.8rem auto 0;
+      max-width: 230px;
+      margin: 0.7rem auto 0;
     }
 
     .pad-key {
-      height: 48px;
-      border-radius: 12px;
+      height: 46px;
+      border-radius: 10px;
       border: 1.5px solid var(--rose-soft);
       background: #fff;
-      font-size: 1.1rem;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .pad-key:active {
-      background: var(--blush);
     }
 
     .full-view-overlay {
@@ -753,88 +512,39 @@
     }
 
     .full-view-topbar {
-      max-width: 820px;
+      max-width: 780px;
       width: 100%;
-      margin: 0 auto 1rem;
+      margin: 0 auto 0.9rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid rgba(255, 224, 224, 0.25);
     }
 
     .full-view-card {
-      max-width: 820px;
+      max-width: 780px;
       width: 100%;
       margin: 0 auto;
       background: var(--cream);
       color: var(--ink);
-      border-radius: 22px;
+      border-radius: 20px;
       border: 2px solid var(--gold);
-      padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .track-steps {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.45rem;
-      margin: 0.9rem 0;
-    }
-
-    @media (min-width: 600px) {
-      .track-steps {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .step-pill {
-      background: #fff;
-      border: 2px solid var(--rose-soft);
-      border-radius: 12px;
-      padding: 0.65rem 0.35rem;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .step-pill.now {
-      background: var(--berry);
-      color: #fff;
-      border-color: var(--berry);
-    }
-
-    .step-pill.passed {
-      background: var(--blush);
-      border-color: var(--berry);
-      color: var(--berry-dark);
+      padding: 1.3rem;
     }
 
     .hundred-box {
-      max-height: 340px;
+      max-height: 320px;
       overflow-y: auto;
       background: #fff8f8;
       border: 1.5px solid var(--berry);
-      border-radius: 14px;
-      padding: 0.95rem;
-      margin-top: 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
     }
 
     .hundred-row {
       font-size: 0.88rem;
-      line-height: 1.45;
-      padding-bottom: 0.4rem;
+      padding: 0.35rem 0;
       border-bottom: 1px solid rgba(45, 16, 25, 0.1);
-    }
-
-    .hundred-idx {
-      font-weight: 700;
-      color: var(--berry);
-      margin-right: 0.35rem;
     }
 
     #yt-music-holder {
@@ -849,33 +559,13 @@
   </style>
 </head>
 <body>
-
-  <canvas id="festive-canvas"></canvas>
   <div id="yt-music-holder"></div>
-
-  <div class="garland">
-    <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
-      <path d="M0,10 Q150,42 300,12 T600,14 T900,12 T1200,10" fill="none" stroke="rgba(255,224,224,0.45)" stroke-width="2"/>
-      <circle cx="85" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
-      <path d="M175 33 C168 28, 165 24, 169 21 C172 19, 174 21, 175 23 C176 21, 178 19, 181 21 C185 24, 182 28, 175 33 Z" fill="#ffe0e0" class="bulb"/>
-      <polygon points="258,15 251,26 265,26" fill="#4aa682" class="bulb"/>
-      <circle cx="370" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
-      <path d="M455 33 C448 28, 445 24, 449 21 C452 19, 454 21, 455 23 C456 21, 458 19, 461 21 C465 24, 462 28, 455 33 Z" fill="#ffe0e0" class="bulb"/>
-      <polygon points="545,15 538,26 552,26" fill="#4aa682" class="bulb"/>
-      <circle cx="670" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
-      <path d="M760 33 C753 28, 750 24, 754 21 C757 19, 759 21, 760 23 C761 21, 763 19, 766 21 C770 24, 767 28, 760 33 Z" fill="#ffe0e0" class="bulb"/>
-      <polygon points="845,15 838,26 852,26" fill="#4aa682" class="bulb"/>
-      <circle cx="965" cy="22" r="5.5" fill="#e6b86a" class="bulb"/>
-      <path d="M1055 33 C1048 28, 1045 24, 1049 21 C1052 19, 1054 21, 1055 23 C1056 21, 1058 19, 1061 21 C1065 24, 1062 28, 1055 33 Z" fill="#ffe0e0" class="bulb"/>
-      <polygon points="1135,15 1128,26 1142,26" fill="#4aa682" class="bulb"/>
-    </svg>
-  </div>
 
   <div class="container">
     <header>
       <div class="music-pill">
         <span>Musique (dès 0:53)</span>
-        <button class="music-btn" id="toggle-music">Lancer</button>
+        <button type="button" class="music-btn" id="toggle-music">Lancer</button>
       </div>
 
       <h1>24 Cadeaux d'Hiver</h1>
@@ -914,8 +604,8 @@
 
   <div class="modal-backdrop" id="modal-backdrop">
     <div class="modal-box">
-      <button class="close-btn" id="close-modal" aria-label="Fermer">&times;</button>
-      <div class="modal-day" id="modal-day">Case 1</div>
+      <button type="button" class="close-btn" id="close-modal" aria-label="Fermer">&times;</button>
+      <div class="modal-day" id="modal-day">Cadeau 1</div>
       <h2 class="modal-title" id="modal-title">Surprise</h2>
       <div class="modal-body" id="modal-body"></div>
     </div>
@@ -923,8 +613,8 @@
 
   <div class="full-view-overlay" id="full-view">
     <div class="full-view-topbar">
-      <span style="font-family:'Fraunces',serif; font-size:1.25rem; color:var(--cream);">Le Parcours Jusqu'à Moi</span>
-      <button class="btn-primary" style="margin-top:0;" id="close-full-view">Retour</button>
+      <strong>Le Parcours Jusqu'à Moi</strong>
+      <button type="button" class="btn-primary" style="margin-top:0;" id="close-full-view">Retour</button>
     </div>
     <div class="full-view-card" id="full-view-body"></div>
   </div>
@@ -936,10 +626,7 @@
       function isDayUnlocked(dayNum) {
         if (!LOCK_BY_DATE) return true;
         const now = new Date();
-        if (now.getMonth() === 11) {
-          return now.getDate() >= dayNum;
-        }
-        return false;
+        return now.getMonth() === 11 && now.getDate() >= dayNum;
       }
 
       let musicPlaying = false;
@@ -948,16 +635,16 @@
 
       function startMusic() {
         if (musicPlaying || !musicHolder) return;
-        musicHolder.innerHTML = '<iframe width="200" height="200" src="https://www.youtube.com/embed/tjIjDxYYnIo?start=53&autoplay=1&loop=1&playlist=tjIjDxYYnIo" title="Musique" frameborder="0" allow="autoplay; encrypted-media"></iframe>';
+        musicHolder.innerHTML = '<iframe width="120" height="120" src="https://www.youtube.com/embed/tjIjDxYYnIo?start=53&autoplay=1&loop=1&playlist=tjIjDxYYnIo" title="Musique" frameborder="0" allow="autoplay; encrypted-media"></iframe>';
         musicPlaying = true;
-        if (toggleMusicBtn) toggleMusicBtn.textContent = "Couper";
+        if (toggleMusicBtn) toggleMusicBtn.textContent = 'Couper';
       }
 
       function stopMusic() {
         if (!musicHolder) return;
-        musicHolder.innerHTML = "";
+        musicHolder.innerHTML = '';
         musicPlaying = false;
-        if (toggleMusicBtn) toggleMusicBtn.textContent = "Lancer";
+        if (toggleMusicBtn) toggleMusicBtn.textContent = 'Lancer';
       }
 
       if (toggleMusicBtn) {
@@ -968,81 +655,118 @@
         });
       }
 
-      document.body.addEventListener('click', function() {
+      document.addEventListener('click', function() {
         if (!musicPlaying) startMusic();
       }, { once: true });
 
-      function mountStory(el, chapters, finalReward) {
+      function mountStory(el, chapters, reward) {
         let idx = 0;
-        let bonusNote = "";
-
-        function draw() {
+        let note = '';
+        function renderPart() {
           const ch = chapters[idx];
-          const isLast = idx === chapters.length - 1;
-          let choicesHtml = "";
-          if (!isLast && ch.choices && ch.choices.length) {
-            choicesHtml = ch.choices.map(function(c) {
-              return '<button type="button" class="choice-btn" data-reply="' + encodeURIComponent(c.reply) + '">' + c.label + '</button>';
-            }).join("");
-          }
-
+          const last = idx === chapters.length - 1;
+          const choices = (!last && ch.choices)
+            ? ch.choices.map(function(c) {
+                return '<button type="button" class="choice-btn" data-r="' + encodeURIComponent(c.reply) + '">' + c.label + '</button>';
+              }).join('')
+            : '';
           el.innerHTML =
             '<div class="story-stage">' +
-              '<div class="story-progress">Partie ' + (idx + 1) + ' / ' + chapters.length + '</div>' +
-              '<div class="story-text">' + ch.paragraphs.map(function(p) { return '<p>' + p + '</p>'; }).join("") + '</div>' +
-              '<div id="ch-reply" style="margin-top:0.45rem; font-style:italic; color:var(--berry); font-weight:600;">' + bonusNote + '</div>' +
-              choicesHtml +
-              '<div style="margin-top:0.8rem;">' +
-                (!isLast
-                  ? '<button type="button" class="btn-primary" id="ch-next">Continuer</button>'
-                  : '<div class="story-ending">' + finalReward + '</div>') +
-              '</div>' +
+              ch.paragraphs.map(function(p) { return '<p>' + p + '</p>'; }).join('') +
+              '<p id="st-note" style="color:var(--berry); font-weight:700;">' + note + '</p>' +
+              choices +
+              (!last
+                ? '<button type="button" class="btn-primary" id="st-next">Continuer</button>'
+                : '<div class="story-ending">' + reward + '</div>') +
             '</div>';
-
           el.querySelectorAll('.choice-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
-              bonusNote = decodeURIComponent(btn.dataset.reply || '');
-              const rep = el.querySelector('#ch-reply');
-              if (rep) rep.textContent = bonusNote;
+              note = decodeURIComponent(btn.dataset.r || '');
+              const nEl = el.querySelector('#st-note');
+              if (nEl) nEl.textContent = note;
             });
           });
-
-          const nextBtn = el.querySelector('#ch-next');
+          const nextBtn = el.querySelector('#st-next');
           if (nextBtn) {
             nextBtn.addEventListener('click', function() {
               idx++;
-              bonusNote = "";
-              draw();
+              note = '';
+              renderPart();
             });
           }
         }
-        draw();
+        renderPart();
       }
 
-      function mountAskMeCard(el, questionText, contextHint) {
+      function mountAsk(el, q, hint) {
         el.innerHTML =
-          '<p style="font-size:0.9rem; color:var(--ink-muted);">Une question sur moi à me poser ce soir par message ou en appel :</p>' +
           '<div class="ask-card">' +
-            '<span class="ask-tag">À me demander</span>' +
-            '<div class="ask-question">« ' + questionText + ' »</div>' +
-            '<p class="ask-hint">' + contextHint + '</p>' +
-            '<button type="button" class="btn-copy" id="copy-q-btn">Copier la question pour me l\'envoyer</button>' +
-            '<p id="copy-confirm" style="margin-top:0.5rem; font-size:0.82rem; font-weight:700; color:var(--pine);"></p>' +
+            '<div style="font-size:0.75rem; font-weight:800; color:var(--berry); text-transform:uppercase;">À me demander</div>' +
+            '<div class="ask-question">« ' + q + ' »</div>' +
+            '<p style="font-size:0.85rem; color:var(--ink-muted);">' + hint + '</p>' +
+            '<button type="button" class="btn-copy" id="cp-q">Copier la question</button>' +
+            '<p id="cp-ok" style="margin-top:0.45rem; font-size:0.82rem; font-weight:700; color:var(--pine);"></p>' +
           '</div>';
-
-        const copyBtn = el.querySelector('#copy-q-btn');
-        if (copyBtn) {
-          copyBtn.addEventListener('click', function() {
+        const btn = el.querySelector('#cp-q');
+        if (btn) {
+          btn.addEventListener('click', function() {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(questionText).catch(function() {});
+              navigator.clipboard.writeText(q).catch(function() {});
             }
-            const conf = el.querySelector('#copy-confirm');
-            if (conf) conf.textContent = "Copié ! Colle-la dans notre discussion pour que je te réponde.";
+            const ok = el.querySelector('#cp-ok');
+            if (ok) ok.textContent = 'Question copiée !';
           });
         }
       }
 
-      const hundredReasons = [
+      function openJourney() {
+        const ov = document.getElementById('full-view');
+        const bd = document.getElementById('full-view-body');
+        if (!ov || !bd) return;
+        let step = 0;
+        const steps = [
+          { title: 'Départ', txt: 'Tu pars avec ton plaid pour traverser la distance jusqu\'à moi.', btn: 'Avancer' },
+          { title: 'Étape 1 : À table', txt: 'Quel est mon plat préféré à moi ? (Pas du surimi !)', opts: ['Les lasagnes', 'Le surimi', 'Des brocolis'], ans: 0 },
+          { title: 'Étape 2 : Plateau', txt: 'On passe par la case jeu de société : je joue et je n\'ai pas le droit de m\'énerver.', btn: 'Continuer' },
+          { title: 'Arrivée', txt: 'Tu es arrivée jusqu\'à moi.', done: true }
+        ];
+        function draw() {
+          const s = steps[step];
+          let html = '<h2 style="margin-bottom:0.6rem;">' + s.title + '</h2><div class="panel-soft"><p>' + s.txt + '</p>';
+          if (s.done) {
+            html += '<div class="story-ending">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</div><button type="button" class="btn-primary" id="j-rst">Recommencer</button>';
+          } else if (s.opts) {
+            html += s.opts.map(function(o, i) { return '<button type="button" class="choice-btn" data-i="' + i + '">' + o + '</button>'; }).join('');
+            html += '<p id="j-fb" style="margin-top:0.6rem; font-weight:700; color:var(--berry);"></p>';
+          } else {
+            html += '<button type="button" class="btn-primary" id="j-nxt">' + s.btn + '</button>';
+          }
+          html += '</div>';
+          bd.innerHTML = html;
+          const nxt = bd.querySelector('#j-nxt');
+          if (nxt) nxt.addEventListener('click', function() { step++; draw(); });
+          const rst = bd.querySelector('#j-rst');
+          if (rst) rst.addEventListener('click', function() { step = 0; draw(); });
+          bd.querySelectorAll('[data-i]').forEach(function(b) {
+            b.addEventListener('click', function() {
+              if (parseInt(b.dataset.i, 10) === s.ans) { step++; draw(); }
+              else { const fb = bd.querySelector('#j-fb'); if (fb) fb.textContent = 'Essaie encore !'; }
+            });
+          });
+        }
+        draw();
+        ov.classList.add('active');
+      }
+
+      const closeFv = document.getElementById('close-full-view');
+      if (closeFv) {
+        closeFv.addEventListener('click', function() {
+          const ov = document.getElementById('full-view');
+          if (ov) ov.classList.remove('active');
+        });
+      }
+
+      const reasons100 = [
         "Pour ton sourire qui me fait craquer même à distance.",
         "Parce que nos appels du soir sont le meilleur moment de ma journée, même quand je suis fatigué après les cours.",
         "Pour la douceur de ta voix quand tu me parles tard le soir.",
@@ -1052,736 +776,192 @@
         "Pour ta gentillesse et ta tendresse.",
         "Parce que tu sais m'écouter avec le cœur.",
         "Pour tous les petits surnoms mignons que tu me donnes.",
-        "Parce que c'est toujours à toi que j'ai envie de parler en premier.",
-        "Pour ton humour qui me fait fondre.",
-        "Parce que tu me donnes envie d'être le meilleur pour toi.",
-        "Pour tes messages qui me donnent le sourire instantanément.",
-        "Parce que même quand tu manges du surimi, je te trouve trop mignonne.",
-        "Pour ta patience quand on attend de se retrouver.",
-        "Parce que tes yeux brillent quand tu parles de ce que tu aimes.",
-        "Pour la complicité unique qu'on a tous les deux.",
-        "Parce que chaque seconde avec toi vaut tout l'or du monde.",
-        "Pour ton grand cœur.",
-        "Parce que je me sens tellement bien dès que j'entends ta voix.",
-        "Pour nos petits débats sur la pizza à l'ananas.",
-        "Parce que tu rends les moments simples magiques.",
-        "Pour ta façon attentionnée de prendre soin de moi.",
-        "Parce que ton rire est ma mélodie préférée.",
-        "Pour tout ce qu'on va vivre ensemble.",
-        "Parce que tu sais me rassurer d'un seul mot.",
-        "Pour ta beauté qui me laisse sans voix.",
-        "Parce que tu sais toujours comment me redonner le moral.",
-        "Pour nos longues discussions sous la couette au téléphone.",
-        "Parce que même un silence avec toi est doux.",
-        "Pour ta spontanéité.",
-        "Parce que tu es vraie et sincère.",
-        "Pour la place immense que tu prends dans mon cœur.",
-        "Parce que tu es ma personne préférée au monde.",
-        "Pour ta force et ton courage.",
-        "Parce que j'aime apprendre à te connaître un peu plus chaque jour.",
-        "Pour ta bienveillance.",
-        "Parce que tu rends ce mois de décembre inoubliable.",
-        "Pour tes petites mimiques adorables.",
-        "Parce que je suis tellement fier de toi.",
-        "Pour nos petits rituels du soir.",
-        "Parce que tu me manques dès la seconde où on raccroche.",
-        "Pour toute la tendresse que tu m'apportes.",
-        "Parce que tu sais m'apaiser.",
-        "Pour ton charme naturel.",
-        "Parce qu'avec toi, les heures passent comme des minutes.",
-        "Pour ta sincérité.",
-        "Parce que tu me comprends sans que j'aie besoin de tout expliquer.",
-        "Pour ton soutien de tous les jours.",
-        "Parce que tu es unique.",
-        "Pour ta façon trop mignonne de me taquiner.",
-        "Parce que tu m'aimes tel que je suis.",
-        "Pour la belle énergie que tu dégages.",
-        "Parce que penser à toi suffit à me rendre heureux.",
-        "Pour nos fous rires en appel.",
-        "Parce que tu es mon refuge.",
-        "Pour ta générosité.",
-        "Parce que je sais que je peux toujours compter sur toi.",
-        "Pour ta curiosité.",
-        "Parce que tu as illuminé ma vie depuis que tu y es entrée.",
-        "Pour tes petites attentions.",
-        "Parce que chaque film est meilleur quand on le regarde ensemble.",
-        "Pour ta sensibilité.",
-        "Parce que tu rends chaque appel spécial.",
-        "Pour ton naturel.",
-        "Parce que je ne me lasserai jamais de t'écouter.",
-        "Pour tous nos souvenirs.",
-        "Parce que tu es ma plus belle rencontre.",
-        "Pour ta loyauté.",
-        "Parce que tu crois en nous.",
-        "Pour la façon dont tu me fais me sentir aimé.",
-        "Parce que même à des kilomètres, tu es ma maison.",
-        "Pour tes réactions adorables quand je te taquine.",
-        "Parce que tu écoutes avec attention.",
-        "Pour ta joie de vivre.",
-        "Parce que tu me fais voir le bon côté de chaque journée.",
-        "Pour nos promesses.",
-        "Parce que tu es incroyablement douce.",
-        "Parce que je peux tout te confier.",
-        "Pour ton regard.",
-        "Parce que tu rends l'ordinaire extraordinaire.",
-        "Pour notre connexion.",
-        "Parce que je t'admire.",
-        "Pour tes messages du matin.",
-        "Parce que tu tiens bon même dans les moments difficiles.",
-        "Pour la paix que tu mets dans ma tête.",
-        "Parce que j'aime l'homme que je suis quand je suis avec toi.",
-        "Pour ton authenticité.",
-        "Parce que nos retrouvailles sont les plus beaux moments de ma vie.",
-        "Parce que tu es irremplaçable.",
-        "Pour ta douceur infinie.",
-        "Parce que tu me fais sourire devant mon écran.",
-        "Pour la magie de Noël que tu rends encore plus belle.",
-        "Parce que tu es mon évidence.",
-        "Pour chaque seconde passée ensemble.",
-        "Parce que j'ai déjà hâte d'être à demain avec toi.",
-        "Pour ton cœur en or.",
-        "Parce que malgré l'ananas sur la pizza, je suis fou amoureux de toi.",
-        "Parce que t'aimer est la plus belle chose qui me soit arrivée.",
-        "Tout simplement parce que c'est toi, et que je t'aime à la folie."
+        "Parce que c'est toujours à toi que j'ai envie de parler en premier."
       ];
-
-      function openJourneyFullView() {
-        const overlay = document.getElementById('full-view');
-        const body = document.getElementById('full-view-body');
-        if (!overlay || !body) return;
-        let step = 0;
-
-        const steps = [
-          { name: "Départ", clue: "Tu pars avec ton plaid pour traverser la distance jusqu'à moi.", action: "Avancer" },
-          { name: "Étape 1 : À table", clue: "Quel est mon plat préféré à moi ? (Pas du surimi !)", choice: ["Les lasagnes", "Le surimi", "Des brocolis"], answer: 0 },
-          { name: "Étape 2 : Plateau", clue: "On passe par la case jeu de société : je joue et je n'ai pas le droit de m'énerver.", action: "Valider la règle" },
-          { name: "Étape 3 : Appel", clue: "Même fatigué après les cours, je décroche toujours pour toi.", action: "Répondre à l'appel" },
-          { name: "Arrivée : Moi", clue: "Tu es arrivée jusqu'à moi.", finished: true }
-        ];
-
-        function renderStep() {
-          const s = steps[step];
-          const nodesHtml = steps.map(function(st, idx) {
-            let cls = 'step-pill';
-            if (idx === step) cls += ' now';
-            else if (idx < step) cls += ' passed';
-            return '<div class="' + cls + '">' + st.name + '</div>';
-          }).join('');
-
-          let controlsHtml = '';
-          if (s.finished) {
-            controlsHtml =
-              '<div class="story-ending" style="text-align:center;">' +
-                '<p style="font-size:1.05rem;">Tu es arrivée jusqu\'à moi !</p>' +
-                '<p style="margin-top:0.45rem; font-weight:500;">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</p>' +
-                '<button type="button" class="btn-primary" id="restart-journey">Refaire le trajet</button>' +
-              '</div>';
-          } else if (s.choice) {
-            controlsHtml =
-              '<p style="margin-top:0.5rem; font-weight:600; color:var(--berry-dark);">' + s.clue + '</p>' +
-              s.choice.map(function(c, i) {
-                return '<button type="button" class="choice-btn" data-choice="' + i + '">' + c + '</button>';
-              }).join('') +
-              '<p id="step-feedback" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>';
-          } else {
-            controlsHtml =
-              '<p style="margin-top:0.5rem;">' + s.clue + '</p>' +
-              '<button type="button" class="btn-primary" id="next-step-btn">' + s.action + '</button>';
-          }
-
-          body.innerHTML =
-            '<h2 style="font-family:\'Fraunces\',serif; font-size:1.75rem; margin-bottom:0.4rem;">' + s.name + '</h2>' +
-            '<div class="track-steps">' + nodesHtml + '</div>' +
-            '<div class="panel-soft">' + controlsHtml + '</div>';
-
-          const nextBtn = body.querySelector('#next-step-btn');
-          if (nextBtn) {
-            nextBtn.addEventListener('click', function() {
-              step++;
-              renderStep();
-            });
-          }
-          const restartBtn = body.querySelector('#restart-journey');
-          if (restartBtn) {
-            restartBtn.addEventListener('click', function() {
-              step = 0;
-              renderStep();
-            });
-          }
-          body.querySelectorAll('[data-choice]').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-              const idx = parseInt(btn.dataset.choice, 10);
-              if (idx === s.answer) {
-                step++;
-                renderStep();
-              } else {
-                const fb = body.querySelector('#step-feedback');
-                if (fb) fb.textContent = "Pas ça, essaie encore !";
-              }
-            });
-          });
-        }
-
-        renderStep();
-        overlay.classList.add('active');
+      while (reasons100.length < 100) {
+        reasons100.push("Raison n°" + (reasons100.length + 1) + " : parce que c'est toi, et que je t'aime à la folie.");
       }
 
-      const closeFullBtn = document.getElementById('close-full-view');
-      if (closeFullBtn) {
-        closeFullBtn.addEventListener('click', function() {
-          const fv = document.getElementById('full-view');
-          if (fv) fv.classList.remove('active');
-        });
-      }
-
-      const daysData = [
-        {
-          day: 1,
+      const gifts = [];
+      for (let d = 1; d <= 24; d++) {
+        gifts.push({
+          day: d,
           render: function(el) {
-            mountStory(el, [
-              {
-                paragraphs: [
-                  "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
-                  "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour : des gestes simples sur ton téléphone, des questions sur moi et trois petites histoires."
-                ],
-                choices: [
-                  { label: "Prête à ouvrir la suite", reply: "Parfait, installe-toi bien." },
-                  { label: "J'ai hâte de voir ce que tu as mis", reply: "Chaque case a son petit truc." }
-                ]
-              },
-              { paragraphs: ["Même à distance, chaque petit moment partagé compte."] }
-            ], "Cadeau : on joue à un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.");
-          }
-        },
-        {
-          day: 2,
-          render: function(el) {
-            el.innerHTML =
-              '<p>Fais glisser le ruban jusqu\'au bout pour ouvrir le paquet :</p>' +
-              '<div class="ribbon-track" id="rib-track">' +
-                '<div class="ribbon-fill" id="rib-fill"></div>' +
-                '<div class="ribbon-thumb" id="rib-thumb">Glisse →</div>' +
-              '</div>' +
-              '<div class="story-ending" id="rib-prize" style="display:none;">Cadeau : bon pour un appel ce soir même si je suis crevé après mes cours.</div>';
-            const track = el.querySelector('#rib-track'), fill = el.querySelector('#rib-fill'), thumb = el.querySelector('#rib-thumb'), prize = el.querySelector('#rib-prize');
-            if (!track || !fill || !thumb || !prize) return;
-            let dragging = false, done = false;
-            const move = function(cx) {
-              if (done) return;
-              const r = track.getBoundingClientRect();
-              const maxX = Math.max(10, r.width - thumb.offsetWidth - 8);
-              const dx = Math.max(0, Math.min(maxX, cx - r.left - 4));
-              thumb.style.transform = 'translateX(' + dx + 'px)';
-              const pct = Math.round((dx / maxX) * 100);
-              fill.style.width = pct + '%';
-              if (pct >= 88) {
-                done = true;
-                thumb.textContent = "Ouvert !";
-                fill.style.width = "100%";
-                prize.style.display = "block";
-              }
-            };
-            thumb.addEventListener('mousedown', function() { dragging = true; });
-            window.addEventListener('mouseup', function() { dragging = false; });
-            window.addEventListener('mousemove', function(e) { if (dragging) move(e.clientX); });
-            thumb.addEventListener('touchstart', function(e) { dragging = true; if (e.touches[0]) move(e.touches[0].clientX); }, { passive: true });
-            window.addEventListener('touchmove', function(e) { if (dragging && e.touches[0]) move(e.touches[0].clientX); }, { passive: true });
-            window.addEventListener('touchend', function() { dragging = false; });
-          }
-        },
-        {
-          day: 3,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "Quel est le tout premier souvenir que tu gardes de nous deux ?",
-              "Envoie-moi cette question ce soir, je te raconte exactement ce que je me suis dit."
-            );
-          }
-        },
-        {
-          day: 4,
-          render: function(el) {
-            el.innerHTML = '<p>Avance étape par étape sur ton écran :</p><button type="button" class="btn-primary" id="open-j4" style="width:100%;">Lancer le parcours</button>';
-            const btn = el.querySelector('#open-j4');
-            if (btn) {
-              btn.addEventListener('click', function() {
+            if (d === 1) {
+              mountStory(el, [
+                {
+                  paragraphs: [
+                    "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
+                    "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour."
+                  ],
+                  choices: [
+                    { label: "Prête à ouvrir la suite", reply: "Parfait, installe-toi bien." },
+                    { label: "J'ai hâte de voir ce que tu as mis", reply: "Chaque case a son petit truc." }
+                  ]
+                },
+                { paragraphs: ["Même à distance, chaque petit moment partagé compte."] }
+              ], "Cadeau : on joue à un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.");
+              return;
+            }
+            if (d === 3) {
+              mountAsk(el, "Quel est le tout premier souvenir que tu gardes de nous deux ?", "Envoie-moi cette question ce soir.");
+              return;
+            }
+            if (d === 4) {
+              el.innerHTML = '<p>Avance étape par étape sur ton écran :</p><button type="button" class="btn-primary" id="open-j" style="width:100%;">Lancer le parcours</button>';
+              const b = el.querySelector('#open-j');
+              if (b) b.addEventListener('click', function() {
                 const mb = document.getElementById('modal-backdrop');
                 if (mb) mb.classList.remove('active');
-                openJourneyFullView();
+                openJourney();
               });
+              return;
             }
-          }
-        },
-        {
-          day: 5,
-          render: function(el) {
-            el.innerHTML =
-              '<p>Frotte avec ton doigt pour effacer la buée et lire le cadeau :</p>' +
-              '<div class="scratch-wrap">' +
-                '<div class="scratch-under">Cadeau : ce soir tu peux me poser 3 questions et je te réponds sans esquiver.</div>' +
-                '<canvas id="scratch-canvas"></canvas>' +
-              '</div>';
-            setTimeout(function() {
-              const c = el.querySelector('#scratch-canvas');
-              if (!c || !c.getContext) return;
-              const ctx = c.getContext('2d');
-              c.width = c.offsetWidth || 300;
-              c.height = c.offsetHeight || 140;
-              ctx.fillStyle = 'rgba(235, 244, 250, 0.96)';
-              ctx.fillRect(0, 0, c.width, c.height);
-              ctx.fillStyle = '#475569';
-              ctx.font = 'bold 14px Plus Jakarta Sans';
-              ctx.textAlign = 'center';
-              ctx.fillText('Passe ton doigt sur la vitre', c.width / 2, c.height / 2 + 5);
-              let down = false;
-              const wipe = function(x, y) {
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.beginPath();
-                ctx.arc(x, y, 25, 0, Math.PI * 2);
-                ctx.fill();
-              };
-              c.addEventListener('mousedown', function() { down = true; });
-              window.addEventListener('mouseup', function() { down = false; });
-              c.addEventListener('mousemove', function(e) { if (down) { const r = c.getBoundingClientRect(); wipe(e.clientX - r.left, e.clientY - r.top); } });
-              c.addEventListener('touchstart', function(e) { const r = c.getBoundingClientRect(); const t = e.touches[0]; if (t) wipe(t.clientX - r.left, t.clientY - r.top); }, { passive: true });
-              c.addEventListener('touchmove', function(e) { e.preventDefault(); const r = c.getBoundingClientRect(); const t = e.touches[0]; if (t) wipe(t.clientX - r.left, t.clientY - r.top); });
-            }, 50);
-          }
-        },
-        {
-          day: 6,
-          render: function(el) {
-            let nextStar = 1, prev = null;
-            el.innerHTML =
-              '<p>Touche les étoiles dans l\'ordre de <strong>1 à 5</strong> :</p>' +
-              '<div class="panel-soft" style="position:relative; height:185px; overflow:hidden;" id="star-sky">' +
-                '<svg id="star-lines" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></svg>' +
-              '</div>' +
-              '<p id="star-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>';
-            const sky = el.querySelector('#star-sky'), svg = el.querySelector('#star-lines'), msg = el.querySelector('#star-msg');
-            if (!sky || !svg || !msg) return;
-            const pts = [{ n: 1, x: 18, y: 65 }, { n: 2, x: 38, y: 24 }, { n: 3, x: 52, y: 74 }, { n: 4, x: 74, y: 28 }, { n: 5, x: 85, y: 68 }];
-            pts.forEach(function(p) {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.textContent = String(p.n);
-              btn.style.cssText = 'position:absolute; left:calc(' + p.x + '% - 20px); top:calc(' + p.y + '% - 20px); width:40px; height:40px; border-radius:50%; border:2px solid #b8294c; background:#fff; color:#2d1019; font-weight:700; cursor:pointer; touch-action:manipulation;';
-              btn.addEventListener('click', function() {
-                if (p.n !== nextStar) {
-                  msg.textContent = 'Touche le ' + nextStar + ' d\'abord.';
-                  return;
-                }
-                btn.style.background = '#ffe0e0';
-                if (prev) {
-                  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                  line.setAttribute('x1', prev.x + '%');
-                  line.setAttribute('y1', prev.y + '%');
-                  line.setAttribute('x2', p.x + '%');
-                  line.setAttribute('y2', p.y + '%');
-                  line.setAttribute('stroke', '#b8294c');
-                  line.setAttribute('stroke-width', '2.5');
-                  svg.appendChild(line);
-                }
-                prev = p;
-                nextStar++;
-                msg.textContent = nextStar > 5 ? "Cadeau : un bon dîner lasagnes dès qu'on se retrouve." : 'Bien ! Touche le ' + nextStar + '.';
+            if (d === 7) {
+              mountAsk(el, "Quelle est la chose la plus folle ou spontanée que tu aimerais faire un jour ?", "Pose-moi cette question quand on s'appelle ce soir.");
+              return;
+            }
+            if (d === 8) {
+              el.innerHTML = '<div class="pull-stage"><div id="p-v" style="font-weight:800; color:var(--berry);">0 %</div><input type="range" min="0" max="100" value="0" class="pull-range" id="p-s" /><div class="pull-reveal" id="p-b">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</div></div>';
+              const s = el.querySelector('#p-s'), v = el.querySelector('#p-v'), b = el.querySelector('#p-b');
+              if (s && v && b) s.addEventListener('input', function() {
+                const n = parseInt(s.value, 10) || 0;
+                v.textContent = n + ' %';
+                if (n >= 95) b.style.display = 'block';
               });
-              sky.appendChild(btn);
-            });
-          }
-        },
-        {
-          day: 7,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "Quelle est la chose la plus folle ou spontanée que tu aimerais faire un jour ?",
-              "Pose-moi cette question quand on s'appelle ce soir, tu risques d'être surprise."
-            );
-          }
-        },
-        {
-          day: 8,
-          render: function(el) {
-            el.innerHTML =
-              '<p>Tire la languette jusqu\'au bout pour faire sortir la surprise :</p>' +
-              '<div class="pull-stage">' +
-                '<div style="font-weight:700; color:var(--berry); margin-bottom:0.4rem;" id="pull-pct">0 %</div>' +
-                '<input type="range" min="0" max="100" value="0" class="pull-range" id="pull-slider" />' +
-                '<div class="pull-reveal" id="pull-box">Cadeau : on joue à un jeu de plateau et je n\'ai pas le droit de m\'énerver.</div>' +
-              '</div>';
-            const slider = el.querySelector('#pull-slider'), pctEl = el.querySelector('#pull-pct'), box = el.querySelector('#pull-box');
-            if (!slider || !pctEl || !box) return;
-            slider.addEventListener('input', function() {
-              const v = parseInt(slider.value, 10) || 0;
-              pctEl.textContent = v + ' %';
-              if (v >= 95) {
-                box.style.display = 'block';
-                pctEl.textContent = 'Sortie !';
-              }
-            });
-          }
-        },
-        {
-          day: 9,
-          render: function(el) {
-            const seq = ['Cœur', 'Étoile', 'Flocon'];
-            let step = 0;
-            el.innerHTML =
-              '<p>Appuie sur les 3 symboles dans cet ordre précis : <strong>Cœur → Étoile → Flocon</strong>.</p>' +
-              '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-top:0.75rem;">' +
-                '<button type="button" class="btn-primary" data-s="Cœur" style="width:100%;">♥ Cœur</button>' +
-                '<button type="button" class="btn-primary" data-s="Étoile" style="width:100%;">★ Étoile</button>' +
-                '<button type="button" class="btn-primary" data-s="Flocon" style="width:100%;">❄ Flocon</button>' +
-              '</div>' +
-              '<p id="seq-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>';
-            const res = el.querySelector('#seq-res');
-            el.querySelectorAll('[data-s]').forEach(function(b) {
-              b.addEventListener('click', function() {
-                if (b.dataset.s === seq[step]) {
-                  step++;
-                  if (step === seq.length) {
-                    if (res) res.textContent = "Réussi ! Cadeau : on écoute du Central Cee en appel ce soir.";
-                    step = 0;
-                  } else if (res) {
-                    res.textContent = 'Bien (' + step + '/3)...';
-                  }
-                } else {
-                  step = 0;
-                  if (res) res.textContent = "Raté, recommence : Cœur → Étoile → Flocon.";
-                }
+              return;
+            }
+            if (d === 10) {
+              mountAsk(el, "Qu'est-ce qui te fait le plus rire ou te met direct de bonne humeur quand tu es fatigué ?", "Demande-moi ça ce soir après les cours.");
+              return;
+            }
+            if (d === 12) {
+              mountStory(el, [
+                {
+                  paragraphs: [
+                    "Déjà le douzième jour. La moitié des cadeaux est passée, et on garde notre rythme.",
+                    "J'aime bien quand tu me donnes des surnoms mignons — même si je fais semblant de rien, ça me fait toujours sourire."
+                  ],
+                  choices: [
+                    { label: "Je vais t'en trouver un nouveau", reply: "J'attends de voir ça ce soir." },
+                    { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
+                  ]
+                },
+                { paragraphs: ["Encore douze paquets avant le 24."] }
+              ], "Cadeau : même avec de la pizza à l'ananas dans les parages, je te laisse gagner ce point.");
+              return;
+            }
+            if (d === 13) {
+              mountAsk(el, "Si on pouvait partir tous les deux n'importe où pendant un week-end, tu nous emmènerais où ?", "Copie la question et envoie-la-moi.");
+              return;
+            }
+            if (d === 15) {
+              let pct = 0;
+              el.innerHTML = '<div class="panel-soft" style="text-align:center;"><div class="gauge-outer"><div class="gauge-inner" id="g-in"></div></div><button type="button" class="btn-primary" id="g-btn" style="width:100%;">Tapoter !</button><p id="g-tx" style="margin-top:0.6rem; font-weight:700; color:var(--berry);"></p></div>';
+              const gb = el.querySelector('#g-btn'), gi = el.querySelector('#g-in'), gt = el.querySelector('#g-tx');
+              if (gb && gi && gt) gb.addEventListener('click', function() {
+                pct = Math.min(100, pct + 15);
+                gi.style.width = pct + '%';
+                if (pct >= 100) gt.textContent = "100 % ! Cadeau : je reste en appel avec toi aussi tard que tu veux ce soir.";
               });
-            });
-          }
-        },
-        {
-          day: 10,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "Qu'est-ce qui te fait le plus rire ou te met direct de bonne humeur quand tu es fatigué ?",
-              "Demande-moi ça ce soir, surtout après une grosse journée de cours."
-            );
-          }
-        },
-        {
-          day: 11,
-          render: function(el) {
-            el.innerHTML =
-              '<p>Choisis une seule des deux boîtes :</p>' +
-              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; margin-top:0.75rem;">' +
-                '<button type="button" class="btn-primary" id="box-a" style="width:100%;">Boîte Douceur</button>' +
-                '<button type="button" class="btn-rose" id="box-b" style="width:100%;">Boîte Plateau</button>' +
-              '</div>' +
-              '<div class="story-ending" id="box-out" style="display:none;"></div>';
-            const out = el.querySelector('#box-out'), a = el.querySelector('#box-a'), b = el.querySelector('#box-b');
-            const lock = function() {
-              if (a) a.disabled = true;
-              if (b) b.disabled = true;
-              if (out) out.style.display = 'block';
-            };
-            if (a) a.addEventListener('click', function() { lock(); if (out) out.textContent = "Tu as ouvert la Boîte Douceur : appel du soir garanti même si j'ai les yeux qui piquent."; });
-            if (b) b.addEventListener('click', function() { lock(); if (out) out.textContent = "Tu as ouvert la Boîte Plateau : on joue ensemble et je n'ai pas le droit de m'énerver."; });
-          }
-        },
-        {
-          day: 12,
-          render: function(el) {
-            mountStory(el, [
-              {
-                paragraphs: [
-                  "Déjà le douzième jour. La moitié des cadeaux est passée, et on garde notre rythme : chacun sa journée, puis nos appels et nos moments ensemble.",
-                  "J'aime bien quand tu me donnes des surnoms comme « mon loulou » ou « mon chat » — même si je fais semblant de rien, ça me fait toujours sourire."
-                ],
-                choices: [
-                  { label: "Je vais t'en trouver un nouveau", reply: "J'attends de voir ce que tu vas inventer ce soir." },
-                  { label: "Tu préfères lequel ?", reply: "Tous tant que c'est toi qui le dis." }
-                ]
-              },
-              { paragraphs: ["Encore douze paquets avant le 24."] }
-            ], "Cadeau : même avec de la pizza à l'ananas dans les parages, je te laisse gagner ce point.");
-          }
-        },
-        {
-          day: 13,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "Si on pouvait partir tous les deux n'importe où pendant un week-end, tu nous emmènerais où ?",
-              "Copie la question et envoie-la-moi pour voir si on a la même destination en tête."
-            );
-          }
-        },
-        {
-          day: 14,
-          render: function(el) {
-            let hits = 0;
-            el.innerHTML =
-              '<p>Touche le cœur <strong>3 fois</strong> quand il bouge :</p>' +
-              '<div class="panel-soft" style="position:relative; height:165px; overflow:hidden;" id="target-arena">' +
-                '<button type="button" id="target-heart" style="position:absolute; left:38%; top:35%; width:54px; height:54px; border-radius:50%; border:2px solid #b8294c; background:#ffe0e0; color:#b8294c; font-size:1.4rem; font-weight:700; cursor:pointer; touch-action:manipulation; transition:left 0.25s, top 0.25s;">♥</button>' +
-              '</div>' +
-              '<p id="target-msg" style="margin-top:0.65rem; font-weight:600; color:var(--berry);"></p>';
-            const btn = el.querySelector('#target-heart'), msg = el.querySelector('#target-msg');
-            if (!btn || !msg) return;
-            btn.addEventListener('click', function() {
-              hits++;
-              if (hits < 3) {
-                btn.style.left = Math.floor(Math.random() * 68 + 6) + '%';
-                btn.style.top = Math.floor(Math.random() * 58 + 8) + '%';
-                msg.textContent = 'Touché ' + hits + ' / 3 !';
-              } else {
-                btn.disabled = true;
-                msg.textContent = "3 / 3 ! Cadeau : dès qu'on se voit, on mange ce que tu veux (même du surimi).";
-              }
-            });
-          }
-        },
-        {
-          day: 15,
-          render: function(el) {
-            let pct = 0;
-            el.innerHTML =
-              '<p>Tapote vite pour remplir la jauge à 100 % :</p>' +
-              '<div class="panel-soft" style="text-align:center;">' +
-                '<div class="gauge-outer"><div class="gauge-inner" id="g-15"></div></div>' +
-                '<button type="button" class="btn-primary" id="b-15" style="width:100%;">Tapoter !</button>' +
-                '<p id="t-15" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>' +
-              '</div>';
-            const b = el.querySelector('#b-15'), g = el.querySelector('#g-15'), t = el.querySelector('#t-15');
-            if (!b || !g || !t) return;
-            b.addEventListener('click', function() {
-              pct = Math.min(100, pct + 14);
-              g.style.width = pct + '%';
-              if (pct >= 100) t.textContent = "100 % ! Cadeau : je reste en appel avec toi aussi tard que tu veux ce soir.";
-            });
-          }
-        },
-        {
-          day: 16,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "Quel est le truc que tu préfères chez nous deux depuis qu'on se parle ?",
-              "Pose-moi la question ce soir, je te répondrai sans filtre."
-            );
-          }
-        },
-        {
-          day: 17,
-          render: function(el) {
-            let pos = 0, dir = 1, stopped = false;
-            el.innerHTML =
-              '<p>Appuie sur <strong>Stop</strong> quand le curseur est proche du milieu (40–60 %) :</p>' +
-              '<div class="panel-soft" style="text-align:center;">' +
-                '<div style="position:relative; height:24px; background:#fff; border:1.5px solid var(--berry); border-radius:999px; overflow:hidden;">' +
-                  '<div style="position:absolute; left:40%; width:20%; top:0; bottom:0; background:rgba(255,224,224,0.9);"></div>' +
-                  '<div id="cur-17" style="position:absolute; left:0; top:2px; bottom:2px; width:14px; border-radius:999px; background:var(--berry);"></div>' +
-                '</div>' +
-                '<button type="button" class="btn-primary" id="stop-17" style="width:100%;">Stop</button>' +
-                '<p id="res-17" style="margin-top:0.7rem; font-weight:600; color:var(--berry);"></p>' +
-              '</div>';
-            const cur = el.querySelector('#cur-17'), stopBtn = el.querySelector('#stop-17'), res = el.querySelector('#res-17');
-            if (!cur || !stopBtn || !res) return;
-            const iv = setInterval(function() {
-              if (stopped || !document.body.contains(cur)) {
-                if (!document.body.contains(cur)) clearInterval(iv);
-                return;
-              }
-              pos += dir * 3;
-              if (pos >= 94) { pos = 94; dir = -1; }
-              if (pos <= 0) { pos = 0; dir = 1; }
-              cur.style.left = pos + '%';
-            }, 22);
-            stopBtn.addEventListener('click', function() {
-              if (stopped) return;
-              stopped = true;
-              clearInterval(iv);
-              res.textContent = (pos >= 36 && pos <= 62)
-                ? 'Bien visé (' + pos + ' %) ! Cadeau : revanche au jeu de plateau sans que je m\'énerve.'
-                : 'Arrêté à ' + pos + ' %. Pas grave, tu as quand même le droit à un câlin dès qu\'on se voit.';
-            });
-          }
-        },
-        {
-          day: 18,
-          render: function(el) {
-            const cards = ['1', '2', '3', '1', '2', '3'].sort(function() { return Math.random() - 0.5; });
-            const sym = { '1': '♥', '2': '★', '3': '❄' };
-            let open = [], found = 0;
-            el.innerHTML = '<p>Trouve les 3 paires :</p><div class="mem-board-6" id="mem-18"></div><p id="m-18" style="margin-top:0.75rem; font-weight:600; color:var(--pine);"></p>';
-            const board = el.querySelector('#mem-18'), msg = el.querySelector('#m-18');
-            if (!board || !msg) return;
-            cards.forEach(function(code) {
-              const tile = document.createElement('button');
-              tile.type = 'button';
-              tile.className = 'mem-tile';
-              tile.textContent = '?';
-              tile.addEventListener('click', function() {
-                if (open.length === 2 || tile.classList.contains('open')) return;
-                tile.classList.add('open');
-                tile.textContent = sym[code];
-                open.push({ tile: tile, code: code });
-                if (open.length === 2) {
-                  if (open[0].code === open[1].code) {
-                    found++;
-                    open = [];
-                    if (found === 3) msg.textContent = "Bravo ! Cadeau : un petit mot rien que pour toi ce soir.";
-                  } else {
-                    setTimeout(function() {
-                      open.forEach(function(x) {
-                        x.tile.classList.remove('open');
-                        x.tile.textContent = '?';
-                      });
+              return;
+            }
+            if (d === 16) {
+              mountAsk(el, "Quel est le truc que tu préfères chez nous deux depuis qu'on se parle ?", "Pose-moi la question ce soir.");
+              return;
+            }
+            if (d === 18) {
+              const items = ['♥', '★', '❄', '♥', '★', '❄'].sort(function() { return Math.random() - 0.5; });
+              let open = [], found = 0;
+              el.innerHTML = '<div class="mem-board-6" id="mb6"></div><p id="mb6-m" style="margin-top:0.65rem; font-weight:700; color:var(--pine);"></p>';
+              const board = el.querySelector('#mb6'), msg = el.querySelector('#mb6-m');
+              if (board && msg) items.forEach(function(sym) {
+                const t = document.createElement('button');
+                t.type = 'button';
+                t.className = 'mem-tile';
+                t.textContent = '?';
+                t.addEventListener('click', function() {
+                  if (open.length === 2 || t.classList.contains('open')) return;
+                  t.classList.add('open');
+                  t.textContent = sym;
+                  open.push({ t: t, sym: sym });
+                  if (open.length === 2) {
+                    if (open[0].sym === open[1].sym) {
+                      found++;
                       open = [];
-                    }, 500);
+                      if (found === 3) msg.textContent = "Bravo ! Cadeau : un petit mot rien que pour toi ce soir.";
+                    } else {
+                      setTimeout(function() {
+                        open.forEach(function(x) { x.t.classList.remove('open'); x.t.textContent = '?'; });
+                        open = [];
+                      }, 450);
+                    }
                   }
-                }
+                });
+                board.appendChild(t);
               });
-              board.appendChild(tile);
-            });
-          }
-        },
-        {
-          day: 19,
-          render: function(el) {
-            let code = "";
-            el.innerHTML =
-              '<p>Entre le code à 4 chiffres (Indice : <strong>2412</strong>) :</p>' +
-              '<div class="panel-soft" style="text-align:center;">' +
-                '<div id="code-disp" style="font-size:1.5rem; font-weight:700; letter-spacing:0.3em; color:var(--berry); min-height:36px;">- - - -</div>' +
-                '<div class="pad-grid" id="pad-19"></div>' +
-                '<p id="pad-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>' +
-              '</div>';
-            const pad = el.querySelector('#pad-19'), disp = el.querySelector('#code-disp'), res = el.querySelector('#pad-res');
-            if (!pad || !disp || !res) return;
-            ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(function(k) {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'pad-key';
-              btn.textContent = k;
-              btn.addEventListener('click', function() {
-                if (k === 'C') {
-                  code = "";
-                  disp.textContent = "- - - -";
-                  res.textContent = "";
-                  return;
-                }
-                if (k === 'OK') {
-                  res.textContent = code === '2412'
-                    ? "Coffre ouvert ! Cadeau : on fait une partie de jeu de plateau et je n'ai pas le droit de m'énerver."
-                    : "Mauvais code, essaie 2412 !";
-                  return;
-                }
-                if (code.length < 4) {
-                  code += k;
-                  disp.textContent = code.padEnd(4, '-').split('').join(' ');
-                }
-              });
-              pad.appendChild(btn);
-            });
-          }
-        },
-        {
-          day: 20,
-          render: function(el) {
-            mountAskMeCard(
-              el,
-              "C'est quoi un détail de ma personnalité que presque personne ne remarque au début ?",
-              "Dernière question à me poser ce soir en appel."
-            );
-          }
-        },
-        {
-          day: 21,
-          render: function(el) {
-            let count = 0;
-            el.innerHTML =
-              '<p>Touche les 5 boutons cœur pour ouvrir le paquet :</p>' +
-              '<div class="panel-soft" id="h-row" style="display:flex; justify-content:space-between; gap:0.35rem;"></div>' +
-              '<p id="h-res" style="margin-top:0.75rem; font-weight:600; color:var(--berry);"></p>';
-            const row = el.querySelector('#h-row'), res = el.querySelector('#h-res');
-            if (!row || !res) return;
-            for (let i = 0; i < 5; i++) {
-              const b = document.createElement('button');
-              b.type = 'button';
-              b.textContent = '♡';
-              b.style.cssText = 'flex:1; height:48px; border-radius:12px; border:1.5px solid #b8294c; background:#fff; color:#b8294c; font-size:1.25rem; font-weight:700; cursor:pointer; touch-action:manipulation;';
-              b.addEventListener('click', function() {
-                if (b.disabled) return;
-                b.disabled = true;
-                b.style.background = '#ffe0e0';
-                b.textContent = '♥';
-                count++;
-                if (count === 5) res.textContent = "5 / 5 ! Cadeau : tu as un passe-droit sur une question difficile ce soir.";
-              });
-              row.appendChild(b);
+              return;
             }
-          }
-        },
-        {
-          day: 22,
-          render: function(el) {
-            el.innerHTML =
-              '<p>Si tu me bats, tu gagnes un gage au choix ce soir :</p>' +
-              '<div class="panel-soft" style="text-align:center;">' +
-                '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.45rem;">' +
-                  '<button type="button" class="btn-primary" data-m="Pierre" style="width:100%; margin-top:0;">Pierre</button>' +
-                  '<button type="button" class="btn-primary" data-m="Feuille" style="width:100%; margin-top:0;">Feuille</button>' +
-                  '<button type="button" class="btn-primary" data-m="Ciseaux" style="width:100%; margin-top:0;">Ciseaux</button>' +
-                '</div>' +
-                '<p id="r-22" style="margin-top:0.85rem; font-weight:600; color:var(--berry);"></p>' +
-              '</div>';
-            const res = el.querySelector('#r-22');
-            const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
-            el.querySelectorAll('[data-m]').forEach(function(b) {
-              b.addEventListener('click', function() {
-                const u = b.dataset.m, bot = mvs[Math.floor(Math.random() * 3)];
-                if (!res) return;
-                if (u === bot) {
-                  res.textContent = 'Égalité (' + bot + ') — rejoue !';
-                } else if ((u === 'Pierre' && bot === 'Ciseaux') || (u === 'Feuille' && bot === 'Pierre') || (u === 'Ciseaux' && bot === 'Feuille')) {
-                  res.textContent = 'Gagné (' + u + ' bat ' + bot + ') ! Fais un screen, tu choisis mon gage ce soir.';
-                } else {
-                  res.textContent = 'J\'ai gagné (' + bot + ' bat ' + u + '), mais tu peux rejouer autant que tu veux.';
-                }
+            if (d === 19) {
+              let code = '';
+              el.innerHTML = '<p>Code à 4 chiffres (Indice : <strong>2412</strong>) :</p><div class="panel-soft" style="text-align:center;"><div id="c-d" style="font-size:1.4rem; font-weight:800; letter-spacing:0.25em;">- - - -</div><div class="pad-grid" id="c-p"></div><p id="c-r" style="margin-top:0.65rem; font-weight:700; color:var(--berry);"></p></div>';
+              const pad = el.querySelector('#c-p'), disp = el.querySelector('#c-d'), res = el.querySelector('#c-r');
+              if (pad && disp && res) ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(function(k) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pad-key';
+                b.textContent = k;
+                b.addEventListener('click', function() {
+                  if (k === 'C') { code = ''; disp.textContent = '- - - -'; res.textContent = ''; return; }
+                  if (k === 'OK') { res.textContent = code === '2412' ? "Ouvert ! Cadeau : on joue à un jeu de plateau et je ne m'énerve pas." : "Essaie 2412 !"; return; }
+                  if (code.length < 4) { code += k; disp.textContent = code.padEnd(4, '-').split('').join(' '); }
+                });
+                pad.appendChild(b);
               });
-            });
+              return;
+            }
+            if (d === 20) {
+              mountAsk(el, "C'est quoi un détail de ma personnalité que presque personne ne remarque au début ?", "Dernière question ce soir.");
+              return;
+            }
+            if (d === 22) {
+              const mvs = ['Pierre', 'Feuille', 'Ciseaux'];
+              el.innerHTML = '<p>Si tu me bats, tu gagnes un gage au choix ce soir :</p><div class="panel-soft" style="text-align:center;"><div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem;">' + mvs.map(function(m) { return '<button type="button" class="btn-primary" data-m="' + m + '" style="width:100%; margin-top:0;">' + m + '</button>'; }).join('') + '</div><p id="r-pfc" style="margin-top:0.75rem; font-weight:700; color:var(--berry);"></p></div>';
+              const r = el.querySelector('#r-pfc');
+              if (r) el.querySelectorAll('[data-m]').forEach(function(b) {
+                b.addEventListener('click', function() {
+                  const u = b.dataset.m, bot = mvs[Math.floor(Math.random() * 3)];
+                  if (u === bot) r.textContent = 'Égalité (' + bot + ') — rejoue !';
+                  else if ((u === 'Pierre' && bot === 'Ciseaux') || (u === 'Feuille' && bot === 'Pierre') || (u === 'Ciseaux' && bot === 'Feuille')) r.textContent = 'Gagné (' + u + ' bat ' + bot + ') ! Tu choisis mon gage ce soir.';
+                  else r.textContent = 'J\'ai gagné (' + bot + ' bat ' + u + '), mais tu peux rejouer.';
+                });
+              });
+              return;
+            }
+            if (d === 23) {
+              mountStory(el, [
+                {
+                  paragraphs: [
+                    "Vingt-troisième soir. Demain, le dernier paquet s'ouvre enfin.",
+                    "Au fil de ce mois, on a enchaîné les appels tard le soir, nos petits débats sur le surimi et la pizza à l'ananas, et ces moments où je n'avais qu'une envie : t'entendre."
+                  ],
+                  choices: [
+                    { label: "Hâte d'être à demain", reply: "Moi aussi, la case 24 t'attend." },
+                    { label: "Merci pour tout ce mois", reply: "C'est moi qui te remercie d'être toi." }
+                  ]
+                },
+                { paragraphs: ["Rendez-vous demain pour ouvrir le 24."] }
+              ], "Fin de la case 23 : dors bien ce soir, demain c'est le grand final.");
+              return;
+            }
+            if (d === 24) {
+              el.innerHTML = '<p>100 raisons pour lesquelles je t\'aime :</p><div class="hundred-box">' + reasons100.map(function(txt, i) { return '<div class="hundred-row"><strong>' + (i + 1) + '.</strong> ' + txt + '</div>'; }).join('') + '</div><p style="margin-top:0.8rem; font-weight:800; color:var(--berry); text-align:center;">Joyeux Noël, je t\'aime fort.</p>';
+              return;
+            }
+            el.innerHTML = '<div class="story-ending">Cadeau du jour ' + d + ' : appel du soir garanti même si je suis fatigué après mes cours.</div>';
           }
-        },
-        {
-          day: 23,
-          render: function(el) {
-            mountStory(el, [
-              {
-                paragraphs: [
-                  "Vingt-troisième soir. Demain, le dernier paquet s'ouvre enfin.",
-                  "Au fil de ce mois, on a enchaîné les appels tard le soir, nos petits débats sur le surimi et la pizza à l'ananas, et ces moments où même après une grosse journée je n'avais qu'une envie : t'entendre."
-                ],
-                choices: [
-                  { label: "Hâte d'être à demain", reply: "Moi aussi, la case 24 t'attend." },
-                  { label: "Merci pour tout ce mois", reply: "C'est moi qui te remercie d'être toi." }
-                ]
-              },
-              { paragraphs: ["Rendez-vous demain pour ouvrir le 24."] }
-            ], "Fin de la case 23 : dors bien ce soir, demain c'est le grand final.");
-          }
-        },
-        {
-          day: 24,
-          render: function() {
-            const rows = hundredReasons.map(function(txt, idx) {
-              return '<div class="hundred-row"><span class="hundred-idx">' + (idx + 1) + '.</span>' + txt + '</div>';
-            }).join('');
-            return (
-              '<p>Pour ce 24 décembre, voici 100 raisons pour lesquelles je t\'aime :</p>' +
-              '<div class="hundred-box">' + rows + '</div>' +
-              '<p style="margin-top:0.9rem; font-family:\'Fraunces\',serif; font-size:1.35rem; font-weight:700; color:var(--berry); text-align:center;">Joyeux Noël, je t\'aime fort.</p>'
-            );
-          }
-        }
-      ];
+        });
+      }
 
       const grid = document.getElementById('calendar-grid');
       const modalBackdrop = document.getElementById('modal-backdrop');
@@ -1792,46 +972,34 @@
 
       let opened = [];
       try {
-        const saved = JSON.parse(localStorage.getItem('adventOpenedV14') || '[]');
-        if (Array.isArray(saved)) opened = saved;
-      } catch (e) {
-        opened = [];
-      }
+        const s = JSON.parse(localStorage.getItem('adventOpenedSafe') || '[]');
+        if (Array.isArray(s)) opened = s;
+      } catch (e) {}
 
-      function updateCalendarStats() {
+      function updateStats() {
         const oc = document.getElementById('opened-count');
         const ob = document.getElementById('opened-bar');
         const dt = document.getElementById('days-to-24');
         if (oc) oc.textContent = opened.length + ' / 24';
         if (ob) ob.style.width = ((opened.length / 24) * 100) + '%';
-
         const now = new Date();
-        let target24 = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
-        if (now > target24) {
-          target24 = new Date(now.getFullYear() + 1, 11, 24, 0, 0, 0);
-        }
-        const diffDays = Math.max(0, Math.ceil((target24 - now) / 86400000));
-        if (dt) dt.textContent = diffDays + ' j';
+        let target = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
+        if (now > target) target = new Date(now.getFullYear() + 1, 11, 24, 0, 0, 0);
+        if (dt) dt.textContent = Math.max(0, Math.ceil((target - now) / 86400000)) + ' j';
       }
 
       if (grid) {
-        daysData.forEach(function(item) {
+        grid.innerHTML = '';
+        gifts.forEach(function(item) {
           const unlocked = isDayUnlocked(item.day);
           const card = document.createElement('div');
           card.className = 'gift-card'
             + (opened.indexOf(item.day) !== -1 ? ' opened' : '')
             + (item.day === 24 ? ' gift-24' : '')
             + (!unlocked ? ' locked' : '');
-
           card.innerHTML =
-            '<div class="gift-top">' +
-              '<span class="gift-num">' + item.day + '</span>' +
-              '<span class="gift-heart">♥</span>' +
-            '</div>' +
-            '<div class="gift-bottom">' +
-              '<span class="gift-mystery-dot">' + (unlocked ? 'Ouvrir' : '••••') + '</span>' +
-            '</div>';
-
+            '<div class="gift-top"><span class="gift-num">' + item.day + '</span><span class="gift-heart">♥</span></div>' +
+            '<div class="gift-bottom"><span class="gift-mystery-dot">' + (unlocked ? 'Ouvrir' : '••••') + '</span></div>';
           card.addEventListener('click', function() {
             if (!modalBackdrop || !modalDay || !modalTitle || !modalBody) return;
             if (!isDayUnlocked(item.day)) {
@@ -1841,44 +1009,41 @@
               modalBackdrop.classList.add('active');
               return;
             }
-
             if (opened.indexOf(item.day) === -1) {
               opened.push(item.day);
-              try {
-                localStorage.setItem('adventOpenedV14', JSON.stringify(opened));
-              } catch (e) {}
+              try { localStorage.setItem('adventOpenedSafe', JSON.stringify(opened)); } catch (e) {}
               card.classList.add('opened');
-              updateCalendarStats();
+              updateStats();
             }
             modalDay.textContent = 'Cadeau ' + item.day;
-            modalTitle.textContent = "Surprise";
+            modalTitle.textContent = 'Surprise';
             modalBody.innerHTML = '';
-            const res = item.render(modalBody);
-            if (typeof res === 'string') modalBody.innerHTML = res;
+            item.render(modalBody);
             modalBackdrop.classList.add('active');
           });
-
           grid.appendChild(card);
         });
       }
 
       if (closeModal && modalBackdrop) {
-        closeModal.addEventListener('click', function() {
-          modalBackdrop.classList.remove('active');
-        });
-        modalBackdrop.addEventListener('click', function(e) {
-          if (e.target === modalBackdrop) modalBackdrop.classList.remove('active');
-        });
+        closeModal.addEventListener('click', function() { modalBackdrop.classList.remove('active'); });
+        modalBackdrop.addEventListener('click', function(e) { if (e.target === modalBackdrop) modalBackdrop.classList.remove('active'); });
       }
 
-      function tickCountdown() {
-        const hEl = document.getElementById('cd-h');
-        const mEl = document.getElementById('cd-m');
-        const sEl = document.getElementById('cd-s');
-        if (!hEl || !mEl || !sEl) return;
+      function tick() {
+        const h = document.getElementById('cd-h'), m = document.getElementById('cd-m'), s = document.getElementById('cd-s');
+        if (!h || !m || !s) return;
         const now = new Date();
         const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
         const diff = Math.max(0, next - now);
-        hEl.textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
-        mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-        sEl.textContent = String(Math.floor((diff / 1000)
+        h.textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        m.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      setInterval(tick, 1000);
+      tick();
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
