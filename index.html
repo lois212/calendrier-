@@ -6,17 +6,18 @@
   <title>24 Cadeaux d'Hiver</title>
   <style>
     :root {
-      --bg-top: #2f111c;
-      --bg-mid: #471929;
-      --bg-bot: #1c0910;
-      --cream: #fff7f5;
-      --blush: #ffe0e0;
-      --rose-soft: #f9c5d1;
-      --ink: #2d1019;
-      --ink-muted: #784857;
+      --bg-top: #2b0f19;
+      --bg-mid: #451727;
+      --bg-bot: #19070e;
+      --cream: #fff8f6;
+      --blush: #ffe1e4;
+      --rose-soft: #f6c2ce;
+      --ink: #2c0f18;
+      --ink-muted: #764453;
       --berry: #b8294c;
-      --berry-dark: #871934;
+      --berry-dark: #841732;
       --gold: #e6b86a;
+      --gold-soft: rgba(230, 184, 106, 0.45);
       --pine: #2c5e4b;
     }
 
@@ -29,7 +30,10 @@
 
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 225, 228, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 16%, rgba(230, 184, 106, 0.13), transparent 38%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
       color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
@@ -39,23 +43,23 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 1.2rem 1.05rem 0;
+      padding: 1.35rem 1.05rem 0;
     }
 
     header {
       text-align: center;
-      margin-bottom: 1.8rem;
+      margin-bottom: 2rem;
     }
 
     .music-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(255, 247, 245, 0.12);
-      border: 1px solid rgba(255, 224, 224, 0.35);
+      background: rgba(255, 248, 246, 0.1);
+      border: 1px solid rgba(255, 225, 228, 0.35);
       border-radius: 999px;
       padding: 0.35rem 0.9rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
       font-size: 0.82rem;
       color: var(--blush);
     }
@@ -72,18 +76,19 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 3.3rem);
+      font-size: clamp(2.05rem, 6vw, 3.4rem);
       font-weight: 800;
       color: var(--cream);
       line-height: 1.12;
       margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
     }
 
     .subtitle {
       color: var(--blush);
       max-width: 520px;
-      margin: 0 auto 1.35rem;
-      font-size: 0.94rem;
+      margin: 0 auto 1.4rem;
+      font-size: 0.95rem;
     }
 
     .calendar-widgets {
@@ -97,18 +102,19 @@
       background: var(--cream);
       color: var(--ink);
       border-radius: 18px;
-      padding: 0.8rem 1.3rem;
+      padding: 0.82rem 1.35rem;
       border: 2px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 150px;
+      min-width: 152px;
     }
 
     .widget-label {
       font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       font-weight: 700;
       color: var(--berry);
       margin-bottom: 0.25rem;
@@ -128,7 +134,7 @@
     }
 
     .digit-val {
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.05;
@@ -145,7 +151,7 @@
       background: #f3dce2;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.4rem;
+      margin-top: 0.42rem;
     }
 
     .progress-fill {
@@ -158,7 +164,7 @@
     #calendar-grid.grid {
       display: grid !important;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.1rem;
+      gap: 1.2rem;
       visibility: visible !important;
       opacity: 1 !important;
     }
@@ -166,38 +172,66 @@
     @media (min-width: 540px) {
       #calendar-grid.grid {
         grid-template-columns: repeat(3, 1fr);
+        gap: 1.3rem;
       }
     }
 
     @media (min-width: 820px) {
       #calendar-grid.grid {
         grid-template-columns: repeat(4, 1fr);
+        gap: 1.4rem;
       }
     }
 
     .gift-card {
-      background: var(--cream);
+      background: linear-gradient(165deg, #fffaf8 0%, var(--cream) 100%);
       color: var(--ink);
-      border-radius: 20px;
-      padding: 1rem;
-      min-height: 124px;
+      border-radius: 22px;
+      padding: 1.1rem 1.05rem 1rem;
+      min-height: 132px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
       border: 2px solid var(--gold);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.36),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
 
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 12px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(184, 41, 76, 0.06), rgba(184, 41, 76, 0.14), rgba(184, 41, 76, 0.06));
+      pointer-events: none;
+    }
+
+    .gift-card::after {
+      content: "🎀";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.12rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
     .gift-card:nth-child(even) {
-      background: var(--blush);
+      background: linear-gradient(165deg, #ffe9ec 0%, var(--blush) 100%);
       border-color: var(--rose-soft);
     }
 
     .gift-card.gift-24 {
-      background: linear-gradient(155deg, #fffaf0, #ffe0e0);
+      background: linear-gradient(155deg, #fffdf7 0%, #ffe4e7 100%);
       border: 2.5px solid var(--berry);
     }
 
@@ -205,50 +239,70 @@
       opacity: 0.78;
     }
 
+    @media (hover: hover) {
+      .gift-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    .gift-card:active {
+      transform: scale(0.97);
+    }
+
     .gift-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      z-index: 1;
+      margin-top: 0.15rem;
     }
 
     .gift-num {
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 800;
       color: var(--berry);
       line-height: 1;
     }
 
     .gift-heart {
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--berry);
       opacity: 0.25;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .gift-card.opened .gift-heart {
       opacity: 1;
+      transform: scale(1.1);
     }
 
     .gift-bottom {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 28px;
-      margin-top: 0.7rem;
+      margin-top: 0.75rem;
     }
 
     .gift-mystery-dot {
       font-style: italic;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--ink-muted);
-      background: rgba(255, 247, 245, 0.78);
-      padding: 0.2rem 0.65rem;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(184, 41, 76, 0.16);
+      padding: 0.22rem 0.72rem;
       border-radius: 999px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 5, 10, 0.84);
+      background: rgba(18, 5, 10, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -263,11 +317,12 @@
     .modal-box {
       background: var(--cream);
       color: var(--ink);
-      border-radius: 22px;
+      border-radius: 24px;
       border: 2px solid var(--gold);
-      max-width: 540px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      max-width: 550px;
       width: 100%;
-      padding: 1.65rem 1.35rem;
+      padding: 1.7rem 1.4rem;
       position: relative;
       max-height: 86vh;
       overflow-y: auto;
@@ -306,7 +361,7 @@
 
     .modal-body {
       font-size: 0.95rem;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--ink);
     }
 
@@ -375,7 +430,7 @@
     }
 
     .ask-card {
-      background: #ffe0e0;
+      background: linear-gradient(155deg, #fff6f7, #ffe0e0);
       border: 2px solid var(--berry);
       border-radius: 16px;
       padding: 1.15rem;
@@ -394,11 +449,11 @@
       background: #fff1f3;
       border: 1.5px solid var(--rose-soft);
       border-radius: 14px;
-      padding: 1.1rem;
+      padding: 1.15rem;
     }
 
     .story-stage p {
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
     }
 
     .story-ending {
@@ -591,7 +646,7 @@
 
         <div class="widget-box">
           <span class="widget-label">Cases découvertes</span>
-          <span class="digit-val" id="opened-count">0 / 24</span>
+          <span class="digit-val" id="opened-count">0 / 22</span>
           <div class="progress-track">
             <div class="progress-fill" id="opened-bar"></div>
           </div>
@@ -605,7 +660,7 @@
   <div class="modal-backdrop" id="modal-backdrop">
     <div class="modal-box">
       <button type="button" class="close-btn" id="close-modal" aria-label="Fermer">&times;</button>
-      <div class="modal-day" id="modal-day">Cadeau 1</div>
+      <div class="modal-day" id="modal-day">Cadeau 3</div>
       <h2 class="modal-title" id="modal-title">Surprise</h2>
       <div class="modal-body" id="modal-body"></div>
     </div>
@@ -698,6 +753,31 @@
         renderPart();
       }
 
+      function mountApologyLetter(el) {
+        let reply = '';
+        function draw() {
+          el.innerHTML =
+            '<div class="story-stage">' +
+              '<p>Mon cœur,</p>' +
+              '<p>Je voulais m\'excuser pour ton cadeau. J\'ai réalisé que je n\'avais pas assez bien remercié alors que tu as pensé à moi et que ça me touche vraiment beaucoup.</p>' +
+              '<p>Ce n\'était pas par manque d\'envie ou d\'attention — parfois je vais trop vite, je suis fatigué ou je ne trouve pas tout de suite les bons mots, mais sache que chaque geste de ta part compte énormément pour moi.</p>' +
+              '<p>Merci pour ton cadeau, merci d\'être là, et pardon de ne pas t\'avoir remercié comme tu le mérites. Je te le redis bien fort : merci mon amour, je t\'aime.</p>' +
+              '<p id="ap-reply" style="color:var(--berry); font-weight:700;">' + reply + '</p>' +
+              '<button type="button" class="choice-btn" data-a="Pardon accepté mon loulou, viens là ❤️">Pardon accepté mon loulou</button>' +
+              '<button type="button" class="choice-btn" data-a="T\'inquiète, je sais que tu m\'aimes fort 😘">T\'inquiète, je sais que tu m\'aimes fort</button>' +
+              '<div class="story-ending">Cadeau du 4 décembre : un gros merci en personne dès qu\'on se retrouve + un appel bien doux ce soir.</div>' +
+            '</div>';
+          el.querySelectorAll('[data-a]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              reply = btn.getAttribute('data-a') || '';
+              const rEl = el.querySelector('#ap-reply');
+              if (rEl) rEl.textContent = reply;
+            });
+          });
+        }
+        draw();
+      }
+
       function mountAsk(el, q, hint) {
         el.innerHTML =
           '<div class="ask-card">' +
@@ -783,38 +863,16 @@
       }
 
       const gifts = [];
-      for (let d = 1; d <= 24; d++) {
+      for (let d = 3; d <= 24; d++) {
         gifts.push({
           day: d,
           render: function(el) {
-            if (d === 1) {
-              mountStory(el, [
-                {
-                  paragraphs: [
-                    "Premier soir de décembre. Les cours sont finis, la journée se calme, et je repense à nos appels tard le soir où même la fatigue disparaît dès que j'entends ta voix.",
-                    "J'ai préparé ces 24 cadeaux pour qu'on ait un petit rituel à nous chaque jour."
-                  ],
-                  choices: [
-                    { label: "Prête à ouvrir la suite", reply: "Parfait, installe-toi bien." },
-                    { label: "J'ai hâte de voir ce que tu as mis", reply: "Chaque case a son petit truc." }
-                  ]
-                },
-                { paragraphs: ["Même à distance, chaque petit moment partagé compte."] }
-              ], "Cadeau : on joue à un jeu de plateau ensemble — et je n'ai pas le droit de m'énerver.");
-              return;
-            }
             if (d === 3) {
               mountAsk(el, "Quel est le tout premier souvenir que tu gardes de nous deux ?", "Envoie-moi cette question ce soir.");
               return;
             }
             if (d === 4) {
-              el.innerHTML = '<p>Avance étape par étape sur ton écran :</p><button type="button" class="btn-primary" id="open-j" style="width:100%;">Lancer le parcours</button>';
-              const b = el.querySelector('#open-j');
-              if (b) b.addEventListener('click', function() {
-                const mb = document.getElementById('modal-backdrop');
-                if (mb) mb.classList.remove('active');
-                openJourney();
-              });
+              mountApologyLetter(el);
               return;
             }
             if (d === 7) {
@@ -963,6 +1021,7 @@
         });
       }
 
+      const totalCases = gifts.length;
       const grid = document.getElementById('calendar-grid');
       const modalBackdrop = document.getElementById('modal-backdrop');
       const modalDay = document.getElementById('modal-day');
@@ -972,7 +1031,7 @@
 
       let opened = [];
       try {
-        const s = JSON.parse(localStorage.getItem('adventOpenedSafe') || '[]');
+        const s = JSON.parse(localStorage.getItem('adventOpenedFrom3') || '[]');
         if (Array.isArray(s)) opened = s;
       } catch (e) {}
 
@@ -980,8 +1039,8 @@
         const oc = document.getElementById('opened-count');
         const ob = document.getElementById('opened-bar');
         const dt = document.getElementById('days-to-24');
-        if (oc) oc.textContent = opened.length + ' / 24';
-        if (ob) ob.style.width = ((opened.length / 24) * 100) + '%';
+        if (oc) oc.textContent = opened.length + ' / ' + totalCases;
+        if (ob) ob.style.width = ((opened.length / totalCases) * 100) + '%';
         const now = new Date();
         let target = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
         if (now > target) target = new Date(now.getFullYear() + 1, 11, 24, 0, 0, 0);
@@ -1011,7 +1070,7 @@
             }
             if (opened.indexOf(item.day) === -1) {
               opened.push(item.day);
-              try { localStorage.setItem('adventOpenedSafe', JSON.stringify(opened)); } catch (e) {}
+              try { localStorage.setItem('adventOpenedFrom3', JSON.stringify(opened)); } catch (e) {}
               card.classList.add('opened');
               updateStats();
             }
